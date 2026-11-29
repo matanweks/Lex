@@ -1,0 +1,8 @@
+{
+  "page": 1,
+  "page_count": 5,
+  "exercise_templates": [
+    { "id": "b459cba5-cd6d-463c-abd6-54f8eafcadcb", "title": "Bench Press (Barbell)", "type": "weight_reps", "primary_muscle_group": "chest", "secondary_muscle_groups": ["triceps", "shoulders"], "equipment": "barbell", "is_custom": false },
+    { "id": "C0FFEE01", "title": "Banded Face Pull", "type": "weight_reps", "primary_muscle_group": "shoulders", "secondary_muscle_groups": [], "equipment": "resistance_band", "is_custom": true, "thumbnail_url": null }
+  ]
+}

@@ -128,9 +128,6 @@ trap 'rmdir "$build.lock" 2>/dev/null || true' EXIT
 
 xcrun --find xcodebuild >/dev/null 2>&1 || fail "Building for iPhone needs Xcode."
 
-# The page the app shows, from the design in Spotter/web-source.
-python3 "$root/scripts/spotter-web.py" >/dev/null
-
 # The team: asked for, or the one the last install used (Spotter's, then Lex's), or the one in
 # Xcode's profiles for Lex or Spotter, or the only one there is.
 team="${SPOTTER_TEAM:-$(cat "$build.team" 2>/dev/null || cat "$root/build/iphone.team" 2>/dev/null || true)}"
@@ -163,8 +160,9 @@ if [ "$mode" = due ] && [ -n "$built" ] && [ $(( built - $(date +%s) )) -gt $(( 
   # The job tried earlier and the phone wasn't there: that build is still fresh.
   bold "Using the build from earlier."
 else
-  # Spotter's profiles that are more than a day old go aside, so Xcode asks Apple for new ones
-  # and this install gets the full 7 days. They come back if the build fails.
+  # Spotter's profiles (the app's and its Lock Screen widget's) that are more than a day old go
+  # aside, so Xcode asks Apple for new ones and this install gets the full 7 days. They come back
+  # if the build fails.
   aside="$build-old-profiles"
   rm -rf "$aside"
   mkdir -p "$aside"
@@ -172,7 +170,7 @@ else
     [ -f "$profile" ] || continue
     data=$(security cms -D -i "$profile" 2>/dev/null || true)
     id=$(printf "%s" "$data" | plutil -extract Entitlements.application-identifier raw -o - - 2>/dev/null || true)
-    [ "$id" = "$team.$bundle" ] || continue
+    case "$id" in "$team.$bundle" | "$team.$bundle."*) ;; *) continue ;; esac
     expires=$(epoch "$(printf "%s" "$data" | plutil -extract ExpirationDate raw -o - - 2>/dev/null || true)")
     if [ -z "$expires" ] || [ $(( expires - $(date +%s) )) -lt $(( 6 * day )) ]; then mv "$profile" "$aside/"; fi
   done
@@ -180,7 +178,7 @@ else
   bold "Building Spotter (team $team)…"
   build_spotter() {
     xcodebuild -project "$root/Spotter/Spotter.xcodeproj" -scheme Spotter -configuration Release -derivedDataPath "$build" \
-      DEVELOPMENT_TEAM="$team" PRODUCT_BUNDLE_IDENTIFIER="$bundle" -allowProvisioningUpdates "$@" build >"$build.log" 2>&1
+      DEVELOPMENT_TEAM="$team" SPOTTER_BUNDLE="$bundle" -allowProvisioningUpdates "$@" build >"$build.log" 2>&1
   }
   # For any iPhone first; if the team has no registered device yet, for this iPhone, which registers it.
   if ! build_spotter -destination 'generic/platform=iOS' \
@@ -191,7 +189,7 @@ else
       # Xcode has still sign Spotter until they run out; build with those.
       signedOut=1
       xcodebuild -project "$root/Spotter/Spotter.xcodeproj" -scheme Spotter -configuration Release -destination 'generic/platform=iOS' \
-        -derivedDataPath "$build" DEVELOPMENT_TEAM="$team" PRODUCT_BUNDLE_IDENTIFIER="$bundle" build >"$build.log" 2>&1 \
+        -derivedDataPath "$build" DEVELOPMENT_TEAM="$team" SPOTTER_BUNDLE="$bundle" build >"$build.log" 2>&1 \
         || fail "Xcode is signed out of your Apple Account and Spotter's profiles have run out. Sign in at Xcode › Settings › Accounts, then run this again."
     else
       grep -E "error:" "$build.log" | head -5 >&2 || true

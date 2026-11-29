@@ -1,0 +1,1876 @@
+{
+ "rigs": {
+  "bench": {
+   "name": "Bench Press",
+   "cues": [
+    "Feet flat, shoulder blades squeezed together and down.",
+    "Lower the bar to the bottom of your chest, elbows about 45° from your body.",
+    "Press up and slightly back, so it finishes over your shoulders."
+   ],
+   "mistake": "Bouncing the bar off your chest.",
+   "muscles": [
+    "Chest",
+    "Front shoulders",
+    "Triceps"
+   ],
+   "tempo": "2 s down · short pause · 1 s up"
+  },
+  "dbbench": {
+   "name": "Dumbbell Bench Press",
+   "cues": [
+    "Palms facing each other, shoulder blades squeezed.",
+    "Lower until the dumbbells are beside your chest.",
+    "Press up and slightly in, without clanking them together."
+   ],
+   "mistake": "Letting the elbows flare out wide.",
+   "muscles": [
+    "Chest",
+    "Triceps",
+    "Front shoulders"
+   ],
+   "tempo": "2 s down · short pause · 1 s up"
+  },
+  "row": {
+   "name": "Barbell Row",
+   "cues": [
+    "Hinge until your back is close to 45°, knees soft.",
+    "Pull the bar to your lower ribs, elbows close to your body.",
+    "Lower under control without standing up."
+   ],
+   "mistake": "Standing more upright each rep to move the weight.",
+   "muscles": [
+    "Upper back",
+    "Lats",
+    "Rear shoulders",
+    "Biceps"
+   ],
+   "tempo": "1 s up · hold · 1.5 s down"
+  },
+  "ohp": {
+   "name": "Seated Dumbbell Press",
+   "cues": [
+    "Back against the pad, dumbbells at shoulder height.",
+    "Press up and slightly in until your arms are straight.",
+    "Lower to the same spot every rep."
+   ],
+   "mistake": "Arching your lower back off the pad.",
+   "muscles": [
+    "Shoulders",
+    "Triceps",
+    "Upper chest"
+   ],
+   "tempo": "1 s up · 2 s down"
+  },
+  "pulldown": {
+   "name": "Lat Pulldown",
+   "cues": [
+    "Thighs locked under the pad, chest up.",
+    "Pull the bar to your upper chest, elbows down and back.",
+    "Let it rise slowly until your arms are straight."
+   ],
+   "mistake": "Leaning far back and turning it into a row.",
+   "muscles": [
+    "Lats",
+    "Upper back",
+    "Biceps"
+   ],
+   "tempo": "1 s down · squeeze · 2 s up"
+  },
+  "pushdown": {
+   "name": "Triceps Pushdown",
+   "cues": [
+    "Elbows pinned to your sides.",
+    "Push down until your arms are straight, then squeeze.",
+    "Let your forearms rise only to about parallel."
+   ],
+   "mistake": "Elbows drifting forward, so your shoulders do the work.",
+   "muscles": [
+    "Triceps"
+   ],
+   "tempo": "1 s down · squeeze · 1.5 s up"
+  },
+  "face": {
+   "name": "Face Pull",
+   "cues": [
+    "Rope at face height, step back until your arms are straight.",
+    "Pull toward your forehead, hands apart, elbows high.",
+    "Pause, then return slowly."
+   ],
+   "mistake": "Pulling to the chest with the elbows low.",
+   "muscles": [
+    "Rear shoulders",
+    "Upper back",
+    "Rotator cuff"
+   ],
+   "tempo": "1 s pull · hold · 1.5 s back"
+  },
+  "squat": {
+   "name": "Back Squat",
+   "cues": [
+    "Bar on your upper back, feet shoulder-width, toes turned out a little.",
+    "Brace, then sit down and back until your hips are just below your knees.",
+    "Drive up through your whole foot, knees tracking over your toes."
+   ],
+   "mistake": "Knees caving inward on the way up.",
+   "muscles": [
+    "Quads",
+    "Glutes",
+    "Adductors",
+    "Lower back"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "deadlift": {
+   "name": "Deadlift",
+   "cues": [
+    "Bar over mid-foot, shins close, hands just outside your legs.",
+    "Flat back, chest up, then push the floor away.",
+    "Hips and shoulders rise together. Stand tall, then lower the bar along your legs."
+   ],
+   "mistake": "Rounding your lower back as the bar leaves the floor.",
+   "muscles": [
+    "Hamstrings",
+    "Glutes",
+    "Back",
+    "Grip"
+   ],
+   "tempo": "1 s up · 2 s down"
+  },
+  "rdl": {
+   "name": "Romanian Deadlift",
+   "cues": [
+    "Start standing with the bar, knees soft.",
+    "Push your hips back and let the bar slide down your thighs.",
+    "Stop when your hamstrings stretch, around mid-shin, then stand up."
+   ],
+   "mistake": "Bending the knees and turning it into a squat.",
+   "muscles": [
+    "Hamstrings",
+    "Glutes",
+    "Lower back"
+   ],
+   "tempo": "3 s down · 1 s up"
+  },
+  "fsquat": {
+   "name": "Front Squat",
+   "cues": [
+    "Bar resting on the front of your shoulders, elbows high.",
+    "Sit straight down between your heels, chest up.",
+    "Drive up, keeping the elbows high the whole way."
+   ],
+   "mistake": "Elbows dropping, so the bar rolls forward.",
+   "muscles": [
+    "Quads",
+    "Glutes",
+    "Upper back"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "goblet": {
+   "name": "Goblet Squat",
+   "cues": [
+    "Hold one dumbbell upright against your chest.",
+    "Sit down between your knees, elbows inside them at the bottom.",
+    "Stand up through your whole foot."
+   ],
+   "mistake": "Heels lifting off the floor.",
+   "muscles": [
+    "Quads",
+    "Glutes",
+    "Core"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "bwsquat": {
+   "name": "Bodyweight Squat",
+   "cues": [
+    "Feet shoulder-width, arms forward for balance.",
+    "Sit down and back until your thighs are about level.",
+    "Stand up, squeezing your glutes at the top."
+   ],
+   "mistake": "Knees caving inward.",
+   "muscles": [
+    "Quads",
+    "Glutes"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "lunge": {
+   "name": "Dumbbell Lunge",
+   "cues": [
+    "Long split stance, dumbbells at your sides.",
+    "Drop your back knee straight toward the floor.",
+    "Push through the front heel to come back up."
+   ],
+   "mistake": "Leaning forward over the front leg.",
+   "muscles": [
+    "Quads",
+    "Glutes",
+    "Adductors"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "lungebar": {
+   "name": "Barbell Lunge",
+   "cues": [
+    "Bar on your upper back, long split stance.",
+    "Drop your back knee straight toward the floor.",
+    "Push through the front heel to come back up."
+   ],
+   "mistake": "Leaning forward over the front leg.",
+   "muscles": [
+    "Quads",
+    "Glutes",
+    "Adductors"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "legpress": {
+   "name": "Leg Press",
+   "cues": [
+    "Back flat against the pad, feet shoulder-width on the plate.",
+    "Lower until your knees come toward your chest, lower back still on the pad.",
+    "Press up without snapping your knees straight."
+   ],
+   "mistake": "Lower back rolling off the pad at the bottom.",
+   "muscles": [
+    "Quads",
+    "Glutes"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "legext": {
+   "name": "Leg Extension",
+   "cues": [
+    "Knees lined up with the machine’s pivot.",
+    "Straighten your legs fully and squeeze.",
+    "Lower slowly."
+   ],
+   "mistake": "Swinging the weight up with momentum.",
+   "muscles": [
+    "Quads"
+   ],
+   "tempo": "1 s up · hold · 2 s down"
+  },
+  "legcurl": {
+   "name": "Leg Curl",
+   "cues": [
+    "Knees lined up with the pivot, thigh pad snug.",
+    "Curl your heels down and back as far as they go.",
+    "Return slowly to straight."
+   ],
+   "mistake": "Hips lifting off the seat.",
+   "muscles": [
+    "Hamstrings"
+   ],
+   "tempo": "1 s curl · hold · 2 s back"
+  },
+  "abduct": {
+   "name": "Hip Abduction",
+   "cues": [
+    "Sit tall, pads on the outside of your knees.",
+    "Push your knees apart as far as you can.",
+    "Bring them back slowly."
+   ],
+   "mistake": "Rocking your torso to move the weight.",
+   "muscles": [
+    "Side glutes"
+   ],
+   "tempo": "1 s out · 2 s in"
+  },
+  "adduct": {
+   "name": "Hip Adduction",
+   "cues": [
+    "Sit tall, pads on the inside of your knees.",
+    "Squeeze your knees together.",
+    "Let them open slowly."
+   ],
+   "mistake": "Letting the weight slam back.",
+   "muscles": [
+    "Adductors"
+   ],
+   "tempo": "1 s in · 2 s out"
+  },
+  "calf": {
+   "name": "Calf Raise",
+   "cues": [
+    "Balls of your feet on the step, heels hanging off.",
+    "Lower your heels for a full stretch.",
+    "Rise as high as you can and pause."
+   ],
+   "mistake": "Bouncing at the bottom.",
+   "muscles": [
+    "Calves"
+   ],
+   "tempo": "1 s up · pause · 2 s down"
+  },
+  "hipthrust": {
+   "name": "Hip Thrust",
+   "cues": [
+    "Upper back on the bench, bar padded across your hips.",
+    "Drive through your heels until you’re flat from shoulders to knees.",
+    "Chin tucked, squeeze your glutes at the top."
+   ],
+   "mistake": "Arching your lower back instead of using your hips.",
+   "muscles": [
+    "Glutes",
+    "Hamstrings"
+   ],
+   "tempo": "1 s up · hold · 2 s down"
+  },
+  "kbswing": {
+   "name": "Kettlebell Swing",
+   "cues": [
+    "Hinge and hike the kettlebell back between your legs.",
+    "Snap your hips forward so it floats to chest height.",
+    "Let it swing back and hinge again."
+   ],
+   "mistake": "Squatting it up or lifting with your arms.",
+   "muscles": [
+    "Glutes",
+    "Hamstrings",
+    "Back"
+   ],
+   "tempo": "Fast hips, relaxed arms"
+  },
+  "curl": {
+   "name": "Dumbbell Curl",
+   "cues": [
+    "Elbows pinned at your sides, palms forward.",
+    "Curl up without your elbows moving forward.",
+    "Lower all the way down."
+   ],
+   "mistake": "Swinging your body to lift the weight.",
+   "muscles": [
+    "Biceps",
+    "Forearms"
+   ],
+   "tempo": "1 s up · 2 s down"
+  },
+  "hammer": {
+   "name": "Hammer Curl",
+   "cues": [
+    "Palms facing each other, elbows at your sides.",
+    "Curl up with your thumbs on top.",
+    "Lower all the way down."
+   ],
+   "mistake": "Elbows drifting forward.",
+   "muscles": [
+    "Biceps",
+    "Brachialis",
+    "Forearms"
+   ],
+   "tempo": "1 s up · 2 s down"
+  },
+  "bcurl": {
+   "name": "Barbell Curl",
+   "cues": [
+    "Shoulder-width grip, elbows at your sides.",
+    "Curl the bar up to your chest.",
+    "Lower until your arms are straight."
+   ],
+   "mistake": "Leaning back to swing the bar up.",
+   "muscles": [
+    "Biceps",
+    "Forearms"
+   ],
+   "tempo": "1 s up · 2 s down"
+  },
+  "ccurl": {
+   "name": "Cable Curl",
+   "cues": [
+    "Stand close to the low pulley, elbows at your sides.",
+    "Curl the bar up to your chest.",
+    "Lower slowly against the cable."
+   ],
+   "mistake": "Elbows drifting forward.",
+   "muscles": [
+    "Biceps"
+   ],
+   "tempo": "1 s up · 2 s down"
+  },
+  "lateral": {
+   "name": "Lateral Raise",
+   "cues": [
+    "Elbows slightly bent, dumbbells at your sides.",
+    "Raise out to the sides until your arms are level with your shoulders.",
+    "Lower slowly."
+   ],
+   "mistake": "Shrugging your shoulders up as you lift.",
+   "muscles": [
+    "Side shoulders"
+   ],
+   "tempo": "1 s up · 2 s down"
+  },
+  "front": {
+   "name": "Front Raise",
+   "cues": [
+    "Dumbbells in front of your thighs, palms down.",
+    "Raise straight ahead to shoulder height.",
+    "Lower slowly."
+   ],
+   "mistake": "Swinging with your back.",
+   "muscles": [
+    "Front shoulders"
+   ],
+   "tempo": "1 s up · 2 s down"
+  },
+  "reardelt": {
+   "name": "Rear Delt Fly",
+   "cues": [
+    "Hinge forward until your back is near 45°.",
+    "Open your arms out to the sides, elbows soft.",
+    "Squeeze your shoulder blades, then lower slowly."
+   ],
+   "mistake": "Standing up as you lift.",
+   "muscles": [
+    "Rear shoulders",
+    "Upper back"
+   ],
+   "tempo": "1 s up · hold · 2 s down"
+  },
+  "uprow": {
+   "name": "Upright Row",
+   "cues": [
+    "Hands a little narrower than shoulder-width.",
+    "Pull the bar up along your body, elbows leading.",
+    "Stop at chest height, then lower."
+   ],
+   "mistake": "Pulling so high it pinches your shoulders.",
+   "muscles": [
+    "Shoulders",
+    "Traps"
+   ],
+   "tempo": "1 s up · 2 s down"
+  },
+  "fly": {
+   "name": "Dumbbell Fly",
+   "cues": [
+    "Dumbbells over your chest, palms facing, elbows soft.",
+    "Open your arms in a wide arc until your chest stretches.",
+    "Bring them back together over your chest."
+   ],
+   "mistake": "Bending the elbows so it turns into a press.",
+   "muscles": [
+    "Chest",
+    "Front shoulders"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "incline": {
+   "name": "Incline Bench Press",
+   "cues": [
+    "Bench at about 30°, shoulder blades squeezed.",
+    "Lower the bar to your upper chest.",
+    "Press up and slightly back over your shoulders."
+   ],
+   "mistake": "Lifting your hips off the bench.",
+   "muscles": [
+    "Upper chest",
+    "Front shoulders",
+    "Triceps"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "incdb": {
+   "name": "Incline Dumbbell Press",
+   "cues": [
+    "Bench at about 30°, dumbbells at chest level.",
+    "Press up and slightly in.",
+    "Lower under control to the sides of your chest."
+   ],
+   "mistake": "Letting the dumbbells drift too far apart.",
+   "muscles": [
+    "Upper chest",
+    "Front shoulders",
+    "Triceps"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "press": {
+   "name": "Overhead Press",
+   "cues": [
+    "Bar on the front of your shoulders, glutes tight.",
+    "Press straight up and move your head back out of the way.",
+    "Finish with the bar over the middle of your head."
+   ],
+   "mistake": "Leaning back to push the bar.",
+   "muscles": [
+    "Shoulders",
+    "Triceps",
+    "Upper chest"
+   ],
+   "tempo": "1 s up · 2 s down"
+  },
+  "pullup": {
+   "name": "Pull Up",
+   "cues": [
+    "Grip a little wider than your shoulders, arms straight.",
+    "Pull your chest toward the bar, elbows down.",
+    "Lower all the way under control."
+   ],
+   "mistake": "Kicking your legs to get up.",
+   "muscles": [
+    "Lats",
+    "Upper back",
+    "Biceps"
+   ],
+   "tempo": "1 s up · 2 s down"
+  },
+  "chinup": {
+   "name": "Chin Up",
+   "cues": [
+    "Palms facing you, hands shoulder-width.",
+    "Pull until your chin clears the bar.",
+    "Lower all the way under control."
+   ],
+   "mistake": "Half reps without straightening your arms.",
+   "muscles": [
+    "Lats",
+    "Biceps"
+   ],
+   "tempo": "1 s up · 2 s down"
+  },
+  "pushup": {
+   "name": "Push Up",
+   "cues": [
+    "Hands under your shoulders, body in a straight line.",
+    "Lower your chest to just above the floor, elbows at about 45°.",
+    "Push back up without your hips sagging."
+   ],
+   "mistake": "Hips sagging or piking up.",
+   "muscles": [
+    "Chest",
+    "Triceps",
+    "Core"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "plank": {
+   "name": "Plank",
+   "cues": [
+    "Hands under your shoulders, straight from head to heels.",
+    "Brace your stomach and squeeze your glutes.",
+    "Breathe and hold."
+   ],
+   "mistake": "Hips sagging toward the floor.",
+   "muscles": [
+    "Core",
+    "Shoulders"
+   ],
+   "tempo": "Hold for time"
+  },
+  "dip": {
+   "name": "Dip",
+   "cues": [
+    "Arms straight on the bars, shoulders down.",
+    "Lower until your upper arms are about level with the bars.",
+    "Press back up to straight arms."
+   ],
+   "mistake": "Shrugging your shoulders toward your ears.",
+   "muscles": [
+    "Chest",
+    "Triceps",
+    "Front shoulders"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "crunch": {
+   "name": "Crunch",
+   "cues": [
+    "Knees bent, hands lightly behind your head.",
+    "Curl your shoulders off the floor, ribs toward hips.",
+    "Lower slowly."
+   ],
+   "mistake": "Pulling on your neck with your hands.",
+   "muscles": [
+    "Abs"
+   ],
+   "tempo": "1 s up · hold · 1 s down"
+  },
+  "legraise": {
+   "name": "Hanging Leg Raise",
+   "cues": [
+    "Hang with straight arms, shoulders pulled down.",
+    "Raise your straight legs to hip height.",
+    "Lower slowly without swinging."
+   ],
+   "mistake": "Swinging to get the legs up.",
+   "muscles": [
+    "Abs",
+    "Hip flexors"
+   ],
+   "tempo": "1 s up · 2 s down"
+  },
+  "shrug": {
+   "name": "Barbell Shrug",
+   "cues": [
+    "Bar in front of your thighs, arms straight.",
+    "Lift your shoulders straight up toward your ears.",
+    "Pause, then lower."
+   ],
+   "mistake": "Rolling your shoulders in circles.",
+   "muscles": [
+    "Traps"
+   ],
+   "tempo": "1 s up · pause · 1 s down"
+  },
+  "dbshrug": {
+   "name": "Dumbbell Shrug",
+   "cues": [
+    "Dumbbells at your sides, arms straight.",
+    "Lift your shoulders straight up toward your ears.",
+    "Pause, then lower."
+   ],
+   "mistake": "Rolling your shoulders in circles.",
+   "muscles": [
+    "Traps"
+   ],
+   "tempo": "1 s up · pause · 1 s down"
+  },
+  "ohext": {
+   "name": "Overhead Triceps Extension",
+   "cues": [
+    "Hold one dumbbell overhead with both hands.",
+    "Lower it behind your head, elbows pointing up.",
+    "Straighten your arms back up."
+   ],
+   "mistake": "Elbows flaring out wide.",
+   "muscles": [
+    "Triceps"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "dbrow": {
+   "name": "Dumbbell Row",
+   "cues": [
+    "Hinge until your back is near 45°, dumbbells hanging.",
+    "Row them to your hips, elbows close.",
+    "Lower under control."
+   ],
+   "mistake": "Jerking the weight up with your back.",
+   "muscles": [
+    "Lats",
+    "Upper back",
+    "Biceps"
+   ],
+   "tempo": "1 s up · hold · 1.5 s down"
+  },
+  "crow": {
+   "name": "Seated Cable Row",
+   "cues": [
+    "Sit tall, knees soft, feet on the plate.",
+    "Pull the handle to your stomach, chest up.",
+    "Let your arms straighten without rounding forward."
+   ],
+   "mistake": "Rocking far back to move the weight.",
+   "muscles": [
+    "Upper back",
+    "Lats",
+    "Biceps"
+   ],
+   "tempo": "1 s pull · hold · 2 s back"
+  },
+  "bike": {
+   "name": "Bike Ride",
+   "cues": [
+    "Seat at hip height, with a slight bend in the knee at the bottom.",
+    "Easy pace: breathing harder, still able to talk.",
+    "Spin smoothly, about 80 turns a minute."
+   ],
+   "mistake": "Starting too hard, so you’re tired before the first lift.",
+   "muscles": [
+    "Legs",
+    "Heart and lungs"
+   ],
+   "tempo": "About 80 turns a minute, 5 minutes"
+  },
+  "invrow": {
+   "name": "Inverted Row",
+   "cues": [
+    "Lie under a sturdy table, hands on the edge, body straight.",
+    "Pull your chest up to the edge, elbows close.",
+    "Lower until your arms are straight."
+   ],
+   "mistake": "Letting your hips sag toward the floor.",
+   "muscles": [
+    "Upper back",
+    "Lats",
+    "Biceps"
+   ],
+   "tempo": "1 s up · 2 s down"
+  },
+  "pike": {
+   "name": "Pike Push Up",
+   "cues": [
+    "Hands and feet on the floor, hips high like an upside-down V.",
+    "Bend your elbows and lower the top of your head toward the floor.",
+    "Press back up to straight arms."
+   ],
+   "mistake": "Letting your hips drop so it becomes a normal push-up.",
+   "muscles": [
+    "Shoulders",
+    "Triceps"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "diapush": {
+   "name": "Diamond Push Up",
+   "cues": [
+    "Hands close together under your chest.",
+    "Lower with your elbows brushing your sides.",
+    "Push back up, body straight."
+   ],
+   "mistake": "Elbows flaring out wide.",
+   "muscles": [
+    "Triceps",
+    "Chest"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "superman": {
+   "name": "Superman",
+   "cues": [
+    "Lie face down, arms reaching forward.",
+    "Lift your arms, chest and legs off the floor together.",
+    "Hold a second, then lower slowly."
+   ],
+   "mistake": "Throwing your head back to look up.",
+   "muscles": [
+    "Lower back",
+    "Glutes",
+    "Upper back"
+   ],
+   "tempo": "1 s up · hold · 1 s down"
+  },
+  "bridge": {
+   "name": "Glute Bridge",
+   "cues": [
+    "Lie on your back, knees bent, feet flat.",
+    "Drive through your heels and lift your hips until you’re straight from shoulders to knees.",
+    "Squeeze your glutes, then lower."
+   ],
+   "mistake": "Arching your lower back instead of using your glutes.",
+   "muscles": [
+    "Glutes",
+    "Hamstrings"
+   ],
+   "tempo": "1 s up · hold · 1.5 s down"
+  },
+  "bwlunge": {
+   "name": "Bodyweight Lunge",
+   "cues": [
+    "Hands on your hips, long split stance.",
+    "Drop your back knee straight toward the floor.",
+    "Push through the front heel to come back up."
+   ],
+   "mistake": "Leaning forward over the front leg.",
+   "muscles": [
+    "Quads",
+    "Glutes"
+   ],
+   "tempo": "2 s down · 1 s up"
+  },
+  "bwcalf": {
+   "name": "Bodyweight Calf Raise",
+   "cues": [
+    "Balls of your feet on a step, heels hanging off.",
+    "Lower your heels for a full stretch.",
+    "Rise as high as you can and pause."
+   ],
+   "mistake": "Bouncing at the bottom.",
+   "muscles": [
+    "Calves"
+   ],
+   "tempo": "1 s up · pause · 2 s down"
+  }
+ },
+ "library": [
+  {
+   "title": "Bench Press (Barbell)",
+   "group": "Chest",
+   "rig": "bench",
+   "weight": 80,
+   "close": false
+  },
+  {
+   "title": "Bench Press (Dumbbell)",
+   "group": "Chest",
+   "rig": "dbbench",
+   "weight": 30,
+   "close": false
+  },
+  {
+   "title": "Bench Press (Smith Machine)",
+   "group": "Chest",
+   "rig": "bench",
+   "weight": 70,
+   "close": true
+  },
+  {
+   "title": "Incline Bench Press (Barbell)",
+   "group": "Chest",
+   "rig": "incline",
+   "weight": 60,
+   "close": false
+  },
+  {
+   "title": "Incline Bench Press (Dumbbell)",
+   "group": "Chest",
+   "rig": "incdb",
+   "weight": 24,
+   "close": false
+  },
+  {
+   "title": "Decline Bench Press (Barbell)",
+   "group": "Chest",
+   "rig": "bench",
+   "weight": 70,
+   "close": true
+  },
+  {
+   "title": "Chest Fly (Dumbbell)",
+   "group": "Chest",
+   "rig": "fly",
+   "weight": 14,
+   "close": false
+  },
+  {
+   "title": "Incline Chest Fly (Dumbbell)",
+   "group": "Chest",
+   "rig": "fly",
+   "weight": 12,
+   "close": true
+  },
+  {
+   "title": "Cable Fly Crossovers",
+   "group": "Chest",
+   "rig": "fly",
+   "weight": 15,
+   "close": true
+  },
+  {
+   "title": "Butterfly (Pec Deck)",
+   "group": "Chest",
+   "rig": "fly",
+   "weight": 40,
+   "close": true
+  },
+  {
+   "title": "Chest Press (Machine)",
+   "group": "Chest",
+   "rig": "dbbench",
+   "weight": 60,
+   "close": true
+  },
+  {
+   "title": "Push Up",
+   "group": "Chest",
+   "rig": "pushup",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Incline Push Up",
+   "group": "Chest",
+   "rig": "pushup",
+   "weight": 0,
+   "close": true
+  },
+  {
+   "title": "Decline Push Up",
+   "group": "Chest",
+   "rig": "pushup",
+   "weight": 0,
+   "close": true
+  },
+  {
+   "title": "Chest Dip",
+   "group": "Chest",
+   "rig": "dip",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Floor Press (Barbell)",
+   "group": "Chest",
+   "rig": "bench",
+   "weight": 70,
+   "close": true
+  },
+  {
+   "title": "Deadlift (Barbell)",
+   "group": "Back",
+   "rig": "deadlift",
+   "weight": 120,
+   "close": false
+  },
+  {
+   "title": "Romanian Deadlift (Barbell)",
+   "group": "Back",
+   "rig": "rdl",
+   "weight": 80,
+   "close": false
+  },
+  {
+   "title": "Romanian Deadlift (Dumbbell)",
+   "group": "Back",
+   "rig": "rdl",
+   "weight": 60,
+   "close": true
+  },
+  {
+   "title": "Sumo Deadlift",
+   "group": "Back",
+   "rig": "deadlift",
+   "weight": 120,
+   "close": true
+  },
+  {
+   "title": "Trap Bar Deadlift",
+   "group": "Back",
+   "rig": "deadlift",
+   "weight": 130,
+   "close": true
+  },
+  {
+   "title": "Rack Pull",
+   "group": "Back",
+   "rig": "deadlift",
+   "weight": 140,
+   "close": true
+  },
+  {
+   "title": "Bent Over Row (Barbell)",
+   "group": "Back",
+   "rig": "row",
+   "weight": 70,
+   "close": false
+  },
+  {
+   "title": "Pendlay Row (Barbell)",
+   "group": "Back",
+   "rig": "row",
+   "weight": 70,
+   "close": true
+  },
+  {
+   "title": "Bent Over Row (Dumbbell)",
+   "group": "Back",
+   "rig": "dbrow",
+   "weight": 28,
+   "close": false
+  },
+  {
+   "title": "Dumbbell Row",
+   "group": "Back",
+   "rig": "dbrow",
+   "weight": 30,
+   "close": true
+  },
+  {
+   "title": "T Bar Row",
+   "group": "Back",
+   "rig": "row",
+   "weight": 60,
+   "close": true
+  },
+  {
+   "title": "Seated Cable Row - V Grip (Cable)",
+   "group": "Back",
+   "rig": "crow",
+   "weight": 60,
+   "close": false
+  },
+  {
+   "title": "Seated Row (Machine)",
+   "group": "Back",
+   "rig": "crow",
+   "weight": 60,
+   "close": true
+  },
+  {
+   "title": "Lat Pulldown (Cable)",
+   "group": "Back",
+   "rig": "pulldown",
+   "weight": 60,
+   "close": false
+  },
+  {
+   "title": "Lat Pulldown - Close Grip (Cable)",
+   "group": "Back",
+   "rig": "pulldown",
+   "weight": 60,
+   "close": true
+  },
+  {
+   "title": "Straight Arm Lat Pulldown (Cable)",
+   "group": "Back",
+   "rig": "pushdown",
+   "weight": 25,
+   "close": true
+  },
+  {
+   "title": "Pull Up",
+   "group": "Back",
+   "rig": "pullup",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Chin Up",
+   "group": "Back",
+   "rig": "chinup",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Inverted Row",
+   "group": "Back",
+   "rig": "invrow",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Superman",
+   "group": "Back",
+   "rig": "superman",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Pull Up (Assisted)",
+   "group": "Back",
+   "rig": "pullup",
+   "weight": 0,
+   "close": true
+  },
+  {
+   "title": "Face Pull",
+   "group": "Back",
+   "rig": "face",
+   "weight": 20,
+   "close": false
+  },
+  {
+   "title": "Shrug (Barbell)",
+   "group": "Back",
+   "rig": "shrug",
+   "weight": 100,
+   "close": false
+  },
+  {
+   "title": "Shrug (Dumbbell)",
+   "group": "Back",
+   "rig": "dbshrug",
+   "weight": 30,
+   "close": false
+  },
+  {
+   "title": "Back Extension (Hyperextension)",
+   "group": "Back",
+   "rig": "rdl",
+   "weight": 20,
+   "close": true
+  },
+  {
+   "title": "Good Morning (Barbell)",
+   "group": "Back",
+   "rig": "rdl",
+   "weight": 40,
+   "close": true
+  },
+  {
+   "title": "Overhead Press (Barbell)",
+   "group": "Shoulders",
+   "rig": "press",
+   "weight": 40,
+   "close": false
+  },
+  {
+   "title": "Overhead Press (Dumbbell)",
+   "group": "Shoulders",
+   "rig": "ohp",
+   "weight": 20,
+   "close": true
+  },
+  {
+   "title": "Seated Overhead Press (Dumbbell)",
+   "group": "Shoulders",
+   "rig": "ohp",
+   "weight": 24,
+   "close": false
+  },
+  {
+   "title": "Shoulder Press (Machine)",
+   "group": "Shoulders",
+   "rig": "ohp",
+   "weight": 50,
+   "close": true
+  },
+  {
+   "title": "Arnold Press (Dumbbell)",
+   "group": "Shoulders",
+   "rig": "ohp",
+   "weight": 18,
+   "close": true
+  },
+  {
+   "title": "Push Press",
+   "group": "Shoulders",
+   "rig": "press",
+   "weight": 50,
+   "close": true
+  },
+  {
+   "title": "Lateral Raise (Dumbbell)",
+   "group": "Shoulders",
+   "rig": "lateral",
+   "weight": 10,
+   "close": false
+  },
+  {
+   "title": "Lateral Raise (Cable)",
+   "group": "Shoulders",
+   "rig": "lateral",
+   "weight": 8,
+   "close": true
+  },
+  {
+   "title": "Front Raise (Dumbbell)",
+   "group": "Shoulders",
+   "rig": "front",
+   "weight": 10,
+   "close": false
+  },
+  {
+   "title": "Front Raise (Plate)",
+   "group": "Shoulders",
+   "rig": "front",
+   "weight": 10,
+   "close": true
+  },
+  {
+   "title": "Rear Delt Reverse Fly (Dumbbell)",
+   "group": "Shoulders",
+   "rig": "reardelt",
+   "weight": 8,
+   "close": false
+  },
+  {
+   "title": "Rear Delt Reverse Fly (Machine)",
+   "group": "Shoulders",
+   "rig": "reardelt",
+   "weight": 30,
+   "close": true
+  },
+  {
+   "title": "Upright Row (Barbell)",
+   "group": "Shoulders",
+   "rig": "uprow",
+   "weight": 30,
+   "close": false
+  },
+  {
+   "title": "Pike Pushup",
+   "group": "Shoulders",
+   "rig": "pike",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Bicep Curl (Barbell)",
+   "group": "Arms",
+   "rig": "bcurl",
+   "weight": 30,
+   "close": false
+  },
+  {
+   "title": "Bicep Curl (Dumbbell)",
+   "group": "Arms",
+   "rig": "curl",
+   "weight": 14,
+   "close": false
+  },
+  {
+   "title": "Hammer Curl (Dumbbell)",
+   "group": "Arms",
+   "rig": "hammer",
+   "weight": 14,
+   "close": false
+  },
+  {
+   "title": "Bicep Curl (Cable)",
+   "group": "Arms",
+   "rig": "ccurl",
+   "weight": 25,
+   "close": false
+  },
+  {
+   "title": "EZ Bar Biceps Curl",
+   "group": "Arms",
+   "rig": "bcurl",
+   "weight": 25,
+   "close": true
+  },
+  {
+   "title": "Preacher Curl (Barbell)",
+   "group": "Arms",
+   "rig": "bcurl",
+   "weight": 25,
+   "close": true
+  },
+  {
+   "title": "Concentration Curl",
+   "group": "Arms",
+   "rig": "curl",
+   "weight": 12,
+   "close": true
+  },
+  {
+   "title": "Incline Curl (Dumbbell)",
+   "group": "Arms",
+   "rig": "curl",
+   "weight": 10,
+   "close": true
+  },
+  {
+   "title": "Triceps Pushdown",
+   "group": "Arms",
+   "rig": "pushdown",
+   "weight": 25,
+   "close": false
+  },
+  {
+   "title": "Triceps Rope Pushdown",
+   "group": "Arms",
+   "rig": "pushdown",
+   "weight": 22.5,
+   "close": true
+  },
+  {
+   "title": "Triceps Extension (Dumbbell)",
+   "group": "Arms",
+   "rig": "ohext",
+   "weight": 20,
+   "close": false
+  },
+  {
+   "title": "Overhead Triceps Extension (Cable)",
+   "group": "Arms",
+   "rig": "ohext",
+   "weight": 20,
+   "close": true
+  },
+  {
+   "title": "Skullcrusher (Barbell)",
+   "group": "Arms",
+   "rig": "ohext",
+   "weight": 25,
+   "close": true
+  },
+  {
+   "title": "Triceps Dip",
+   "group": "Arms",
+   "rig": "dip",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Bench Dip",
+   "group": "Arms",
+   "rig": "dip",
+   "weight": 0,
+   "close": true
+  },
+  {
+   "title": "Close Grip Bench Press",
+   "group": "Arms",
+   "rig": "bench",
+   "weight": 60,
+   "close": true
+  },
+  {
+   "title": "Diamond Push Up",
+   "group": "Arms",
+   "rig": "diapush",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Squat (Barbell)",
+   "group": "Legs",
+   "rig": "squat",
+   "weight": 100,
+   "close": false
+  },
+  {
+   "title": "Front Squat",
+   "group": "Legs",
+   "rig": "fsquat",
+   "weight": 70,
+   "close": false
+  },
+  {
+   "title": "Goblet Squat",
+   "group": "Legs",
+   "rig": "goblet",
+   "weight": 24,
+   "close": false
+  },
+  {
+   "title": "Squat (Bodyweight)",
+   "group": "Legs",
+   "rig": "bwsquat",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Hack Squat (Machine)",
+   "group": "Legs",
+   "rig": "squat",
+   "weight": 80,
+   "close": true
+  },
+  {
+   "title": "Leg Press (Machine)",
+   "group": "Legs",
+   "rig": "legpress",
+   "weight": 180,
+   "close": false
+  },
+  {
+   "title": "Lunge (Dumbbell)",
+   "group": "Legs",
+   "rig": "lunge",
+   "weight": 16,
+   "close": false
+  },
+  {
+   "title": "Lunge (Barbell)",
+   "group": "Legs",
+   "rig": "lungebar",
+   "weight": 50,
+   "close": false
+  },
+  {
+   "title": "Lunge",
+   "group": "Legs",
+   "rig": "bwlunge",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Split Squat (Dumbbell)",
+   "group": "Legs",
+   "rig": "lunge",
+   "weight": 16,
+   "close": false
+  },
+  {
+   "title": "Bulgarian Split Squat",
+   "group": "Legs",
+   "rig": "lunge",
+   "weight": 14,
+   "close": true
+  },
+  {
+   "title": "Walking Lunge (Dumbbell)",
+   "group": "Legs",
+   "rig": "lunge",
+   "weight": 14,
+   "close": true
+  },
+  {
+   "title": "Step Up (Dumbbell)",
+   "group": "Legs",
+   "rig": "lunge",
+   "weight": 12,
+   "close": true
+  },
+  {
+   "title": "Leg Extension (Machine)",
+   "group": "Legs",
+   "rig": "legext",
+   "weight": 50,
+   "close": false
+  },
+  {
+   "title": "Seated Leg Curl (Machine)",
+   "group": "Legs",
+   "rig": "legcurl",
+   "weight": 45,
+   "close": false
+  },
+  {
+   "title": "Lying Leg Curl (Machine)",
+   "group": "Legs",
+   "rig": "legcurl",
+   "weight": 40,
+   "close": true
+  },
+  {
+   "title": "Standing Calf Raise (Dumbbell)",
+   "group": "Legs",
+   "rig": "calf",
+   "weight": 20,
+   "close": false
+  },
+  {
+   "title": "Standing Calf Raise (Machine)",
+   "group": "Legs",
+   "rig": "calf",
+   "weight": 80,
+   "close": true
+  },
+  {
+   "title": "Seated Calf Raise",
+   "group": "Legs",
+   "rig": "calf",
+   "weight": 40,
+   "close": true
+  },
+  {
+   "title": "Standing Calf Raise",
+   "group": "Legs",
+   "rig": "bwcalf",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Hip Thrust (Barbell)",
+   "group": "Legs",
+   "rig": "hipthrust",
+   "weight": 100,
+   "close": false
+  },
+  {
+   "title": "Glute Bridge",
+   "group": "Legs",
+   "rig": "bridge",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Hip Abduction (Machine)",
+   "group": "Legs",
+   "rig": "abduct",
+   "weight": 50,
+   "close": false
+  },
+  {
+   "title": "Hip Adduction (Machine)",
+   "group": "Legs",
+   "rig": "adduct",
+   "weight": 50,
+   "close": false
+  },
+  {
+   "title": "Kettlebell Swing",
+   "group": "Legs",
+   "rig": "kbswing",
+   "weight": 24,
+   "close": false
+  },
+  {
+   "title": "Crunch",
+   "group": "Core",
+   "rig": "crunch",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Sit Up",
+   "group": "Core",
+   "rig": "crunch",
+   "weight": 0,
+   "close": true
+  },
+  {
+   "title": "Cable Crunch",
+   "group": "Core",
+   "rig": "crunch",
+   "weight": 0,
+   "close": true
+  },
+  {
+   "title": "Hanging Leg Raise",
+   "group": "Core",
+   "rig": "legraise",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Knee Raise (Captain’s Chair)",
+   "group": "Core",
+   "rig": "legraise",
+   "weight": 0,
+   "close": true
+  },
+  {
+   "title": "Plank",
+   "group": "Core",
+   "rig": "plank",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Side Plank",
+   "group": "Core",
+   "rig": "plank",
+   "weight": 0,
+   "close": true
+  },
+  {
+   "title": "Ab Wheel",
+   "group": "Core",
+   "rig": "plank",
+   "weight": 0,
+   "close": true
+  },
+  {
+   "title": "Russian Twist",
+   "group": "Core",
+   "rig": "crunch",
+   "weight": 0,
+   "close": true
+  },
+  {
+   "title": "Lying Leg Raise",
+   "group": "Core",
+   "rig": "legraise",
+   "weight": 0,
+   "close": true
+  },
+  {
+   "title": "Running",
+   "group": "Cardio",
+   "rig": null,
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Treadmill",
+   "group": "Cardio",
+   "rig": null,
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Cycling",
+   "group": "Cardio",
+   "rig": "bike",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Rowing Machine",
+   "group": "Cardio",
+   "rig": null,
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Elliptical Trainer",
+   "group": "Cardio",
+   "rig": null,
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Stair Machine",
+   "group": "Cardio",
+   "rig": null,
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Jump Rope",
+   "group": "Cardio",
+   "rig": null,
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Walking",
+   "group": "Cardio",
+   "rig": null,
+   "weight": 0,
+   "close": false
+  }
+ ],
+ "bodyweight": {
+  "bench": {
+   "title": "Push Up",
+   "rig": "pushup",
+   "sets": 3,
+   "reps": 12
+  },
+  "dbbench": {
+   "title": "Push Up",
+   "rig": "pushup",
+   "sets": 3,
+   "reps": 12
+  },
+  "fly": {
+   "title": "Push Up",
+   "rig": "pushup",
+   "sets": 3,
+   "reps": 12
+  },
+  "incline": {
+   "title": "Push Up",
+   "rig": "pushup",
+   "sets": 3,
+   "reps": 12
+  },
+  "incdb": {
+   "title": "Push Up",
+   "rig": "pushup",
+   "sets": 3,
+   "reps": 12
+  },
+  "row": {
+   "title": "Inverted Row",
+   "rig": "invrow",
+   "sets": 3,
+   "reps": 10
+  },
+  "dbrow": {
+   "title": "Inverted Row",
+   "rig": "invrow",
+   "sets": 3,
+   "reps": 10
+  },
+  "crow": {
+   "title": "Inverted Row",
+   "rig": "invrow",
+   "sets": 3,
+   "reps": 10
+  },
+  "pulldown": {
+   "title": "Pull Up",
+   "rig": "pullup",
+   "sets": 3,
+   "reps": 6
+  },
+  "ohp": {
+   "title": "Pike Push Up",
+   "rig": "pike",
+   "sets": 3,
+   "reps": 8
+  },
+  "press": {
+   "title": "Pike Push Up",
+   "rig": "pike",
+   "sets": 3,
+   "reps": 8
+  },
+  "lateral": {
+   "title": "Pike Push Up",
+   "rig": "pike",
+   "sets": 3,
+   "reps": 8
+  },
+  "front": {
+   "title": "Pike Push Up",
+   "rig": "pike",
+   "sets": 3,
+   "reps": 8
+  },
+  "uprow": {
+   "title": "Pike Push Up",
+   "rig": "pike",
+   "sets": 3,
+   "reps": 8
+  },
+  "pushdown": {
+   "title": "Diamond Push Up",
+   "rig": "diapush",
+   "sets": 3,
+   "reps": 10
+  },
+  "ohext": {
+   "title": "Diamond Push Up",
+   "rig": "diapush",
+   "sets": 3,
+   "reps": 10
+  },
+  "curl": {
+   "title": "Chin Up",
+   "rig": "chinup",
+   "sets": 3,
+   "reps": 6
+  },
+  "hammer": {
+   "title": "Chin Up",
+   "rig": "chinup",
+   "sets": 3,
+   "reps": 6
+  },
+  "bcurl": {
+   "title": "Chin Up",
+   "rig": "chinup",
+   "sets": 3,
+   "reps": 6
+  },
+  "ccurl": {
+   "title": "Chin Up",
+   "rig": "chinup",
+   "sets": 3,
+   "reps": 6
+  },
+  "face": {
+   "title": "Superman",
+   "rig": "superman",
+   "sets": 3,
+   "reps": 12
+  },
+  "reardelt": {
+   "title": "Superman",
+   "rig": "superman",
+   "sets": 3,
+   "reps": 12
+  },
+  "shrug": {
+   "title": "Superman",
+   "rig": "superman",
+   "sets": 3,
+   "reps": 12
+  },
+  "dbshrug": {
+   "title": "Superman",
+   "rig": "superman",
+   "sets": 3,
+   "reps": 12
+  },
+  "squat": {
+   "title": "Bodyweight Squat",
+   "rig": "bwsquat",
+   "sets": 3,
+   "reps": 20
+  },
+  "fsquat": {
+   "title": "Bodyweight Squat",
+   "rig": "bwsquat",
+   "sets": 3,
+   "reps": 20
+  },
+  "goblet": {
+   "title": "Bodyweight Squat",
+   "rig": "bwsquat",
+   "sets": 3,
+   "reps": 20
+  },
+  "legpress": {
+   "title": "Bodyweight Squat",
+   "rig": "bwsquat",
+   "sets": 3,
+   "reps": 20
+  },
+  "legext": {
+   "title": "Bodyweight Squat",
+   "rig": "bwsquat",
+   "sets": 3,
+   "reps": 20
+  },
+  "lunge": {
+   "title": "Lunge",
+   "rig": "bwlunge",
+   "sets": 3,
+   "reps": 12
+  },
+  "lungebar": {
+   "title": "Lunge",
+   "rig": "bwlunge",
+   "sets": 3,
+   "reps": 12
+  },
+  "adduct": {
+   "title": "Lunge",
+   "rig": "bwlunge",
+   "sets": 3,
+   "reps": 12
+  },
+  "deadlift": {
+   "title": "Glute Bridge",
+   "rig": "bridge",
+   "sets": 3,
+   "reps": 15
+  },
+  "rdl": {
+   "title": "Glute Bridge",
+   "rig": "bridge",
+   "sets": 3,
+   "reps": 15
+  },
+  "hipthrust": {
+   "title": "Glute Bridge",
+   "rig": "bridge",
+   "sets": 3,
+   "reps": 15
+  },
+  "kbswing": {
+   "title": "Glute Bridge",
+   "rig": "bridge",
+   "sets": 3,
+   "reps": 15
+  },
+  "legcurl": {
+   "title": "Glute Bridge",
+   "rig": "bridge",
+   "sets": 3,
+   "reps": 15
+  },
+  "abduct": {
+   "title": "Glute Bridge",
+   "rig": "bridge",
+   "sets": 3,
+   "reps": 15
+  },
+  "calf": {
+   "title": "Standing Calf Raise",
+   "rig": "bwcalf",
+   "sets": 3,
+   "reps": 20
+  }
+ },
+ "stretches": {
+  "upper": [
+   {
+    "name": "Doorway chest stretch",
+    "duration": "45 s each side"
+   },
+   {
+    "name": "Lat stretch on the rack",
+    "duration": "45 s each side"
+   },
+   {
+    "name": "Cross-body shoulder stretch",
+    "duration": "30 s each side"
+   },
+   {
+    "name": "Child’s pose",
+    "duration": "60 s"
+   }
+  ],
+  "lower": [
+   {
+    "name": "Couch stretch for the hip flexors",
+    "duration": "45 s each side"
+   },
+   {
+    "name": "Seated hamstring stretch",
+    "duration": "45 s each side"
+   },
+   {
+    "name": "Pigeon stretch",
+    "duration": "45 s each side"
+   },
+   {
+    "name": "Child’s pose",
+    "duration": "60 s"
+   }
+  ]
+ }
+}
