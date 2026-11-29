@@ -402,6 +402,10 @@ button.glass:active{transform:scale(.95)}
 .media.sub{height:424px;cursor:default}
 .media.cool{height:506px}
 .lgx .glass{color:#fff}
+.gcirc.gset{right:72px}
+.gset svg{fill:none!important;stroke:#fff;stroke-width:1.9;stroke-linecap:round}
+.keybox{display:grid;gap:10px}
+.keybox input{border:1px solid var(--ph-sep);background:var(--ph-surface);border-radius:12px;padding:11px 12px;font-size:16px;color:var(--ph-ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;min-width:0}
 .gt.bw{grid-template-columns:1fr}
 .qlabel{display:flex;justify-content:space-between;align-items:baseline}
 .linkbtn{border:0;background:none;color:var(--ph-blue);font-weight:600;font-size:14px;cursor:pointer;padding:0}
@@ -1202,7 +1206,7 @@ const G3=(function(){
 })();
 
 /* ---------- state ---------- */
-const S={tab:'today',day:'upper',plan:'upperA',equip:'gym',lib:{q:'',g:'All',sel:null,view:'ex',plan:null},screen:'home',feel:'ok',time:60,shoulder:false,session:[],steps:[],pos:0,w:0,r:0,carry:null,logs:[],
+const S={tab:'today',day:'upper',plan:'upperA',equip:'gym',hevy:{connected:false,busy:false,error:'',save:'idle',saveMsg:''},lib:{q:'',g:'All',sel:null,view:'ex',plan:null},screen:'home',feel:'ok',time:60,shoulder:false,session:[],steps:[],pos:0,w:0,r:0,carry:null,logs:[],
   timer:null,sheet:null,listening:null,hurt:null,cool:[],player:{playing:!reduceMotion,speed:1,path:true,view:'q'},
   chat:[{who:'coach',text:'Morning. Upper A today, and bench goes up to 80 kg because you got all your reps last time. Anything I should know before you start?'}],
   sugg:['c30','nogym','hotel','shoulder']};
@@ -1233,16 +1237,16 @@ const BWMAP={bench:['Push Up','pushup',3,12],dbbench:['Push Up','pushup',3,12],f
   calf:['Standing Calf Raise','bwcalf',3,20]};
 const libRow=n=>LIB.find(r=>r[0]===n);
 function planEx(x,i){const r=libRow(x[0])||[x[0],'',null];return {id:'p'+i+'-'+x[0].replace(/[^a-z]/gi,'').toLowerCase(),name:x[0],kind:x[1],anim:r[2]||'bwsquat',sets:x[2],reps:x[3],w:x[4],
-  last:[x[4],x[3]+' · '+x[3]+' · '+x[3]],why:'From your Hevy routine. When every set hits '+x[3]+' reps, it gets harder next time.',rest:x[1]==='barbell'?150:90,pr:false,alts:[]};}
+  tid:x[5]||null,last:[x[8]!=null?x[8]:x[4],x[6]||(x[3]+' · '+x[3]+' · '+x[3])],why:x[7]||('From your Hevy routine. When every set hits '+x[3]+' reps, it gets harder next time.'),rest:x[1]==='barbell'?150:90,pr:false,alts:[]};}
 function toBody(e){if(e.kind==='body')return e;const m=BWMAP[e.anim];if(!m)return e;
   return Object.assign({},e,{id:e.id+'-bw',name:m[0],kind:'body',anim:m[1],sets:Math.min(e.sets,m[2]),reps:m[3],w:0,last:[0,m[3]+' · '+m[3]+' · '+(m[3]-2)],why:'No weights today. '+m[0]+' works the same muscles as '+e.name+'.',rest:60,pr:false,alts:[]});}
 function planCov(id){let ex=0,cl=0,bw=0;const P=PLANS[id];P.ex.forEach(x=>{const r=libRow(x[0]);if(r&&r[2]){if(r[4])cl++;else ex++;}if(x[1]==='body'||(r&&BWMAP[r[2]]))bw++;});return {n:P.ex.length,ex,cl,bw,miss:P.ex.length-ex-cl};}
-function planOpts(){const o=[['upperA','Upper A · planned'],['lowerB','Lower B']];if(o.every(x=>x[0]!==S.plan))o.push([S.plan,PLANS[S.plan].name]);return o;}
+function planOpts(){const ids=PLAN_ORDER.slice(0,2);if(ids.indexOf(S.plan)<0)ids.push(S.plan);return ids.map(id=>[id,(PLANS[id].name.length>18?PLANS[id].name.slice(0,17)+'\u2026':PLANS[id].name)+(id==='upperA'?' · planned':'')]);}
 function plansHTML(){
   return '<div class="sec-cap">Your Hevy routines</div><ul class="list">'+PLAN_ORDER.map(id=>{const P=PLANS[id],c=planCov(id);
     return '<li><button class="rowbtn" data-act="plan" data-v="'+id+'"><span class="two"><span>'+esc(P.name)+(id===S.plan?' · today':'')+'</span><small>'+c.n+' exercises · '+(c.cl?c.ex+' exact, '+c.cl+' close match':'all with exact 3D demos')+(c.bw===c.n?' · no-weights version':'')+'</small></span>'+
       '<span class="lead">'+(c.miss?'<span class="tag t-ca">'+c.miss+' missing</span>':'<span class="tag t-ok">Covered</span>')+I.chev+'</span></button></li>';}).join('')+'</ul>'+
-    '<p class="hint">Every routine starts with 5 minutes on the bike. In the real app this list comes straight from your Hevy account, custom routines included.</p>';
+    '<p class="hint">'+(PLANS[PLAN_ORDER[0]]&&PLANS[PLAN_ORDER[0]].hevy?'These are your routines from Hevy. Every one starts with 5 minutes on the bike.':'Examples for now. Connect Hevy in Settings to see your own routines here. Every routine starts with 5 minutes on the bike.')+'</p>';
 }
 function sheetPlan(id){const P=PLANS[id];
   const rows=P.ex.map(x=>{const r=libRow(x[0]),tag=!r||!r[2]?'<span class="tag t-ca">No demo</span>':r[4]?'<span class="tag t-cl">Close match</span>':'<span class="tag t-ok">3D demo</span>';
@@ -1313,6 +1317,7 @@ const I={
   today:'<svg viewBox="0 0 24 24"><path d="M3 9v6M6.5 6v12M17.5 6v12M21 9v6M6.5 12h11"/></svg>',
   week:'<svg viewBox="0 0 24 24"><path d="M5 19v-6M10 19V8M15 19v-4M20 19V5"/></svg>',
   coach:'<svg viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/></svg>',
+  gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>',
   library:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>',
   mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
   swap:'<svg viewBox="0 0 24 24"><path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/></svg>',
@@ -1355,10 +1360,11 @@ function vToday(){
   return status('9:41',true)+'<div class="sb">'+
     '<div class="media home lgx">'+stage(e0.anim,false,e0.w).replace('<div class="stage3d"','<div class="stage3d" data-zoom=".74" data-ty="-.3"')+
       '<div class="ov ov-t"><div class="date">Saturday, 28 Nov</div><h3>Today</h3></div>'+
+      '<button class="gcirc gset glass" data-act="settings" aria-label="Settings">'+I.gear+'</button>'+
       '<button class="gcirc glass" data-act="tab" data-v="coach" aria-label="Ask your coach">'+I.spark+'</button>'+
       '<div class="ov ov-b"><div class="gcard glass">'+
         '<div class="gc-top"><div class="gc-t"><b>'+sessionTitle()+'</b><span>'+minutes()+' min · '+S.session.length+' exercises · '+esc(e0.name)+' first</span></div><button class="gplay glass" data-act="start" aria-label="Start workout">'+I.play+'</button></div>'+
-        '<div class="gc-stats"><div><b>2 of 4</b><span>Workouts</span><i><u style="width:50%"></u></i></div><div><b>38</b><span>of 64 sets</span><i><u style="width:59%"></u></i></div><div><b>6:10</b><span>Slept</span><i><u style="width:77%"></u></i></div></div>'+
+        heroStats()+
       '</div></div>'+
     '</div>'+
     '<div class="qlabel">Session<button class="linkbtn" data-act="plans">All plans</button></div>'+seg('day',planOpts(),S.plan)+
@@ -1376,7 +1382,7 @@ function vWeek(){
   const li=rows.map(r=>'<li><span class="two"><span>'+r[0]+' · '+r[1]+'</span>'+(r[2]?'<small>'+r[2]+'</small>':'')+'</span><span class="r'+(r[4]?' st-'+r[4]:'')+'">'+r[3]+'</span></li>').join('');
   return status('9:41',true)+'<div class="sb">'+
     hero('bench',80,'Week 3 of 5 · Strength block','This Week','<div class="gcard glass"><div class="gc-row"><span>Bench Press · top set, 8 weeks</span><b>80 kg today</b></div>'+chart()+'</div>')+
-    '<div class="sec-cap">Days</div><ul class="list">'+li+'</ul>'+
+    (HV&&HV.workouts&&HV.workouts.length?hevyRecent():'<div class="sec-cap">Days</div><ul class="list">'+li+'</ul>')+
     '<p class="hint">Week 5 is a lighter deload week. The next block starts on 21 Dec.</p>'+
   '</div>'+tabbar();
 }
@@ -1513,8 +1519,7 @@ function vSummary(){
   const e0=S.session[0];
   return status('10:44',true)+'<div class="sb">'+
     hero(e0.anim,e0.w,'Workout complete',sessionTitle(),card,'sum')+
-    '<ul class="list"><li><span>Saved to Hevy</span><span class="r ok-row">✓</span></li><li><span>Saved to Apple Health</span><span class="r ok-row">✓</span></li></ul>'+
-    '<p class="hint" style="margin-top:-8px">Prototype: nothing was actually sent.</p>'+
+    hevySummaryRows()+
     (lines.length?'<div class="sec-cap">Next time</div><ul class="list">'+lines.slice(0,5).join('')+'</ul>':'')+
     '<div class="qlabel">Anything hurt?</div>'+seg('hurt',[['no','No'],['shoulder','Shoulder'],['back','Back'],['knee','Knee']],S.hurt)+
     (S.hurt?'<p class="reply">'+hurtReply[S.hurt]+'</p>':'')+
@@ -1555,14 +1560,14 @@ const LIB=[
  ['Running','Cardio',null],['Treadmill','Cardio',null],['Cycling','Cardio','bike',0],['Rowing Machine','Cardio',null],['Elliptical Trainer','Cardio',null],['Stair Machine','Cardio',null],['Jump Rope','Cardio',null],['Walking','Cardio',null]
 ];
 const LIBG=['All','Chest','Back','Shoulders','Arms','Legs','Core','Cardio'];
-function libCounts(){let ex=0,cl=0,ca=0;LIB.forEach(r=>{if(!r[2])ca++;else if(r[4])cl++;else ex++;});return {ex,cl,ca,all:LIB.length,pat:Object.keys(PNAME).length};}
+function libCounts(){let ex=0,cl=0,ca=0,no=0;LIB.forEach(r=>{if(!r[2]){if(r[5]==='none')no++;else ca++;}else if(r[4])cl++;else ex++;});return {ex,cl,ca,no,all:LIB.length,pat:Object.keys(PNAME).length};}
 function libRows(){
   const q=S.lib.q.trim().toLowerCase();
   const rows=LIB.map((r,i)=>[r,i]).filter(([r])=>(S.lib.g==='All'||r[1]===S.lib.g)&&(!q||r[0].toLowerCase().indexOf(q)>=0));
   if(!rows.length) return '<li><span class="soft">No exercise matches “'+esc(S.lib.q)+'”. In the real app, your own custom exercises show up here too.</span></li>';
   return rows.map(([r,i])=>{
-    const tag=!r[2]?'<span class="tag t-ca">Cardio</span>':r[4]?'<span class="tag t-cl">Close match</span>':'<span class="tag t-ok">3D demo</span>';
-    const sub=!r[2]?'No movement demo needed':r[4]?'Shown with the '+PNAME[r[2]]+' demo':r[1];
+    const tag=!r[2]?(r[5]==='none'?'<span class="tag t-ca">No demo yet</span>':'<span class="tag t-ca">Cardio</span>'):r[4]?'<span class="tag t-cl">Close match</span>':'<span class="tag t-ok">3D demo</span>';
+    const sub=!r[2]?(r[5]==='none'?r[1]+' · no movement demo yet':'No movement demo needed'):r[4]?'Shown with the '+PNAME[r[2]]+' demo':r[1];
     return r[2]?'<li><button class="rowbtn" data-act="libsel" data-v="'+i+'"><span class="two"><span>'+esc(r[0])+'</span><small>'+sub+'</small></span><span class="lead">'+tag+I.chev+'</span></button></li>'
                :'<li><span class="two"><span>'+esc(r[0])+'</span><small>'+sub+'</small></span>'+tag+'</li>';
   }).join('');
@@ -1570,8 +1575,8 @@ function libRows(){
 function vLib(){
   const c=libCounts();
   let h=status('9:41',true)+'<div class="sb">'+
-    hero('deadlift',120,'From Hevy','Library','<div class="gcard glass"><div class="cov"><div><b class="c-ok">'+c.ex+'</b><span>exact 3D demo</span></div><div><b class="c-cl">'+c.cl+'</b><span>close match</span></div><div><b class="c-ca">'+c.ca+'</b><span>cardio, no demo</span></div></div>'+
-      '<p class="hint" style="margin-top:8px">All '+c.all+' exercises are covered, using '+c.pat+' movement demos.</p></div>')+
+    hero('deadlift',120,HV?'From your Hevy':'From Hevy','Library','<div class="gcard glass"><div class="cov"><div><b class="c-ok">'+c.ex+'</b><span>exact 3D demo</span></div><div><b class="c-cl">'+c.cl+'</b><span>close match</span></div><div><b class="c-ca">'+(c.ca+c.no)+'</b><span>'+(c.no?'cardio or no demo yet':'cardio, no demo')+'</span></div></div>'+
+      '<p class="hint" style="margin-top:8px">'+(HV?c.all+' exercises from your Hevy, matched to '+c.pat+' movement demos.'+(c.no?' '+c.no+' still need one.':''):'All '+c.all+' exercises are covered, using '+c.pat+' movement demos.')+'</p></div>')+
     seg('libview',[['ex','Exercises'],['plans','Plans']],S.lib.view)+(S.lib.view==='plans'?plansHTML():
     '<div class="lib-head glass lgp"><label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="lib-q" autocomplete="off" placeholder="Search exercises" value="'+esc(S.lib.q)+'" aria-label="Search exercises"></label>'+
     '<div class="chiprow">'+LIBG.map(g=>'<button class="pill-btn glass'+(S.lib.g===g?' on':'')+'" data-act="libg" data-v="'+g+'">'+g+'</button>').join('')+'</div></div>'+
@@ -1581,6 +1586,139 @@ function vLib(){
   if(S.lib.sel!=null){const r=LIB[S.lib.sel];h+=sheetTech({name:r[0],anim:r[2],w:r[3],note:r[4]?'Close match: '+PNAME[r[2]]+' demo':''});}
   return h;
 }
+/* ---------- Hevy: in the Spotter app the phone makes the calls, with the API key in the Keychain ---------- */
+const NATIVE=(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.spotter)||null;
+const Hevy={
+  inApp:!!NATIVE,
+  call(msg){return NATIVE?NATIVE.postMessage(msg):Promise.resolve({status:0,error:'app only'});},
+  async get(path){const r=await this.call({op:'hevy.request',method:'GET',path:path});if(!r||r.status!==200)throw hevyErr(r);return JSON.parse(r.body||'{}');},
+  async post(path,obj){const r=await this.call({op:'hevy.request',method:'POST',path:path,body:JSON.stringify(obj)});if(!r||r.status<200||r.status>=300)throw hevyErr(r);return r.body?JSON.parse(r.body):{};},
+  async pages(path,key,size,max){let out=[],page=1,count=1;while(page<=count&&page<=max){const d=await this.get(path+'?page='+page+'&pageSize='+size);out=out.concat(d[key]||[]);count=d.page_count||1;page++;}return out;}
+};
+function hevyErr(r){const s=r&&r.status;return new Error(s===401?'Hevy didn’t accept the key. Copy it again from hevy.com › Settings › Developer.':s===403?'Hevy says this account can’t do that. The API needs Hevy Pro.':s===429?'Hevy asked us to slow down. Try again in a minute.':!s?'Couldn’t reach Hevy. Check the connection and try again.':'Hevy answered '+s+'. Try again in a minute.');}
+let HV=null;
+const LIB_DEFAULT=LIB.slice(),PLANS_DEFAULT=Object.assign({},PLANS),ORDER_DEFAULT=PLAN_ORDER.slice();
+const MUSCLE={chest:'Chest',lats:'Back',upper_back:'Back',lower_back:'Back',traps:'Back',neck:'Back',shoulders:'Shoulders',biceps:'Arms',triceps:'Arms',forearms:'Arms',quadriceps:'Legs',hamstrings:'Legs',glutes:'Legs',calves:'Legs',adductors:'Legs',abductors:'Legs',abdominals:'Core',cardio:'Cardio',full_body:'Other',other:'Other'};
+const LEGS=['quadriceps','hamstrings','glutes','calves','adductors','abductors'];
+const GUESS=[[/bike|cycling|spin/,'bike'],[/front squat/,'fsquat'],[/goblet/,'goblet'],[/leg press|hack squat/,'legpress'],[/split squat|lunge|step.?up/,'L'],[/squat/,'S'],[/romanian|rdl|stiff.?leg|good morning/,'rdl'],[/deadlift|rack pull/,'deadlift'],
+  [/hip thrust/,'hipthrust'],[/bridge/,'bridge'],[/leg extension/,'legext'],[/leg curl|hamstring curl/,'legcurl'],[/calf/,'C'],[/abduct/,'abduct'],[/adduct/,'adduct'],[/swing/,'kbswing'],
+  [/pike/,'pike'],[/diamond/,'diapush'],[/push.?up/,'pushup'],[/incline.*(dumbbell)/,'incdb'],[/incline/,'incline'],[/fly|pec deck|butterfly|crossover/,'fly'],[/chest press|bench press.*dumbbell|dumbbell.*bench/,'dbbench'],[/bench press|floor press/,'bench'],[/dip/,'dip'],
+  [/pull.?up/,'pullup'],[/chin.?up/,'chinup'],[/pulldown|pull down/,'pulldown'],[/inverted row/,'invrow'],[/upright row/,'uprow'],[/cable row|seated row|machine row/,'crow'],[/row/,'R'],[/face pull/,'face'],[/shrug/,'H'],[/rear delt|reverse fly/,'reardelt'],
+  [/lateral raise/,'lateral'],[/front raise/,'front'],[/arnold|shoulder press|seated.*press|dumbbell.*overhead|overhead.*dumbbell/,'ohp'],[/overhead press|military|push press/,'press'],
+  [/hammer/,'hammer'],[/cable.*curl|curl.*cable/,'ccurl'],[/barbell curl|ez bar|preacher|bicep curl \(barbell\)/,'bcurl'],[/curl/,'curl'],[/pushdown|push down/,'pushdown'],[/skull|extension/,'ohext'],
+  [/plank|ab wheel|rollout/,'plank'],[/crunch|sit.?up|twist|dead bug/,'crunch'],[/leg raise|knee raise/,'legraise'],[/superman|hyperextension|back extension/,'superman']];
+function guessAnim(title){const t=title.toLowerCase(),db=/dumbbell/.test(t),bb=/barbell/.test(t);for(const [re,a] of GUESS){if(!re.test(t))continue;
+  if(a==='S')return /bodyweight|air/.test(t)?'bwsquat':'squat';if(a==='L')return db?'lunge':bb?'lungebar':'bwlunge';if(a==='C')return db||/machine/.test(t)?'calf':'bwcalf';if(a==='R')return db?'dbrow':'row';if(a==='H')return db?'dbshrug':'shrug';return a;}return null;}
+function kindOf(title,type){const t=title.toLowerCase();if(/reps_only|bodyweight|duration/.test(type||''))return 'body';if(/barbell/.test(t))return 'barbell';if(/dumbbell|kettlebell/.test(t))return 'db';if(/cable/.test(t))return 'cable';if(/machine|smith/.test(t))return 'machine';return 'machine';}
+function hevyLoad(){try{return JSON.parse(localStorage.getItem('spotter.hevy')||'null');}catch(e){return null;}}
+function hevyStore(c){try{localStorage.setItem('spotter.hevy',JSON.stringify(c));}catch(e){}}
+function applyHevy(c){
+  HV=c;if(!c)return;
+  const tmpl={};(c.templates||[]).forEach(t=>{tmpl[t[0]]={title:t[1],type:t[2],muscle:t[3]};});HV.tmpl=tmpl;
+  /* last time, per exercise, from the newest workouts */
+  const last={};(c.workouts||[]).forEach(w=>(w.exercises||[]).forEach(x=>{if(last[x.exercise_template_id])return;const ss=(x.sets||[]).filter(s=>s.type!=='warmup');if(!ss.length)return;
+    last[x.exercise_template_id]={w:Math.max(0,...ss.map(s=>s.weight_kg||0)),reps:ss.map(s=>s.reps||0)};}));HV.last=last;
+  /* the library: every exercise in your Hevy, each with its demo, a close match, or none yet */
+  const byName={};LIB_DEFAULT.forEach(r=>{byName[r[0]]=r;});
+  LIB.length=0;
+  (c.templates||[]).forEach(t=>{const known=byName[t[1]];if(known){LIB.push(known);return;}
+    const g=MUSCLE[t[3]]||'Other',a=guessAnim(t[1]),cardio=g==='Cardio'||/distance/.test(t[2]||'');
+    LIB.push([t[1],g,a||(cardio?null:null),a&&/barbell/i.test(t[1])?60:a&&/dumbbell/i.test(t[1])?16:0,a&&a!=='bike'?1:0,cardio&&!a?'cardio':(!a?'none':'')]);});
+  if(!LIB.length)LIB_DEFAULT.forEach(r=>LIB.push(r));
+  if(LIBG.indexOf('Other')<0&&LIB.some(r=>r[1]==='Other'))LIBG.push('Other');
+  /* your routines become the plans */
+  const routines=(c.routines||[]).filter(r=>(r.exercises||[]).length);
+  if(!routines.length)return;
+  Object.keys(PLANS).forEach(k=>delete PLANS[k]);PLAN_ORDER.length=0;
+  routines.forEach(r=>{const ex=[];let legs=0;
+    r.exercises.forEach(x=>{const t=tmpl[x.exercise_template_id]||{title:x.title,type:'',muscle:''};if(/distance/.test(t.type||''))return;
+      if(LEGS.indexOf(t.muscle)>=0)legs++;
+      const ss=(x.sets||[]).filter(s=>s.type!=='warmup'),s0=ss[0]||{},k=kindOf(t.title||x.title,t.type);
+      const reps=s0.reps||(s0.rep_range&&s0.rep_range.start)||10,lp=last[x.exercise_template_id];
+      let w=k==='body'?0:(s0.weight_kg||(lp&&lp.w)||0),why='From your Hevy routine.';
+      if(lp&&k!=='body'&&lp.w&&lp.reps.length&&lp.reps.every(n=>n>=reps)){w=lp.w+STEP[k];why='You got '+lp.reps.join(', ')+' at '+fmt(lp.w)+' kg last time, so it goes up '+fmt(STEP[k])+' kg.';}
+      else if(lp&&lp.reps.length)why='Last time '+lp.reps.join(', ')+'. Same until every set hits '+reps+'.';
+      ex.push([t.title||x.title,k,Math.max(1,ss.length||3),reps,w,x.exercise_template_id,lp?lp.reps.join(' · '):'',why,lp&&k!=='body'?lp.w:null]);});
+    if(!ex.length)return;const id='h-'+r.id;PLANS[id]={name:r.title,day:legs>ex.length/2?'lower':'upper',hevy:true,ex:ex};PLAN_ORDER.push(id);});
+  if(!PLAN_ORDER.length){Object.assign(PLANS,PLANS_DEFAULT);ORDER_DEFAULT.forEach(x=>PLAN_ORDER.push(x));}
+  if(!PLANS[S.plan]){S.plan=PLAN_ORDER[0];S.day=PLANS[S.plan].day;}
+}
+async function hevySync(){
+  if(!Hevy.inApp||!S.hevy.connected)return;
+  S.hevy.busy=true;S.hevy.error='';render();
+  try{
+    const templates=await Hevy.pages('/v1/exercise_templates','exercise_templates',100,12);
+    const routines=await Hevy.pages('/v1/routines','routines',10,10);
+    const workouts=await Hevy.pages('/v1/workouts','workouts',10,4);
+    let user=null;try{user=(await Hevy.get('/v1/user/info')).data||null;}catch(e){}
+    const c={templates:templates.map(t=>[t.id,t.title,t.type,t.primary_muscle_group]),routines:routines,workouts:workouts,user:user,syncedAt:Date.now()};
+    hevyStore(c);applyHevy(c);
+  }catch(e){S.hevy.error=e.message;}
+  S.hevy.busy=false;render();
+}
+async function hevyConnect(){
+  const el=document.getElementById('hevy-key'),key=((el&&el.value)||'').trim();if(!key)return;
+  S.hevy.busy=true;S.hevy.error='';render();
+  const r=await Hevy.call({op:'hevy.connect',key:key});
+  S.hevy.busy=false;
+  if(r&&r.ok){S.hevy.connected=true;hevySync();}else{S.hevy.error=hevyErr(r).message;render();}
+}
+async function hevyDisconnect(){await Hevy.call({op:'hevy.disconnect'});S.hevy.connected=false;HV=null;hevyStore(null);
+  LIB.length=0;LIB_DEFAULT.forEach(r=>LIB.push(r));Object.keys(PLANS).forEach(k=>delete PLANS[k]);Object.assign(PLANS,PLANS_DEFAULT);PLAN_ORDER.length=0;ORDER_DEFAULT.forEach(x=>PLAN_ORDER.push(x));
+  if(!PLANS[S.plan]){S.plan='upperA';S.day='upper';}render();}
+const HEVY_NAME={'Bench Press':'Bench Press (Barbell)','Barbell Row':'Bent Over Row (Barbell)','Seated Dumbbell Press':'Seated Overhead Press (Dumbbell)','Lat Pulldown':'Lat Pulldown (Cable)','Back Squat':'Squat (Barbell)','Deadlift':'Deadlift (Barbell)',
+  'Romanian Deadlift':'Romanian Deadlift (Barbell)','Neutral-Grip DB Press':'Bench Press (Dumbbell)','Dumbbell Bench Press':'Bench Press (Dumbbell)','Pike Push Up':'Pike Pushup','Bodyweight Squat':'Squat (Bodyweight)'};
+function templateFor(e){if(e.tid)return e.tid;if(!HV||!HV.tmpl)return null;const want=[e.name,HEVY_NAME[e.name]].filter(Boolean).map(s=>s.toLowerCase());
+  for(const id in HV.tmpl){const t=HV.tmpl[id].title.toLowerCase();if(want.indexOf(t)>=0)return id;}
+  for(const id in HV.tmpl){const t=HV.tmpl[id].title.toLowerCase();if(want.some(w=>t.indexOf(w)===0))return id;}return null;}
+function iso(ms){return new Date(ms).toISOString().replace(/\.\d{3}Z$/,'Z');}
+async function hevySave(){
+  if(!Hevy.inApp||!S.hevy.connected||S.hevy.save==='saving'||S.hevy.save==='saved')return;
+  S.hevy.save='saving';S.hevy.saveMsg='';render();
+  const exercises=[],skipped=[];
+  const bike=HV&&HV.tmpl&&Object.keys(HV.tmpl).find(id=>/cycling|bike/i.test(HV.tmpl[id].title));
+  if(bike)exercises.push({exercise_template_id:bike,superset_id:null,notes:'Warm-up',sets:[{type:'normal',weight_kg:null,reps:null,distance_meters:null,duration_seconds:300,custom_metric:null,rpe:null}]});
+  S.session.forEach((e,i)=>{const ls=S.logs.filter(l=>l.exi===i);if(!ls.length)return;const tid=templateFor(e);if(!tid){skipped.push(e.name);return;}
+    exercises.push({exercise_template_id:tid,superset_id:null,notes:null,sets:ls.map(l=>({type:l.warm?'warmup':'normal',weight_kg:l.kind==='body'?null:l.w,reps:l.r,distance_meters:null,duration_seconds:null,custom_metric:null,rpe:[6,7,7.5,8,8.5,9,9.5,10].indexOf(l.rpe)>=0?l.rpe:null}))});});
+  try{
+    await Hevy.post('/v1/workouts',{workout:{title:sessionTitle(),description:'Logged with Spotter',start_time:iso(S.startedAt||Date.now()-3600e3),end_time:iso(Date.now()),is_private:false,exercises:exercises}});
+    S.hevy.save='saved';S.hevy.saveMsg=skipped.length?'Not in your Hevy exercises, so left out: '+skipped.join(', ')+'.':'';
+    hevySync();
+  }catch(e){S.hevy.save='failed';S.hevy.saveMsg=e.message;}
+  render();
+}
+function weekStats(){if(!HV||!HV.workouts)return null;const now=new Date(),d=(now.getDay()+6)%7,mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-d).getTime();
+  const ws=HV.workouts.filter(w=>new Date(w.start_time).getTime()>=mon);return {n:ws.length,sets:ws.reduce((a,w)=>a+(w.exercises||[]).reduce((b,x)=>b+(x.sets||[]).filter(s=>s.type!=='warmup').length,0),0)};}
+function hevyRecent(){if(!HV||!HV.workouts||!HV.workouts.length)return '';
+  const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  return '<div class="sec-cap">Recent workouts in Hevy</div><ul class="list">'+HV.workouts.slice(0,7).map(w=>{const s=new Date(w.start_time),m=Math.max(1,Math.round((new Date(w.end_time)-s)/60000)),n=(w.exercises||[]).reduce((b,x)=>b+(x.sets||[]).filter(t=>t.type!=='warmup').length,0);
+    return '<li><span class="two"><span>'+days[s.getDay()]+' '+s.getDate()+' · '+esc(w.title||'Workout')+'</span><small>'+m+' min · '+(w.exercises||[]).length+' exercises · '+n+' sets</small></span><span class="r st-ok">Done</span></li>';}).join('')+'</ul>';}
+function ago(ms){const m=Math.round((Date.now()-ms)/60000);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago';}
+function sheetSettings(){
+  const h=S.hevy;let body;
+  if(!Hevy.inApp)body='<ul class="list inset"><li><span class="two"><span>Connect Hevy in the Spotter app</span><small>Open Settings in the app on your iPhone and paste your Hevy API key. It’s kept in the iPhone’s Keychain. This preview can’t reach Hevy.</small></span></li></ul>';
+  else if(h.connected)body='<ul class="list inset"><li><span class="two"><span>Connected'+(HV&&HV.user&&HV.user.username?' as '+esc(HV.user.username):'')+'</span><small>'+(HV?(PLAN_ORDER.length+' routines · '+LIB.length+' exercises · '+((HV.workouts||[]).length)+' recent workouts · synced '+ago(HV.syncedAt)):'Not synced yet')+'</small></span><span class="tag t-ok">On</span></li>'+
+    '<li><button class="rowbtn" data-act="hevysync"><span>'+(h.busy?'Syncing…':'Sync now')+'</span>'+I.chev+'</button></li>'+
+    '<li><button class="rowbtn" data-act="hevyoff"><span style="color:var(--ph-red)">Disconnect Hevy</span></button></li></ul>';
+  else body='<div class="ph-card inset keybox"><label class="cap" for="hevy-key">Your Hevy API key</label><input id="hevy-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste it here"><p class="hint">Hevy Pro: on hevy.com, open Settings › Developer and create a key. It stays on this iPhone, in the Keychain.</p>'+
+    '<button class="btn-go" data-act="hevyconnect">'+(h.busy?'Connecting…':'Connect Hevy')+'</button></div>';
+  return '<div class="backdrop" data-act="close"></div><div class="sheet" role="dialog" aria-label="Settings">'+
+    '<div class="grabber"></div><div class="sheet-h"><h4>Settings<small>Spotter 0.2</small></h4><button class="xbtn glass" data-act="close" aria-label="Close">'+I.x+'</button></div>'+
+    '<div class="sec-cap">Hevy</div>'+body+(h.error?'<p class="reply" style="color:var(--ph-red)">'+esc(h.error)+'</p>':'')+
+    '<div class="sec-cap">Apple Health</div><ul class="list inset"><li><span class="two"><span>Not connected yet</span><small>Sleep and heart rate on Today are examples for now.</small></span></li></ul></div>';
+}
+function hevyInit(){if(!Hevy.inApp)return;Hevy.call({op:'hevy.status'}).then(r=>{S.hevy.connected=!!(r&&r.connected);const c=S.hevy.connected?hevyLoad():null;if(c)applyHevy(c);render();
+  if(S.hevy.connected&&(!c||Date.now()-c.syncedAt>3*3600e3))hevySync();});}
+function heroStats(){const w=weekStats();if(!w)return '<div class="gc-stats"><div><b>2 of 4</b><span>Workouts</span><i><u style="width:50%"></u></i></div><div><b>38</b><span>of 64 sets</span><i><u style="width:59%"></u></i></div><div><b>6:10</b><span>Slept</span><i><u style="width:77%"></u></i></div></div>';
+  return '<div class="gc-stats"><div><b>'+w.n+'</b><span>Workouts this week</span><i><u style="width:'+Math.min(100,w.n*25)+'%"></u></i></div><div><b>'+w.sets+'</b><span>Sets this week</span><i><u style="width:'+Math.min(100,Math.round(w.sets/64*100))+'%"></u></i></div><div><b>6:10</b><span>Slept · example</span><i><u style="width:77%"></u></i></div></div>';}
+function hevySummaryRows(){const h=S.hevy;let row;
+  if(!Hevy.inApp)row='<li><span class="two"><span>Hevy</span><small>Saves from the Spotter app on your iPhone</small></span></li>';
+  else if(!h.connected)row='<li><button class="rowbtn" data-act="settings"><span class="two"><span>Connect Hevy to save this workout</span><small>Settings \u203a Hevy</small></span>'+I.chev+'</button></li>';
+  else if(h.save==='saved')row='<li><span class="two"><span>Saved to Hevy</span>'+(h.saveMsg?'<small>'+esc(h.saveMsg)+'</small>':'')+'</span><span class="r ok-row">✓</span></li>';
+  else if(h.save==='saving')row='<li><span>Saving to Hevy\u2026</span></li>';
+  else row='<li><button class="rowbtn" data-act="hevypost"><span class="two"><span style="color:var(--ph-blue)">'+(h.save==='failed'?'Try saving to Hevy again':'Save to Hevy')+'</span><small>'+(h.saveMsg?esc(h.saveMsg):'Adds this workout to your Hevy history')+'</small></span>'+I.chev+'</button></li>';
+  return '<ul class="list">'+row+'<li><span class="two"><span>Apple Health</span><small>Not connected yet</small></span></li></ul>';}
+
 /* ---------- lens: the scene bends near each glass edge ---------- */
 function lensRound(id,w,h){const r=w/2,e=Math.max(6,Math.min(30,r*.5)),o=(1-e/r).toFixed(3);
   const svg="<svg xmlns='http://www.w3.org/2000/svg' width='"+w+"' height='"+h+"'><defs><linearGradient id='x' x1='0' x2='1'><stop offset='0' stop-color='#ff0000'/><stop offset='1' stop-color='#000000'/></linearGradient>"+
@@ -1614,6 +1752,7 @@ function render(){
   else if(S.screen==='cool') h=vCool();
   else if(S.screen==='summary') h=vSummary();
   else h=S.tab==='week'?vWeek():S.tab==='coach'?vCoach():S.tab==='library'?vLib():vToday();
+  if(S.sheet==='settings'&&S.screen!=='workout')h+=sheetSettings();
   scr.classList.remove('past');
   scr.innerHTML='<div class="island"></div>'+h+'<div class="home-ind"></div>';
   if(G3){const pl=scr.querySelector('.sheet .stage3d'),st=pl||scr.querySelector('.stage3d');if(st)G3.attach(st,st.dataset.rig,st.dataset.path==='1',st.dataset.w!=null?Number(st.dataset.w):S.w,pl?S.player.view:'q',!!pl);else G3.detach();}
@@ -1700,7 +1839,7 @@ scr.addEventListener('click',ev=>{
     case 'plan':S.lib.plan=v;break;
     case 'startplan':S.plan=v;S.day=PLANS[v].day;S.lib.plan=null;S.prevTab=S.tab;S.tab='today';break;
     case 'time':S.time=Number(v);break;
-    case 'start':build();buildSteps();S.logs=[];S.carry=null;S.hurt=null;S.sheet=null;startTimer('warmup',300);return;
+    case 'start':S.startedAt=Date.now();S.hevy.save='idle';S.hevy.saveMsg='';build();buildSteps();S.logs=[];S.carry=null;S.hurt=null;S.sheet=null;startTimer('warmup',300);return;
     case 'tskip':timerDone();return;
     case 'bump':if(S.timer){S.timer.base+=30;S.timer.total+=30;S.timer.left+=30;drawTimer();}return;
     case 'w+':S.w=Math.round((S.w+STEP[curEx().kind])*100)/100;break;
@@ -1712,6 +1851,11 @@ scr.addEventListener('click',ev=>{
     case 'tech':S.sheet='tech';break;
     case 'swap':S.sheet='swap';break;
     case 'close':S.sheet=null;S.lib.sel=null;S.lib.plan=null;break;
+    case 'settings':S.sheet='settings';break;
+    case 'hevyconnect':hevyConnect();return;
+    case 'hevysync':hevySync();return;
+    case 'hevyoff':hevyDisconnect();return;
+    case 'hevypost':hevySave();return;
     case 'libsel':S.lib.sel=Number(v);break;
     case 'libg':S.lib.g=v;break;
     case 'pp':S.player.playing=!S.player.playing;break;
@@ -1737,7 +1881,7 @@ scr.addEventListener('submit',ev=>{
   render();const n=document.getElementById('coach-input');if(n)n.focus();
 });
 window.addEventListener('resize',()=>{if(G3)render();else sizeCanvases();});
-build();render();
+build();render();hevyInit();
 })();
 </script>
 
