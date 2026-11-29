@@ -13,8 +13,19 @@ scripts/install-spotter.sh
 ```
 
 It signs with the same team as Lex. With a free Apple account the install lasts 7 days; run it
-again to renew. The first time, trust the developer in Settings › General › VPN & Device
-Management.
+again to renew, or let the Mac do it:
+
+```bash
+scripts/install-spotter.sh --auto-renew on
+```
+
+That adds a launchd job (`dev.lex.spotter-renew`) that checks every two hours, renews Spotter
+once it has less than four days left and the iPhone is unlocked nearby, and notifies you if it
+can't. It logs to `~/Library/Logs/Spotter-iPhone.log`. The job builds the checkout the script is
+in, so keep that folder on a branch that has Spotter (a git worktree of its own works well, so
+the main checkout can stay on `main`). `--auto-renew off` removes it.
+
+The first time, trust the developer in Settings › General › VPN & Device Management.
 
 ## Layout
 
