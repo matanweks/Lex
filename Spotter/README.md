@@ -30,7 +30,7 @@ On your Mac, with Xcode and your iPhone connected and unlocked:
 scripts/install-spotter.sh
 ```
 
-Then paste your Hevy API key in Spotter (Hevy Pro: Settings › Developer on hevy.com). It signs
+Then paste your Hevy API key in Spotter (Hevy Pro: sign in at developers.hevy.com/api-key). It signs
 with the same team as Lex. With a free Apple account the install lasts 7 days; run it again to
 renew, or let the Mac do it:
 

@@ -247,7 +247,7 @@ struct HevyConnectForm: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Connect Hevy").font(.headline)
-            Text("Spotter reads your routines, exercises and past workouts, and saves each finished workout back to Hevy as a private workout. Hevy gives API keys to Pro accounts: in Hevy on the web, open Settings › Developer and copy your key.")
+            Text("Spotter reads your routines, exercises and past workouts, and saves each finished workout back to Hevy as a private workout. Hevy gives API keys to Pro accounts: sign in at [developers.hevy.com/api-key](https://developers.hevy.com/api-key) and copy your key.")
                 .font(.subheadline).foregroundStyle(.secondary)
             SecureField("Hevy API key", text: $key)
                 .textContentType(.password)

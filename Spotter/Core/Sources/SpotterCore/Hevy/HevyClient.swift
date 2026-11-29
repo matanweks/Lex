@@ -7,7 +7,7 @@ public enum HevyError: LocalizedError, Equatable {
 
     public var errorDescription: String? {
         switch self {
-        case .unauthorized: "Hevy didn't accept the API key. Check it in Hevy › Settings › Developer (it needs Hevy Pro)."
+        case .unauthorized: "Hevy didn't accept the API key. Copy it again from developers.hevy.com/api-key (it needs Hevy Pro)."
         case .http(let status, let body): "Hevy answered \(status)\(body.isEmpty ? "" : ": \(body.prefix(160))")"
         case .badResponse(let what): "Hevy sent something unexpected (\(what))."
         }
