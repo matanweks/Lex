@@ -87,6 +87,8 @@ final class PlannerTests: XCTestCase {
         XCTAssertEqual(plan.exercises[2].kind, .duration)
         XCTAssertEqual(plan.exercises[2].reps, 50, "held 45 s on every set, so 5 s longer")
         XCTAssertTrue(plan.isLowerBody)
+        XCTAssertEqual(plan.warmup?.title, "Cycling", "the opening cycling block is the warm-up")
+        XCTAssertEqual(plan.warmup?.seconds, 300)
     }
 
     func testRepRangeAndBodyweight() {

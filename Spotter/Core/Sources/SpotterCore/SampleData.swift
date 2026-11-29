@@ -127,6 +127,8 @@ public struct SampleData: Sendable {
             .init("Lateral Raise (Dumbbell)", 3, 15, 10, 2, hit: false, rest: 75, superset: 1, range: (12, 15)),
         ]),
         Spec(id: "lower-b", title: "Lower B", folder: 101, exercises: [
+            // Like routines saved from Hevy's library: a cardio block first, which becomes the warm-up.
+            .init("Cycling", 1, 300, 0, 0, hit: true, rest: 0, seconds: true),
             .init("Squat (Barbell)", 3, 5, 97.5, 2.5, hit: true, rest: 180),
             .init("Deadlift (Barbell)", 3, 5, 120, 2.5, hit: false, rest: 180),
             .init("Plank", 3, 45, 0, 0, hit: true, rest: 45, seconds: true),

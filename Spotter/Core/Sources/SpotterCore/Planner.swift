@@ -75,6 +75,22 @@ public struct PlannedExercise: Codable, Hashable, Identifiable, Sendable {
     public var title: String { info.title }
 }
 
+/// How the workout starts. Spotter's own: 5 minutes on the bike. When a routine opens with a
+/// warm-up or a cardio exercise, that becomes the warm-up, at the routine's length, and it's
+/// saved to Hevy as that exercise.
+public struct Warmup: Codable, Hashable, Sendable {
+    /// The routine's exercise, or "" for Spotter's own bike ride.
+    public var templateId: String
+    public var title: String
+    public var seconds: Int
+    /// The demo to show (the bike when the exercise has none).
+    public var rig: String
+
+    public static let bike = Warmup(templateId: "", title: "Bike ride", seconds: 300, rig: "bike")
+
+    public var minutes: Int { max(1, Int((Double(seconds) / 60).rounded())) }
+}
+
 public struct Plan: Codable, Hashable, Sendable {
     public var title: String
     public var routineId: String?
@@ -82,8 +98,12 @@ public struct Plan: Codable, Hashable, Sendable {
     /// What changed for today, in a sentence or two ("" when nothing did).
     public var note: String
     public var options: DayOptions
+    /// Nil for Spotter's own bike ride (and plans saved before there was a choice).
+    public var warmup: Warmup?
 
-    public var minutes: Int { Planner.estimate(exercises) }
+    public var start: Warmup { warmup ?? .bike }
+    /// The estimate already allows 5 minutes of warm-up; a longer one adds the rest.
+    public var minutes: Int { Planner.estimate(exercises) + max(0, start.minutes - 5) }
     public var isLowerBody: Bool {
         let lower = exercises.filter(\.info.isLowerBody).count
         return lower * 2 > exercises.count
@@ -117,7 +137,13 @@ public enum Planner {
 
     public static func plan(routine: HevyRoutine, infos: [String: ExerciseInfo], history: ExerciseHistory,
                             options: DayOptions, catalog: Catalog = .shared) -> Plan {
-        var exercises = routine.exercises.sorted { $0.index < $1.index }.enumerated().map { i, re in
+        var ordered = routine.exercises.sorted { $0.index < $1.index }
+        var warmup: Warmup?
+        if let first = ordered.first, let w = openingWarmup(first, info: infos[first.exerciseTemplateId]) {
+            warmup = w
+            ordered.removeFirst()
+        }
+        var exercises = ordered.enumerated().map { i, re in
             planned(re, position: i, info: infos[re.exerciseTemplateId] ?? fallbackInfo(re, catalog: catalog), history: history)
         }
         var notes: [String] = []
@@ -172,7 +198,17 @@ public enum Planner {
         }
 
         return Plan(title: routine.title + (noWeights ? " · no weights" : ""), routineId: routine.id, exercises: exercises,
-                    note: notes.joined(separator: " "), options: options)
+                    note: notes.joined(separator: " "), options: options, warmup: warmup)
+    }
+
+    /// A routine's opening exercise as the warm-up: one called a warm-up, or cardio (cycling,
+    /// treadmill) before the lifting. Nil when it's a lift.
+    static func openingWarmup(_ re: HevyRoutineExercise, info: ExerciseInfo?) -> Warmup? {
+        let title = re.title.lowercased()
+        let named = title.contains("warm up") || title.contains("warm-up") || title.contains("warmup")
+        guard named || info?.kind == .cardio else { return nil }
+        let seconds = re.sets.compactMap(\.durationSeconds).reduce(0, +)
+        return Warmup(templateId: re.exerciseTemplateId, title: re.title, seconds: seconds > 0 ? Int(seconds) : 300, rig: info?.rig ?? "bike")
     }
 
     /// Rough minutes: 3 a set (4.5 for heavy lower-body lifts), plus 10 for the bike and the stretches.
@@ -209,24 +245,27 @@ public enum Planner {
         let low = range?.first, high = range?.last
         switch kind {
         case .cardio:
-            let secs = plannedReps ?? last?.reps.max() ?? 600
+            let secs = positive(plannedReps) ?? positive(last?.reps.max()) ?? 600
             return Target(weight: 0, reps: secs, lowReps: nil, reason: "Easy pace: breathing harder, still able to talk.")
         case .duration:
-            let goal = high ?? plannedReps ?? last?.reps.max() ?? 30
+            let goal = positive(high) ?? positive(plannedReps) ?? positive(last?.reps.max()) ?? 30
             guard let last, !last.reps.isEmpty else { return Target(weight: 0, reps: goal, lowReps: nil, reason: "Hold for \(goal) seconds.") }
             if hit(last, sets: sets, reps: goal, weight: nil) {
                 return Target(weight: 0, reps: goal + 5, lowReps: nil, reason: "You held \(seconds(last.reps)) last time, so 5 seconds longer.")
             }
             return Target(weight: 0, reps: goal, lowReps: nil, reason: "Last time \(seconds(last.reps)). Same until \(Format.allSets(sets)) reach \(goal) seconds.")
         case .bodyweight:
-            let goal = high ?? plannedReps ?? last?.reps.max() ?? 10
-            guard let last, !last.reps.isEmpty else { return Target(weight: 0, reps: goal, lowReps: low, reason: "From your Hevy routine. When \(Format.allSets(sets)) hit \(goal), it gets harder next time.") }
+            let goal = positive(high) ?? positive(plannedReps) ?? positive(last?.reps.max()) ?? 10
+            guard let last, !last.reps.isEmpty else {
+                let from = positive(high) ?? positive(plannedReps) == nil ? "Your Hevy routine has no target here, so aim for \(goal)." : "From your Hevy routine."
+                return Target(weight: 0, reps: goal, lowReps: low, reason: "\(from) When \(Format.allSets(sets)) hit \(goal), it gets harder next time.")
+            }
             if hit(last, sets: sets, reps: goal, weight: nil) {
                 return Target(weight: 0, reps: goal + 1, lowReps: low, reason: "You got \(commas(last.reps)) last time, so aim for \(goal + 1).")
             }
             return Target(weight: 0, reps: goal, lowReps: low, reason: "Last time \(commas(last.reps)). Same target until \(Format.allSets(sets)) hit \(goal).")
         default:
-            let goal = high ?? plannedReps ?? last?.reps.max() ?? 8
+            let goal = positive(high) ?? positive(plannedReps) ?? positive(last?.reps.max()) ?? 8
             guard let last, last.weight > 0 || kind == .assisted, !last.reps.isEmpty else {
                 if let w = routineWeight, w > 0 {
                     return Target(weight: w, reps: goal, lowReps: low, reason: "From your Hevy routine. When \(Format.allSets(sets)) hit \(goal), the weight goes up.")
@@ -273,7 +312,7 @@ public enum Planner {
         let t = target(kind: info.kind, sets: sets, plannedReps: plannedReps, range: range, routineWeight: first?.weightKg, last: last)
         return PlannedExercise(
             id: "\(position)-\(re.exerciseTemplateId)", info: info, sets: sets, reps: t.reps, lowReps: t.lowReps, weight: t.weight,
-            rest: re.restSeconds ?? defaultRest(info.kind), supersetId: re.supersetId, reason: t.reason, last: last,
+            rest: positive(re.restSeconds) ?? defaultRest(info.kind), supersetId: re.supersetId, reason: t.reason, last: last,
             best: history.best(re.exerciseTemplateId), notes: re.notes?.isEmpty == false ? re.notes : nil,
             routineWarmups: re.sets.filter(\.isWarmup).compactMap { s in s.weightKg.map { PlannedExercise.Warmup(weight: $0, reps: s.reps ?? 5) } },
             replaces: nil, plannedSets: sets, plannedReps: plannedReps, range: range)
@@ -316,6 +355,9 @@ public enum Planner {
         if let weight, zip(last.weights, last.reps).contains(where: { $0.0 < weight - 0.01 }) { return false }
         return last.reps.allSatisfy { $0 >= reps }
     }
+
+    /// Hevy writes 0 for "not set".
+    static func positive(_ n: Int?) -> Int? { n.flatMap { $0 > 0 ? $0 : nil } }
 
     static func commas(_ reps: [Int]) -> String { reps.map(String.init).joined(separator: ", ") }
     static func seconds(_ reps: [Int]) -> String { reps.map { "\($0) s" }.joined(separator: ", ") }

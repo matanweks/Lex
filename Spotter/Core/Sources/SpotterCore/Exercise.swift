@@ -123,11 +123,13 @@ public enum Classifier {
 
     public static func kind(_ template: HevyTemplate) -> Kind {
         let type = template.type
+        // The spec lists the custom-exercise types; Hevy's own exercises also use
+        // bodyweight_weighted, bodyweight_assisted, floors_duration and steps_duration.
         switch type {
-        case "reps_only", "bodyweight_reps": return .bodyweight
-        case "bodyweight_assisted_reps": return .assisted
-        case "duration": return .duration
-        case "distance_duration", "short_distance_weight": return .cardio
+        case "reps_only", "bodyweight_reps", "bodyweight_weighted", "weighted_bodyweight": return .bodyweight
+        case "bodyweight_assisted", "bodyweight_assisted_reps": return .assisted
+        case "duration", "weight_duration": return .duration
+        case "distance_duration", "short_distance_weight", "floors_duration", "steps_duration": return .cardio
         default: break
         }
         if type.contains("distance") { return .cardio }
@@ -175,7 +177,7 @@ public enum Classifier {
         if has("glute bridge", "bridge") { return "bridge" }
         if has("swing") { return "kbswing" }
         if has("leg extension") { return "legext" }
-        if has("leg curl", "hamstring curl") { return "legcurl" }
+        if has("leg curl", "hamstring curl", "hamstrings curl", "nordic") { return "legcurl" }
         if has("abduct") { return "abduct" }
         if has("adduct") { return "adduct" }
         if has("calf") { return body ? "bwcalf" : "calf" }
@@ -200,7 +202,7 @@ public enum Classifier {
         if has("skull", "triceps extension", "tricep extension", "overhead extension", "kickback") { return "ohext" }
         if has("hammer") { return "hammer" }
         if has("curl") { return has("cable") ? "ccurl" : barbell || has("ez bar", "preacher") ? "bcurl" : "curl" }
-        if has("crunch", "sit up", "situp", "russian twist") { return "crunch" }
+        if has("crunch", "sit up", "situp", "russian twist", "dead bug") { return "crunch" }
         if has("leg raise", "knee raise", "toes to bar") { return "legraise" }
         if has("plank", "ab wheel", "hollow") { return "plank" }
         if has("superman") { return "superman" }

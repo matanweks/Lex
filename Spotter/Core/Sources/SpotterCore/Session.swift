@@ -46,7 +46,6 @@ public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
         var reps: Int
     }
 
-    public static let bikeSeconds = 300
     public static let warmupRest = 45
 
     public var id: UUID
@@ -58,6 +57,8 @@ public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
     public var reps: Int = 0
     public private(set) var startedAt: Date
     public private(set) var finishedAt: Date?
+    /// How long the warm-up took, once it's over.
+    public private(set) var warmupSeconds: Int?
     public var stretchesDone: [Bool]
     private var carry: [Int: Carry] = [:]
     private var skipped: Set<Int> = []
@@ -67,7 +68,7 @@ public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
         id = UUID()
         self.plan = plan
         startedAt = date
-        phase = .warmup(until: date.addingTimeInterval(TimeInterval(Self.bikeSeconds)))
+        phase = .warmup(until: date.addingTimeInterval(TimeInterval(plan.start.seconds)))
         stretchesDone = Array(repeating: false, count: catalog.stretches(lowerBody: plan.isLowerBody).count)
         load()
     }
@@ -148,8 +149,9 @@ public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
     // MARK: Changes
 
     /// Off the bike: the first set.
-    public mutating func startSets() {
-        guard case .warmup = phase else { return }
+    public mutating func startSets(at date: Date = Date()) {
+        guard case .warmup(let until) = phase else { return }
+        warmupSeconds = max(0, Int(min(date, until).timeIntervalSince(startedAt).rounded()))
         phase = .set
         load()
     }
@@ -159,7 +161,7 @@ public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
     public mutating func tick(now: Date) -> Bool {
         switch phase {
         case .warmup(let until) where now >= until:
-            startSets()
+            startSets(at: now)
             return true
         case .rest(let until, _) where now >= until:
             phase = .set
@@ -184,6 +186,16 @@ public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
         let step = e.kind.step > 0 ? e.kind.step : 2.5
         let next = weight + Double(steps) * step
         weight = e.kind == .assisted ? max(0, next) : max(e.kind.minimum, next)
+    }
+
+    /// A weight typed in.
+    public mutating func setWeight(_ kg: Double) {
+        guard let e = currentExercise, e.kind.usesWeight, kg.isFinite else { return }
+        weight = max(0, (kg * 100).rounded() / 100)
+    }
+
+    public mutating func setReps(_ n: Int) {
+        reps = max(0, n)
     }
 
     public mutating func changeReps(by n: Int) {
@@ -268,6 +280,10 @@ public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
             weight = step.weight
             reps = step.reps
         }
+        // No weight from Hevy yet: start at the lightest there is (the empty bar) and let the
+        // person set it.
+        let e = plan.exercises[step.exercise]
+        if weight == 0, e.kind.usesWeight, e.kind != .assisted { weight = e.kind.minimum }
     }
 
     private func warmups(_ i: Int, first: Bool) -> [Step] {

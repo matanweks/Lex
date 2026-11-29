@@ -22,6 +22,8 @@ struct Stepper2: View {
     let plus: () -> Void
     var minusLabel = "Less"
     var plusLabel = "More"
+    /// Tapping the number (to type one in).
+    var tapValue: (() -> Void)?
 
     var body: some View {
         HStack(spacing: 4) {
@@ -34,6 +36,9 @@ struct Stepper2: View {
                 Text(unit).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             .frame(minWidth: 50, maxWidth: .infinity)
+            .contentShape(Rectangle())
+            .onTapGesture { tapValue?() }
+            .accessibilityAddTraits(tapValue == nil ? [] : .isButton)
             round("plus", plusLabel, plus)
         }
         .frame(maxWidth: .infinity)

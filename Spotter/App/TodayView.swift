@@ -138,7 +138,7 @@ struct TodayView: View {
 
                 Text("Today’s plan").font(.title3.bold()).padding(.top, 6)
                 VStack(spacing: 0) {
-                    row("Warm-up", trailing: "5 min bike", soft: true)
+                    row("Warm-up", trailing: plan.warmup.map { "\($0.minutes) min · \($0.title)" } ?? "5 min bike", soft: true)
                     ForEach(plan.exercises) { e in
                         Divider().padding(.leading, 16)
                         Button { technique = e } label: { exerciseRow(e) }.buttonStyle(.plain)

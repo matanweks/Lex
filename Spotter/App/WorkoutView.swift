@@ -75,17 +75,19 @@ private struct BikeView: View {
 
     var body: some View {
         ZStack {
-            DemoView(rig: "bike", zoom: 0.68, ty: -0.62, theme: "soft", level: 1).ignoresSafeArea()
+            DemoView(rig: session.plan.start.rig, zoom: 0.68, ty: -0.62, theme: "soft", level: 1).ignoresSafeArea()
             VStack(spacing: 18) {
                 TopBar(session: session)
                 Pill(text: "Warm-up", icon: "bicycle")
                 Spacer()
-                TimerRing(until: until, total: WorkoutSession.bikeSeconds, tint: .orange)
+                TimerRing(until: until, total: session.plan.start.seconds, tint: .orange)
                 GlassCard {
+                    let w = session.plan.start
+                    let then = "Then \(session.currentExercise?.title ?? "your first exercise")\(session.current?.kind == .warmup ? " warm-ups" : "")."
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Every workout starts here").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                        Text("Bike ride · 5 min easy").font(.headline)
-                        Text("About 80 turns a minute, breathing harder but still able to talk. Then \(session.currentExercise?.title ?? "your first exercise")\(session.current?.kind == .warmup ? " warm-ups" : "").")
+                        Text(session.plan.warmup == nil ? "Every workout starts here" : "From your routine").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                        Text(session.plan.warmup == nil ? "Bike ride · 5 min easy" : "\(w.title) · \(w.minutes) min").font(.headline)
+                        Text(session.plan.warmup == nil ? "About 80 turns a minute, breathing harder but still able to talk. \(then)" : "Easy pace: breathing harder, still able to talk. \(then)")
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
                 }
@@ -110,6 +112,8 @@ private struct SetView: View {
     let session: WorkoutSession
     @State private var showSwap = false
     @State private var showTechnique = false
+    @State private var typing = false
+    @State private var typed = ""
 
     var body: some View {
         if let step = session.current, let e = session.currentExercise {
@@ -139,7 +143,11 @@ private struct SetView: View {
                                         if e.kind.usesWeight {
                                             Stepper2(value: Format.kg(session.weight), unit: e.kind.unit,
                                                      minus: { trainer.changeWeight(-1) }, plus: { trainer.changeWeight(1) },
-                                                     minusLabel: "Less weight", plusLabel: "More weight")
+                                                     minusLabel: "Less weight", plusLabel: "More weight",
+                                                     tapValue: {
+                                                         typed = Format.kg(session.weight)
+                                                         typing = true
+                                                     })
                                         }
                                         Stepper2(value: e.kind == .cardio ? "\(session.reps / 60)" : "\(session.reps)",
                                                  unit: e.kind == .cardio ? "min" : e.kind.repsUnit,
@@ -177,6 +185,15 @@ private struct SetView: View {
                 .padding(.bottom, 8)
             }
             .background(Color(.systemGroupedBackground))
+            .alert("Weight", isPresented: $typing) {
+                TextField("kg", text: $typed).keyboardType(.decimalPad)
+                Button("Set") {
+                    if let kg = Double(typed.replacingOccurrences(of: ",", with: ".")) { trainer.setWeight(kg) }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text(step.kind == .work ? "In \(e.kind.unit). The next sets of \(e.title) start from it." : "In \(e.kind.unit), for this warm-up set.")
+            }
             .sheet(isPresented: $showSwap) { SwapSheet(exercise: step.exercise) }
             .sheet(isPresented: $showTechnique) {
                 TechniqueSheet(rig: e.info.rig, title: e.title, weight: session.weight, match: e.info.match)

@@ -56,6 +56,11 @@ extension WorkoutSession {
     public func hevyWorkout(isPrivate: Bool) -> HevyNewWorkout {
         var description = ["Logged with Spotter."]
         var exercises: [HevyNewWorkout.Exercise] = []
+        // The routine's warm-up exercise, for as long as it took.
+        if let w = plan.warmup, !w.templateId.isEmpty, let secs = warmupSeconds, secs > 0 {
+            exercises.append(.init(exerciseTemplateId: w.templateId, supersetId: nil, notes: nil,
+                                   sets: [.init(type: "normal", weightKg: nil, reps: nil, durationSeconds: secs, rpe: nil)]))
+        }
         for group in groups() {
             let sets = group.logs.map { l -> HevyNewWorkout.Set in
                 let timed = l.exerciseKind == .duration || l.exerciseKind == .cardio

@@ -252,6 +252,7 @@ final class Trainer {
     func undo() { mutate { $0.undoLast() } }
     func changeWeight(_ steps: Int) { mutate { $0.changeWeight(by: steps) } }
     func changeReps(_ n: Int) { mutate { $0.changeReps(by: n) } }
+    func setWeight(_ kg: Double) { mutate { $0.setWeight(kg) } }
     func addRest(_ seconds: Int) { mutate { $0.addRest(seconds) } }
     func endRest() { mutate { $0.endRest() } }
     func skip(exercise: Int) { mutate { $0.skip(exercise: exercise) } }
