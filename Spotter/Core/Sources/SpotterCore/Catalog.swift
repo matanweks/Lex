@@ -1,15 +1,31 @@
 import Foundation
 
-/// What Spotter knows about movements, made from the design by scripts/spotter-catalog.mjs:
-/// each movement demo ("rig") with its technique notes, the Hevy exercises that use each demo,
-/// the no-weights version of each movement, and the cool-down stretches.
+/// What Spotter knows about movements (Resources/catalog.json, first made from the design, now
+/// edited here): each movement demo ("rig") with its coaching, the Hevy exercises that use each
+/// demo, the no-weights version of each movement, and the cool-down stretches. The 3D movements
+/// themselves are in App/Web/rigs.js under the same keys.
 public struct Catalog: Codable, Sendable {
     public struct Rig: Codable, Hashable, Sendable {
+        /// One half of the rep, in the order they happen: "Lower", then "Press".
+        public struct Half: Codable, Hashable, Sendable {
+            public var label: String
+            public var cue: String
+        }
+
         public var name: String
         public var cues: [String]
         public var mistake: String
         public var muscles: [String]
         public var tempo: String
+        /// How to get into position.
+        public var setup: String?
+        public var rep: [Half]?
+        public var breathing: String?
+        /// "What goes wrong — what to do instead."
+        public var mistakes: [String]?
+        /// Other demos that are easier or harder versions.
+        public var easier: [String]?
+        public var harder: [String]?
     }
 
     /// A Hevy exercise (by its built-in title) and the demo it uses. `close` when the demo shows

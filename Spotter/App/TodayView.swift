@@ -40,7 +40,7 @@ struct TodayView: View {
             .background(Color(.systemGroupedBackground))
             .refreshable { await trainer.sync() }
             .ignoresSafeArea(edges: trainer.plan == nil ? [] : .top)
-            .sheet(item: $technique) { e in TechniqueSheet(rig: e.info.rig, title: e.title, weight: e.weight, match: e.info.match) }
+            .sheet(item: $technique) { e in TechniqueSheet(info: e.info, title: e.title, weight: e.weight) }
         }
     }
 
@@ -50,7 +50,7 @@ struct TodayView: View {
         let first = plan.exercises.first
         VStack(alignment: .leading, spacing: 18) {
             ZStack(alignment: .bottom) {
-                DemoView(rig: first?.info.rig, weight: first?.weight ?? 0, zoom: 1.05, ty: -0.32)
+                DemoView(rig: first?.info.rig, weight: first?.weight ?? 0, view: "auto", muscles: first?.info.muscles ?? Muscles(), zoom: 1.05, ty: -0.32)
                     .frame(height: 430)
                     .overlay(alignment: .topLeading) {
                         VStack(alignment: .leading, spacing: 0) {
@@ -150,6 +150,25 @@ struct TodayView: View {
                 .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
 
                 if !plan.note.isEmpty { CoachNote(text: plan.note) }
+
+                if trainer.cache.folders.isEmpty, !trainer.has(.pushPullLegs) {
+                    NavigationLink {
+                        ProgramView(program: .pushPullLegs)
+                    } label: {
+                        HStack(alignment: .top, spacing: 10) {
+                            Image(systemName: "list.bullet.rectangle").foregroundStyle(.tint)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Your routines aren't a program yet").font(.subheadline.weight(.semibold))
+                                Text("Set up Push Pull Legs: three days in order, with your exercises.").font(.subheadline).foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                        }
+                        .padding(12)
+                        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                }
 
                 Button(action: trainer.start) {
                     Text("Start Workout").font(.headline).frame(maxWidth: .infinity, minHeight: 34)

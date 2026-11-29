@@ -77,10 +77,13 @@ public struct ExerciseInfo: Codable, Hashable, Identifiable, Sendable {
     public var match: DemoMatch
     /// Chest, Back, Shoulders, Arms, Legs, Core, Cardio or Other.
     public var group: String
+    /// Hevy's muscle groups for the exercise ("chest", "upper_back").
     public var primaryMuscle: String?
+    public var secondaryMuscles: [String]?
     public var isCustom: Bool
 
-    public init(templateId: String, title: String, kind: Kind, rig: String?, match: DemoMatch, group: String, primaryMuscle: String? = nil, isCustom: Bool = false) {
+    public init(templateId: String, title: String, kind: Kind, rig: String?, match: DemoMatch, group: String, primaryMuscle: String? = nil,
+                secondaryMuscles: [String]? = nil, isCustom: Bool = false) {
         self.templateId = templateId
         self.title = title
         self.kind = kind
@@ -88,8 +91,12 @@ public struct ExerciseInfo: Codable, Hashable, Identifiable, Sendable {
         self.match = match
         self.group = group
         self.primaryMuscle = primaryMuscle
+        self.secondaryMuscles = secondaryMuscles
         self.isCustom = isCustom
     }
+
+    /// What the demo body lights up and the set screen names.
+    public var muscles: Muscles { Muscles.of(self) }
 
     /// Heavy lower-body lifts take longer per set (4.5 minutes instead of 3).
     public var isHeavyLower: Bool {
@@ -118,7 +125,7 @@ public enum Classifier {
             match = .none
         }
         return ExerciseInfo(templateId: template.id, title: template.title, kind: kind, rig: rig, match: match, group: group,
-                            primaryMuscle: template.primaryMuscleGroup, isCustom: template.isCustom ?? false)
+                            primaryMuscle: template.primaryMuscleGroup, secondaryMuscles: template.secondaryMuscleGroups, isCustom: template.isCustom ?? false)
     }
 
     public static func kind(_ template: HevyTemplate) -> Kind {
@@ -169,15 +176,18 @@ public enum Classifier {
         if has("hack squat") { return "squat" }
         if has("front squat") { return "fsquat" }
         if has("goblet") { return "goblet" }
+        if has("bulgarian", "rear foot elevated") { return "bss" }
         if has("split squat", "lunge", "step up") { return body ? "bwlunge" : barbell ? "lungebar" : "lunge" }
         if has("squat") { return body ? "bwsquat" : dumbbell ? "goblet" : "squat" }
-        if has("romanian", "rdl", "stiff leg", "good morning", "back extension", "hyperextension") { return "rdl" }
+        if has("back extension", "hyperextension", "reverse hyper") { return "backext" }
+        if has("romanian", "rdl", "stiff leg", "good morning") { return "rdl" }
         if has("deadlift", "rack pull") { return "deadlift" }
         if has("hip thrust") { return "hipthrust" }
         if has("glute bridge", "bridge") { return "bridge" }
         if has("swing") { return "kbswing" }
         if has("leg extension") { return "legext" }
-        if has("leg curl", "hamstring curl", "hamstrings curl", "nordic") { return "legcurl" }
+        if has("lying leg curl", "prone leg curl", "nordic") { return "lylegcurl" }
+        if has("leg curl", "hamstring curl", "hamstrings curl") { return "legcurl" }
         if has("abduct") { return "abduct" }
         if has("adduct") { return "adduct" }
         if has("calf") { return body ? "bwcalf" : "calf" }
@@ -185,24 +195,32 @@ public enum Classifier {
         if has("incline") && has("press", "bench") { return barbell ? "incline" : "incdb" }
         if has("bench press", "chest press", "floor press") { return barbell ? "bench" : "dbbench" }
         if has("rear delt", "reverse fly", "reverse flye") { return "reardelt" }
-        if has("fly", "flye", "crossover", "pec deck") { return "fly" }
+        if has("crossover", "cable fly", "cable flye") { return "cablefly" }
+        if has("fly", "flye", "pec deck") { return "fly" }
+        if has("bench dip") { return "benchdip" }
         if has("dip") { return "dip" }
         if has("pulldown", "pull down") { return "pulldown" }
         if has("chin up", "chinup") { return "chinup" }
         if has("pull up", "pullup") { return "pullup" }
         if has("inverted row") { return "invrow" }
         if has("upright row") { return "uprow" }
-        if has("row") { return has("cable", "seated") ? "crow" : dumbbell ? "dbrow" : "row" }
+        if has("row") { return has("chest supported", "incline") ? "csrow" : has("cable", "seated") ? "crow" : dumbbell ? "dbrow" : "row" }
         if has("face pull") { return "face" }
         if has("shrug") { return dumbbell ? "dbshrug" : "shrug" }
         if has("lateral raise", "side raise", "y raise") { return "lateral" }
         if has("front raise") { return "front" }
         if has("overhead press", "shoulder press", "military press", "arnold", "push press") { return barbell ? "press" : "ohp" }
         if has("pushdown", "push down") { return "pushdown" }
-        if has("skull", "triceps extension", "tricep extension", "overhead extension", "kickback") { return "ohext" }
+        if has("skull", "lying triceps extension", "lying tricep extension") { return "skull" }
+        if has("triceps extension", "tricep extension", "overhead extension", "kickback") { return "ohext" }
         if has("hammer") { return "hammer" }
-        if has("curl") { return has("cable") ? "ccurl" : barbell || has("ez bar", "preacher") ? "bcurl" : "curl" }
-        if has("crunch", "sit up", "situp", "russian twist", "dead bug") { return "crunch" }
+        if has("preacher", "scott curl") { return "preacher" }
+        if has("curl") { return has("cable") ? "ccurl" : barbell || has("ez bar") ? "bcurl" : "curl" }
+        if has("burpee") { return "burpee" }
+        if has("dead bug") { return "deadbug" }
+        if has("twist", "woodchop", "wood chop") { return "russtwist" }
+        if has("cable crunch", "kneeling crunch") { return "cablecrunch" }
+        if has("crunch", "sit up", "situp") { return "crunch" }
         if has("leg raise", "knee raise", "toes to bar") { return "legraise" }
         if has("plank", "ab wheel", "hollow") { return "plank" }
         if has("superman") { return "superman" }

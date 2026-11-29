@@ -13,22 +13,793 @@
     "Front shoulders",
     "Triceps"
    ],
-   "tempo": "2 s down · short pause · 1 s up"
+   "tempo": "2 s down · short pause · 1 s up",
+   "setup": "Lie with your eyes under the bar and your feet flat on the floor. Grip a little wider than shoulder-width, squeeze your shoulder blades together and lift the bar out over your shoulders.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Lower the bar slowly to the bottom of your chest, forearms straight up and down."
+    },
+    {
+     "label": "Press",
+     "cue": "Push your feet into the floor and press the bar up and slightly back over your shoulders."
+    }
+   ],
+   "breathing": "Take a big breath before you lower the bar and breathe out as you press it up.",
+   "mistakes": [
+    "Bouncing the bar off your chest — touch lightly, then press.",
+    "Elbows flared straight out to the sides — tuck them to about 45° from your body.",
+    "Hips lifting off the bench — keep your glutes down and push through your feet."
+   ],
+   "easier": [
+    "pushup"
+   ],
+   "harder": []
   },
   "dbbench": {
    "name": "Dumbbell Bench Press",
    "cues": [
-    "Palms facing each other, shoulder blades squeezed.",
+    "Palms angled slightly toward each other, shoulder blades squeezed.",
     "Lower until the dumbbells are beside your chest.",
     "Press up and slightly in, without clanking them together."
    ],
    "mistake": "Letting the elbows flare out wide.",
    "muscles": [
     "Chest",
+    "Front shoulders",
+    "Triceps"
+   ],
+   "tempo": "2 s down · short pause · 1 s up",
+   "setup": "Sit on the end of the bench with the dumbbells on your thighs, then lie back and bring them to your chest. Press them up over your shoulders and plant your feet flat.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Lower the dumbbells slowly until they sit beside your chest, elbows about 45° from your body."
+    },
+    {
+     "label": "Press",
+     "cue": "Press up and slightly in until your arms are straight over your shoulders."
+    }
+   ],
+   "breathing": "Breathe in as you lower the dumbbells and breathe out as you press.",
+   "mistakes": [
+    "Elbows flaring straight out — keep them about 45° from your body.",
+    "Dropping fast at the bottom — lower slowly and stay in control.",
+    "Clanking the dumbbells together at the top — stop just before they touch."
+   ],
+   "easier": [
+    "pushup"
+   ],
+   "harder": []
+  },
+  "incline": {
+   "name": "Incline Bench Press",
+   "cues": [
+    "Bench at about 30°, shoulder blades squeezed.",
+    "Lower the bar to your upper chest, just below your collarbones.",
+    "Press up until the bar is over your shoulders."
+   ],
+   "mistake": "Lifting your hips off the bench.",
+   "muscles": [
+    "Upper chest",
+    "Front shoulders",
+    "Triceps"
+   ],
+   "tempo": "2 s down · 1 s up",
+   "setup": "Set the bench to about 30° and lie back with your eyes under the bar, feet flat. Grip a little wider than shoulder-width, squeeze your shoulder blades together and lift the bar out.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Lower the bar slowly to your upper chest, elbows tucked a little rather than straight out."
+    },
+    {
+     "label": "Press",
+     "cue": "Press up until the bar is over your shoulders, keeping your hips on the bench."
+    }
+   ],
+   "breathing": "Breathe in as you lower the bar and breathe out as you press.",
+   "mistakes": [
+    "Hips lifting off the bench — keep your glutes down and push through your feet.",
+    "Bench set too steep — about 30° keeps the work on your upper chest, not your shoulders.",
+    "Bouncing the bar off your chest — touch lightly, then press."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "incdb": {
+   "name": "Incline Dumbbell Press",
+   "cues": [
+    "Bench at about 30°, dumbbells at chest level.",
+    "Press up and slightly in.",
+    "Lower under control to the sides of your chest."
+   ],
+   "mistake": "Letting the dumbbells drift too far apart.",
+   "muscles": [
+    "Upper chest",
+    "Front shoulders",
+    "Triceps"
+   ],
+   "tempo": "2 s down · 1 s up",
+   "setup": "Set the bench to about 30° and sit back with the dumbbells on your thighs, bringing them to your chest as you lie back. Squeeze your shoulder blades together and plant your feet.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Lower the dumbbells slowly to the sides of your upper chest, wrists stacked over your elbows."
+    },
+    {
+     "label": "Press",
+     "cue": "Press up and slightly in until your arms are straight over your shoulders."
+    }
+   ],
+   "breathing": "Breathe in as you lower and breathe out as you press.",
+   "mistakes": [
+    "Dumbbells drifting wide — keep your wrists stacked over your elbows.",
+    "Hips lifting off the bench — keep your glutes down and your feet planted.",
+    "Cutting the reps short — lower until the dumbbells are beside your chest."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "fly": {
+   "name": "Dumbbell Fly",
+   "cues": [
+    "Dumbbells over your chest, palms facing, elbows soft.",
+    "Open your arms in a wide arc until your chest stretches.",
+    "Bring them back together over your chest."
+   ],
+   "mistake": "Bending the elbows so it turns into a press.",
+   "muscles": [
+    "Chest",
+    "Front shoulders"
+   ],
+   "tempo": "2 s down · 1 s up",
+   "setup": "Lie on a flat bench with the dumbbells pressed up over your chest, palms facing each other. Bend your elbows slightly and keep that bend for the whole set.",
+   "rep": [
+    {
+     "label": "Open",
+     "cue": "Open your arms in a wide arc until you feel a stretch, elbows no lower than your chest."
+    },
+    {
+     "label": "Squeeze",
+     "cue": "Squeeze your chest to bring the dumbbells back together, like hugging a big tree."
+    }
+   ],
+   "breathing": "Breathe in as your arms open and breathe out as you bring them together.",
+   "mistakes": [
+    "Bending the elbows more as you go — keep the same slight bend the whole time.",
+    "Going too low — stop when you feel a stretch, elbows about level with your chest.",
+    "Dumbbells too heavy to control — pick a weight you can lower slowly."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "pushup": {
+   "name": "Push Up",
+   "cues": [
+    "Hands under your shoulders, body in a straight line.",
+    "Lower your chest to just above the floor, elbows at about 45°.",
+    "Push back up without your hips sagging."
+   ],
+   "mistake": "Hips sagging or piking up.",
+   "muscles": [
+    "Chest",
+    "Triceps",
+    "Front shoulders",
+    "Core"
+   ],
+   "tempo": "2 s down · 1 s up",
+   "setup": "Start in a high plank with your hands under your shoulders and your feet together. Squeeze your glutes and brace your stomach so your body is straight from head to heels.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Lower your whole body as one piece until your chest is just above the floor."
+    },
+    {
+     "label": "Press",
+     "cue": "Push the floor away until your arms are straight, keeping your body in one line."
+    }
+   ],
+   "breathing": "Breathe in on the way down and breathe out as you push up.",
+   "mistakes": [
+    "Hips sagging — squeeze your glutes and brace your stomach.",
+    "Elbows flaring straight out — keep them at about 45° from your body.",
+    "Only going halfway down — lower until your chest is just above the floor."
+   ],
+   "easier": [],
+   "harder": [
+    "diapush",
+    "dip"
+   ]
+  },
+  "diapush": {
+   "name": "Diamond Push Up",
+   "cues": [
+    "Hands close together under your chest, thumbs and index fingers touching.",
+    "Lower with your elbows brushing your sides.",
+    "Push back up, body straight."
+   ],
+   "mistake": "Elbows flaring out wide.",
+   "muscles": [
+    "Triceps",
+    "Chest",
+    "Front shoulders"
+   ],
+   "tempo": "2 s down · 1 s up",
+   "setup": "Start in a high plank and bring your hands together under your chest so your thumbs and index fingers make a diamond. Keep your body straight from head to heels.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Lower your chest toward your hands, keeping your elbows close to your sides."
+    },
+    {
+     "label": "Press",
+     "cue": "Press back up to straight arms without letting your hips sag."
+    }
+   ],
+   "breathing": "Breathe in on the way down and breathe out as you push up.",
+   "mistakes": [
+    "Elbows flaring out wide — keep them brushing your sides.",
+    "Hips sagging — squeeze your glutes and brace your stomach.",
+    "Shallow reps — lower until your chest nearly touches your hands."
+   ],
+   "easier": [
+    "pushup"
+   ],
+   "harder": [
+    "dip"
+   ]
+  },
+  "pike": {
+   "name": "Pike Push Up",
+   "cues": [
+    "Hands and feet on the floor, hips high like an upside-down V.",
+    "Bend your elbows and lower the top of your head toward the floor.",
+    "Press back up to straight arms."
+   ],
+   "mistake": "Letting your hips drop so it becomes a normal push-up.",
+   "muscles": [
+    "Front shoulders",
+    "Triceps",
+    "Upper chest"
+   ],
+   "tempo": "2 s down · 1 s up",
+   "setup": "Start in a push-up position, then walk your feet in and lift your hips high so your body makes an upside-down V. Set your hands a little wider than your shoulders.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Bend your elbows and lower the top of your head toward a spot a little in front of your hands."
+    },
+    {
+     "label": "Press",
+     "cue": "Press the floor away until your arms are straight, keeping your hips high."
+    }
+   ],
+   "breathing": "Breathe in as you lower and breathe out as you press up.",
+   "mistakes": [
+    "Hips dropping into a normal push-up — keep your hips high over your shoulders.",
+    "Elbows flaring straight out — keep them at about 45° from your body.",
+    "Head dropping straight down between your hands — aim a little in front of them."
+   ],
+   "easier": [
+    "pushup"
+   ],
+   "harder": []
+  },
+  "dip": {
+   "name": "Dip",
+   "cues": [
+    "Arms straight on the bars, shoulders down.",
+    "Lower until your upper arms are about level with the bars.",
+    "Press back up to straight arms."
+   ],
+   "mistake": "Shrugging your shoulders toward your ears.",
+   "muscles": [
+    "Chest",
     "Triceps",
     "Front shoulders"
    ],
-   "tempo": "2 s down · short pause · 1 s up"
+   "tempo": "2 s down · 1 s up",
+   "setup": "Grip the bars and step or jump up to straight arms, shoulders pushed down away from your ears. Cross your ankles or let your legs hang still.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Lower slowly with a slight forward lean until your upper arms are about level with the bars."
+    },
+    {
+     "label": "Press",
+     "cue": "Press down into the bars until your arms are straight, keeping your shoulders down."
+    }
+   ],
+   "breathing": "Breathe in as you lower and breathe out as you press up.",
+   "mistakes": [
+    "Shrugging toward your ears — keep your shoulders pressed down.",
+    "Dropping too deep — stop when your upper arms are about level with the bars.",
+    "Swinging your legs to get up — keep your body still and press with your arms."
+   ],
+   "easier": [
+    "benchdip"
+   ],
+   "harder": []
+  },
+  "ohp": {
+   "name": "Seated Dumbbell Press",
+   "cues": [
+    "Back against the pad, dumbbells at shoulder height.",
+    "Press up and slightly in until your arms are straight.",
+    "Lower to the same spot every rep."
+   ],
+   "mistake": "Arching your lower back off the pad.",
+   "muscles": [
+    "Front shoulders",
+    "Side shoulders",
+    "Triceps"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Sit on an upright bench with your back against the pad and your feet flat. Kick the dumbbells up off your thighs to shoulder height, palms facing forward.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Lower the dumbbells slowly to shoulder height, elbows a little in front of your body."
+    },
+    {
+     "label": "Press",
+     "cue": "Press up and slightly in until your arms are straight, keeping your back on the pad."
+    }
+   ],
+   "breathing": "Breathe in at the bottom and breathe out as you press up.",
+   "mistakes": [
+    "Arching your lower back off the pad — brace your stomach and keep your back on it.",
+    "Short reps — lower until the dumbbells reach shoulder height.",
+    "Elbows flared straight out to the sides — bring them slightly forward."
+   ],
+   "easier": [],
+   "harder": [
+    "press"
+   ]
+  },
+  "press": {
+   "name": "Overhead Press",
+   "cues": [
+    "Bar on the front of your shoulders, glutes tight.",
+    "Press straight up and move your head back out of the way.",
+    "Finish with the bar over the middle of your head."
+   ],
+   "mistake": "Leaning back to push the bar.",
+   "muscles": [
+    "Front shoulders",
+    "Side shoulders",
+    "Triceps",
+    "Core"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Stand with your feet about hip-width apart and the bar resting on the front of your shoulders. Grip just outside your shoulders, elbows slightly in front of the bar.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Lower the bar under control to the front of your shoulders, moving your head back to let it pass."
+    },
+    {
+     "label": "Press",
+     "cue": "Press straight up, then bring your head forward under the bar once it passes your forehead."
+    }
+   ],
+   "breathing": "Take a breath and brace your stomach before each rep, then breathe out at the top.",
+   "mistakes": [
+    "Leaning back to push the bar — squeeze your glutes and brace your stomach.",
+    "Pressing the bar out in front — keep it close to your face and go straight up.",
+    "Finishing with the bar in front of your head — end with it over the middle of your head."
+   ],
+   "easier": [
+    "ohp"
+   ],
+   "harder": []
+  },
+  "lateral": {
+   "name": "Lateral Raise",
+   "cues": [
+    "Elbows slightly bent, dumbbells at your sides.",
+    "Raise out to the sides until your arms are level with your shoulders.",
+    "Lower slowly."
+   ],
+   "mistake": "Shrugging your shoulders up as you lift.",
+   "muscles": [
+    "Side shoulders",
+    "Traps"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Stand tall with a dumbbell in each hand at your sides, palms facing in. Bend your elbows slightly and lean forward just a touch.",
+   "rep": [
+    {
+     "label": "Raise",
+     "cue": "Lift your arms out to the sides, leading with your elbows, until they're level with your shoulders."
+    },
+    {
+     "label": "Lower",
+     "cue": "Take about 2 seconds to lower the dumbbells back to your sides."
+    }
+   ],
+   "breathing": "Breathe out as you raise the dumbbells and breathe in as you lower them.",
+   "mistakes": [
+    "Shrugging as you lift — keep your shoulders down, away from your ears.",
+    "Swinging the weight up — use lighter dumbbells and lift with control.",
+    "Raising above shoulder height — stop when your arms are level with your shoulders."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "front": {
+   "name": "Front Raise",
+   "cues": [
+    "Dumbbells in front of your thighs, palms down.",
+    "Raise straight ahead to shoulder height.",
+    "Lower slowly."
+   ],
+   "mistake": "Swinging with your back.",
+   "muscles": [
+    "Front shoulders",
+    "Upper chest"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Stand tall with your feet hip-width apart and the dumbbells in front of your thighs, palms facing your body. Keep a slight bend in your elbows.",
+   "rep": [
+    {
+     "label": "Raise",
+     "cue": "Raise your arms straight ahead to shoulder height, keeping your body still."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower slowly back to your thighs without letting the dumbbells drop."
+    }
+   ],
+   "breathing": "Breathe out as you raise and breathe in as you lower.",
+   "mistakes": [
+    "Swinging with your back — brace your stomach and use lighter dumbbells.",
+    "Lifting above shoulder height — stop when your arms are level with your shoulders.",
+    "Shrugging as you lift — keep your shoulders down."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "reardelt": {
+   "name": "Rear Delt Fly",
+   "cues": [
+    "Hinge forward until your back is near 45°.",
+    "Open your arms out to the sides, elbows soft.",
+    "Squeeze your shoulder blades, then lower slowly."
+   ],
+   "mistake": "Standing up as you lift.",
+   "muscles": [
+    "Rear shoulders",
+    "Upper back"
+   ],
+   "tempo": "1 s up · hold · 2 s down",
+   "setup": "Hold a dumbbell in each hand, soften your knees and hinge at your hips with a flat back. Let the dumbbells hang under your chest, palms facing each other.",
+   "rep": [
+    {
+     "label": "Raise",
+     "cue": "Sweep your arms out to the sides until they're level with your body, elbows soft."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower the dumbbells slowly back under your chest without letting them drop."
+    }
+   ],
+   "breathing": "Breathe out as you open your arms and breathe in as you lower.",
+   "mistakes": [
+    "Standing up as you lift — hold your hinge still the whole set.",
+    "Swinging heavy dumbbells — go lighter and pause at the top.",
+    "Rounding your back — keep it flat and your chest open."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "uprow": {
+   "name": "Upright Row",
+   "cues": [
+    "Hands about shoulder-width apart.",
+    "Pull the bar up along your body, elbows leading.",
+    "Stop at chest height, then lower."
+   ],
+   "mistake": "Pulling so high it pinches your shoulders.",
+   "muscles": [
+    "Side shoulders",
+    "Traps",
+    "Front shoulders"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Stand tall holding the bar in front of your thighs, palms facing you, hands about shoulder-width apart. Brace your stomach and keep your chest up.",
+   "rep": [
+    {
+     "label": "Raise",
+     "cue": "Lead with your elbows and lift until they're about level with your shoulders."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower the bar slowly along your body until your arms are straight."
+    }
+   ],
+   "breathing": "Breathe out as you lift and breathe in as you lower.",
+   "mistakes": [
+    "Pulling too high — stop when your elbows reach shoulder height.",
+    "Hands too close together — keep them about shoulder-width apart.",
+    "Leaning back to heave the bar up — stand tall and use a lighter weight."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "face": {
+   "name": "Face Pull",
+   "cues": [
+    "Rope at face height, step back until your arms are straight.",
+    "Pull toward your forehead, hands apart, elbows high.",
+    "Pause, then return slowly."
+   ],
+   "mistake": "Pulling to the chest with the elbows low.",
+   "muscles": [
+    "Rear shoulders",
+    "Upper back",
+    "Traps"
+   ],
+   "tempo": "1 s pull · hold · 1.5 s back",
+   "setup": "Set a rope on a cable at about face height and hold one end in each hand. Step back until your arms are straight and the weight lifts off the stack.",
+   "rep": [
+    {
+     "label": "Pull",
+     "cue": "Pull the rope toward your face, spreading the ends apart with your elbows at shoulder height or higher."
+    },
+    {
+     "label": "Return",
+     "cue": "Let the rope come back slowly until your arms are straight, without letting the weight slam."
+    }
+   ],
+   "breathing": "Breathe out as you pull and breathe in as you let the rope back.",
+   "mistakes": [
+    "Pulling to your chest with elbows low — keep your elbows at shoulder height or higher.",
+    "Leaning back to move the weight — stand tall and use a lighter weight.",
+    "Letting the rope snap back — return slowly."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "shrug": {
+   "name": "Barbell Shrug",
+   "cues": [
+    "Bar in front of your thighs, arms straight.",
+    "Lift your shoulders straight up toward your ears.",
+    "Pause, then lower."
+   ],
+   "mistake": "Rolling your shoulders in circles.",
+   "muscles": [
+    "Traps",
+    "Forearms"
+   ],
+   "tempo": "1 s up · pause · 1 s down",
+   "setup": "Stand tall holding the bar in front of your thighs, hands just outside your hips, arms straight. Keep your chest up and your chin level.",
+   "rep": [
+    {
+     "label": "Lift",
+     "cue": "Lift your shoulders straight up toward your ears, keeping your arms straight."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower your shoulders slowly all the way down."
+    }
+   ],
+   "breathing": "Breathe out as you shrug up and breathe in as you lower.",
+   "mistakes": [
+    "Rolling your shoulders in circles — move straight up and straight down.",
+    "Bending your elbows to pull — keep your arms straight and lift with your shoulders.",
+    "Short, bouncing reps — pause at the top and lower all the way."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "dbshrug": {
+   "name": "Dumbbell Shrug",
+   "cues": [
+    "Dumbbells at your sides, arms straight.",
+    "Lift your shoulders straight up toward your ears.",
+    "Pause, then lower."
+   ],
+   "mistake": "Rolling your shoulders in circles.",
+   "muscles": [
+    "Traps",
+    "Forearms"
+   ],
+   "tempo": "1 s up · pause · 1 s down",
+   "setup": "Stand tall with a dumbbell in each hand at your sides, palms facing in, arms straight. Keep your chest up and your chin level.",
+   "rep": [
+    {
+     "label": "Lift",
+     "cue": "Lift your shoulders straight up toward your ears, keeping your arms straight."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower your shoulders slowly all the way down."
+    }
+   ],
+   "breathing": "Breathe out as you shrug up and breathe in as you lower.",
+   "mistakes": [
+    "Rolling your shoulders in circles — move straight up and straight down.",
+    "Bending your elbows to pull — keep your arms straight and lift with your shoulders.",
+    "Pushing your head forward — keep your chin level and your neck long."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "pushdown": {
+   "name": "Triceps Pushdown",
+   "cues": [
+    "Elbows pinned to your sides.",
+    "Push down until your arms are straight, then squeeze.",
+    "Let your forearms rise only to about parallel."
+   ],
+   "mistake": "Elbows drifting forward, so your shoulders do the work.",
+   "muscles": [
+    "Triceps",
+    "Forearms"
+   ],
+   "tempo": "1 s down · squeeze · 1.5 s up",
+   "setup": "Attach a bar or rope to a high cable and stand close, feet hip-width apart. Grip it with your elbows tucked at your sides and lean forward slightly.",
+   "rep": [
+    {
+     "label": "Push",
+     "cue": "Push down until your arms are straight, then squeeze the backs of your arms."
+    },
+    {
+     "label": "Return",
+     "cue": "Let your forearms rise slowly to about parallel, keeping your elbows pinned."
+    }
+   ],
+   "breathing": "Breathe out as you push down and breathe in as your hands come back up.",
+   "mistakes": [
+    "Elbows drifting forward — keep them pinned to your sides.",
+    "Leaning over the bar to push with your body weight — stand tall with only a slight lean.",
+    "Letting the cable pull your hands up fast — control the way up."
+   ],
+   "easier": [],
+   "harder": [
+    "skull"
+   ]
+  },
+  "ohext": {
+   "name": "Overhead Triceps Extension",
+   "cues": [
+    "Hold one dumbbell overhead with both hands.",
+    "Lower it behind your head, elbows pointing up.",
+    "Straighten your arms back up."
+   ],
+   "mistake": "Elbows flaring out wide.",
+   "muscles": [
+    "Triceps",
+    "Core"
+   ],
+   "tempo": "2 s down · 1 s up",
+   "setup": "Sit or stand tall and hold one dumbbell by its top end with both hands. Press it straight overhead, elbows close to your head.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Bend only at the elbows and lower the dumbbell behind your head until you feel a stretch."
+    },
+    {
+     "label": "Press",
+     "cue": "Straighten your arms back overhead, keeping your elbows pointing up."
+    }
+   ],
+   "breathing": "Breathe in as you lower and breathe out as you straighten your arms.",
+   "mistakes": [
+    "Elbows flaring out wide — keep them close to your head and pointing up.",
+    "Arching your lower back — brace your stomach and keep your ribs down.",
+    "Moving your upper arms — keep them still and bend only at the elbows."
+   ],
+   "easier": [
+    "pushdown"
+   ],
+   "harder": []
+  },
+  "skull": {
+   "name": "Skullcrusher",
+   "cues": [
+    "Lie on a flat bench, bar over your chest, arms straight.",
+    "Bend only your elbows to lower the bar toward your forehead.",
+    "Straighten your arms without moving your upper arms."
+   ],
+   "mistake": "Elbows flaring out to the sides.",
+   "muscles": [
+    "Triceps",
+    "Forearms"
+   ],
+   "tempo": "2 s down · 1 s up",
+   "setup": "Lie on a flat bench with your feet flat and hold the bar with your hands about shoulder-width apart. Press it up so it sits over your chest, arms straight.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Bend only your elbows and lower the bar slowly toward your forehead, elbows pointing at the ceiling."
+    },
+    {
+     "label": "Press",
+     "cue": "Straighten your arms back up, keeping your upper arms still."
+    }
+   ],
+   "breathing": "Breathe in as you lower the bar and breathe out as you straighten your arms.",
+   "mistakes": [
+    "Elbows flaring out to the sides — keep them about shoulder-width and pointing up.",
+    "Moving your upper arms so it turns into a press — keep them still and bend only at the elbows.",
+    "Lowering too fast — control the bar all the way to your forehead."
+   ],
+   "easier": [
+    "pushdown"
+   ],
+   "harder": []
+  },
+  "benchdip": {
+   "name": "Bench Dip",
+   "cues": [
+    "Hands on the bench edge behind you, fingers pointing forward.",
+    "Bend your elbows to lower your hips, back close to the bench.",
+    "Press through your palms to straighten your arms."
+   ],
+   "mistake": "Dropping too deep, so your shoulders roll forward.",
+   "muscles": [
+    "Triceps",
+    "Front shoulders",
+    "Chest"
+   ],
+   "tempo": "2 s down · 1 s up",
+   "setup": "Sit on the edge of a bench with your hands beside your hips, fingers pointing forward. Slide your hips off the bench and walk your feet out, legs straight or knees bent.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Bend your elbows straight back and lower until your upper arms are about parallel to the floor."
+    },
+    {
+     "label": "Press",
+     "cue": "Press through your palms until your arms are straight, keeping your hips close to the bench."
+    }
+   ],
+   "breathing": "Breathe in as you lower and breathe out as you press up.",
+   "mistakes": [
+    "Dropping too deep — stop when your upper arms are about parallel to the floor.",
+    "Elbows flaring out to the sides — point them straight back.",
+    "Hips drifting away from the bench — keep your back close to the edge."
+   ],
+   "easier": [],
+   "harder": [
+    "dip"
+   ]
+  },
+  "cablefly": {
+   "name": "Cable Fly Crossover",
+   "cues": [
+    "Stand between two high pulleys, one foot forward, leaning slightly forward.",
+    "Sweep your arms down and together in a wide arc, elbows soft.",
+    "Let your arms open back up slowly until your chest stretches."
+   ],
+   "mistake": "Bending and straightening the elbows, so it turns into a press.",
+   "muscles": [
+    "Chest",
+    "Front shoulders"
+   ],
+   "tempo": "1 s together · squeeze · 2 s back",
+   "setup": "Set both pulleys high, take a handle in each hand and step to the middle with one foot ahead. Lean slightly forward with your arms out wide and your elbows soft.",
+   "rep": [
+    {
+     "label": "Squeeze",
+     "cue": "Sweep your hands down and together in front of your hips, then squeeze your chest."
+    },
+    {
+     "label": "Return",
+     "cue": "Let your arms rise and open slowly until you feel a stretch, keeping the same elbow bend."
+    }
+   ],
+   "breathing": "Breathe out as you bring your hands together and breathe in as they open.",
+   "mistakes": [
+    "Bending your elbows more as you pull — keep the same slight bend the whole time.",
+    "Leaning in to use your body weight — hold your lean still and move only your arms.",
+    "Letting the cables yank your arms back — return slowly."
+   ],
+   "easier": [],
+   "harder": []
   },
   "row": {
    "name": "Barbell Row",
@@ -44,22 +815,143 @@
     "Rear shoulders",
     "Biceps"
    ],
-   "tempo": "1 s up · hold · 1.5 s down"
+   "tempo": "1 s up · hold · 1.5 s down",
+   "setup": "Lift the bar off the floor or a rack, hands just outside your thighs. Push your hips back until your back is close to 45°, knees soft, arms straight.",
+   "rep": [
+    {
+     "label": "Pull",
+     "cue": "Drive your elbows back toward your hips and squeeze your shoulder blades together at the top."
+    },
+    {
+     "label": "Return",
+     "cue": "Lower the bar until your arms are straight, keeping your back at the same angle."
+    }
+   ],
+   "breathing": "Breathe in and brace with your arms straight, breathe out as you pull.",
+   "mistakes": [
+    "Standing up a little more each rep — hold the same back angle and use a lighter bar.",
+    "Rounding your lower back — keep your chest up and your back flat from hips to head.",
+    "Pulling to your chest with elbows out wide — keep elbows close and pull to your lower ribs."
+   ],
+   "easier": [
+    "csrow",
+    "crow"
+   ],
+   "harder": []
   },
-  "ohp": {
-   "name": "Seated Dumbbell Press",
+  "dbrow": {
+   "name": "Dumbbell Row",
    "cues": [
-    "Back against the pad, dumbbells at shoulder height.",
-    "Press up and slightly in until your arms are straight.",
-    "Lower to the same spot every rep."
+    "Hinge until your back is near 45°, dumbbells hanging.",
+    "Row them to your hips, elbows close.",
+    "Lower under control until your arms are straight."
    ],
-   "mistake": "Arching your lower back off the pad.",
+   "mistake": "Jerking the weight up with your back.",
    "muscles": [
-    "Shoulders",
-    "Triceps",
-    "Upper chest"
+    "Lats",
+    "Upper back",
+    "Rear shoulders",
+    "Biceps"
    ],
-   "tempo": "1 s up · 2 s down"
+   "tempo": "1 s up · hold · 1.5 s down",
+   "setup": "Stand with a dumbbell in each hand, feet hip-width, palms facing in. Push your hips back until your back is near 45°, knees soft, arms hanging straight.",
+   "rep": [
+    {
+     "label": "Pull",
+     "cue": "Pull your elbows back past your body toward your hips."
+    },
+    {
+     "label": "Return",
+     "cue": "Let your arms straighten fully while your back stays still and flat."
+    }
+   ],
+   "breathing": "Breathe out as you row, breathe in as you lower.",
+   "mistakes": [
+    "Jerking the weight with your back — pick dumbbells you can row with your back still.",
+    "Rounding your back — keep your chest up and your back flat.",
+    "Shrugging toward your ears — keep your shoulders down and lead with your elbows."
+   ],
+   "easier": [
+    "csrow",
+    "crow"
+   ],
+   "harder": [
+    "row"
+   ]
+  },
+  "crow": {
+   "name": "Seated Cable Row",
+   "cues": [
+    "Sit tall, knees soft, feet on the plate.",
+    "Pull the handle to your stomach, chest up.",
+    "Let your arms straighten without rounding forward."
+   ],
+   "mistake": "Rocking far back to move the weight.",
+   "muscles": [
+    "Upper back",
+    "Lats",
+    "Biceps"
+   ],
+   "tempo": "1 s pull · hold · 2 s back",
+   "setup": "Sit with your feet on the plate and knees soft, then grab the handle. Sit up tall with your arms straight and your back upright.",
+   "rep": [
+    {
+     "label": "Pull",
+     "cue": "Pull your elbows back past your sides and squeeze your shoulder blades together."
+    },
+    {
+     "label": "Return",
+     "cue": "Let the handle draw your arms forward slowly until they are straight, back still upright."
+    }
+   ],
+   "breathing": "Breathe out as you pull, breathe in as your arms straighten.",
+   "mistakes": [
+    "Rocking far back — keep your back upright and use a lighter weight.",
+    "Rounding forward as your arms straighten — let your arms reach but keep your chest up.",
+    "Shrugging as you pull — keep your shoulders down away from your ears."
+   ],
+   "easier": [],
+   "harder": [
+    "dbrow",
+    "row"
+   ]
+  },
+  "invrow": {
+   "name": "Inverted Row",
+   "cues": [
+    "Lie under a sturdy table, hands on the edge, body straight.",
+    "Pull your chest up to the edge, elbows close.",
+    "Lower until your arms are straight."
+   ],
+   "mistake": "Letting your hips sag toward the floor.",
+   "muscles": [
+    "Upper back",
+    "Lats",
+    "Biceps"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Lie under a sturdy table that will not tip and grip its edge, hands shoulder-width. Straighten your body so only your heels touch the floor.",
+   "rep": [
+    {
+     "label": "Pull",
+     "cue": "Pull your chest to the edge and squeeze your shoulder blades together."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower slowly until your arms are straight, body still in one line."
+    }
+   ],
+   "breathing": "Breathe out as you pull up, breathe in as you lower.",
+   "mistakes": [
+    "Hips sagging — squeeze your glutes and stomach so your body stays straight.",
+    "Reaching up with your chin — keep your head in line and lead with your chest.",
+    "Half reps — lower until your arms are fully straight every time."
+   ],
+   "easier": [],
+   "harder": [
+    "chinup",
+    "pullup"
+   ]
   },
   "pulldown": {
    "name": "Lat Pulldown",
@@ -74,35 +966,556 @@
     "Upper back",
     "Biceps"
    ],
-   "tempo": "1 s down · squeeze · 2 s up"
+   "tempo": "1 s down · squeeze · 2 s up",
+   "setup": "Set the thigh pad so your thighs fit snugly under it. Grip the bar a little wider than your shoulders, then sit down with arms straight and chest up.",
+   "rep": [
+    {
+     "label": "Pull",
+     "cue": "Pull the bar to your upper chest by driving your elbows down toward your sides."
+    },
+    {
+     "label": "Return",
+     "cue": "Let the bar rise slowly until your arms are straight, without letting it yank you up."
+    }
+   ],
+   "breathing": "Breathe out as you pull the bar down, breathe in as it rises.",
+   "mistakes": [
+    "Leaning far back — stay nearly upright with only a slight lean.",
+    "Pulling the bar behind your neck — bring it down in front to your upper chest.",
+    "Letting the stack drop the bar up fast — control it all the way to straight arms."
+   ],
+   "easier": [],
+   "harder": [
+    "chinup",
+    "pullup"
+   ]
   },
-  "pushdown": {
-   "name": "Triceps Pushdown",
+  "pullup": {
+   "name": "Pull Up",
    "cues": [
-    "Elbows pinned to your sides.",
-    "Push down until your arms are straight, then squeeze.",
-    "Let your forearms rise only to about parallel."
+    "Grip a little wider than your shoulders, arms straight.",
+    "Pull your chest toward the bar, elbows down.",
+    "Lower all the way under control."
    ],
-   "mistake": "Elbows drifting forward, so your shoulders do the work.",
+   "mistake": "Kicking your legs to get up.",
    "muscles": [
-    "Triceps"
-   ],
-   "tempo": "1 s down · squeeze · 1.5 s up"
-  },
-  "face": {
-   "name": "Face Pull",
-   "cues": [
-    "Rope at face height, step back until your arms are straight.",
-    "Pull toward your forehead, hands apart, elbows high.",
-    "Pause, then return slowly."
-   ],
-   "mistake": "Pulling to the chest with the elbows low.",
-   "muscles": [
-    "Rear shoulders",
+    "Lats",
     "Upper back",
-    "Rotator cuff"
+    "Biceps"
    ],
-   "tempo": "1 s pull · hold · 1.5 s back"
+   "tempo": "1 s up · 2 s down",
+   "setup": "Grip the bar with palms facing away, hands a little wider than your shoulders. Hang with straight arms and your legs still.",
+   "rep": [
+    {
+     "label": "Pull",
+     "cue": "Pull your elbows down toward your ribs until your chin is over the bar."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower slowly until your arms are straight, without dropping."
+    }
+   ],
+   "breathing": "Breathe out as you pull up, breathe in as you lower.",
+   "mistakes": [
+    "Kicking or swinging — keep your legs still and your stomach tight.",
+    "Half reps — straighten your arms at the bottom of every rep.",
+    "Reaching up with your chin — pull your chest toward the bar instead."
+   ],
+   "easier": [
+    "chinup",
+    "pulldown"
+   ],
+   "harder": []
+  },
+  "chinup": {
+   "name": "Chin Up",
+   "cues": [
+    "Palms facing you, hands shoulder-width.",
+    "Pull until your chin clears the bar.",
+    "Lower all the way under control."
+   ],
+   "mistake": "Half reps without straightening your arms.",
+   "muscles": [
+    "Lats",
+    "Biceps",
+    "Upper back"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Grip the bar with palms facing you, hands shoulder-width. Hang with straight arms and your legs still.",
+   "rep": [
+    {
+     "label": "Pull",
+     "cue": "Pull your elbows down to your sides until your chin clears the bar."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower slowly all the way to straight arms."
+    }
+   ],
+   "breathing": "Breathe out as you pull up, breathe in as you lower.",
+   "mistakes": [
+    "Half reps — straighten your arms fully at the bottom.",
+    "Swinging or kicking — keep your legs still and your stomach tight.",
+    "Craning your neck over the bar — pull your body higher instead of reaching with your chin."
+   ],
+   "easier": [
+    "pulldown",
+    "invrow"
+   ],
+   "harder": [
+    "pullup"
+   ]
+  },
+  "curl": {
+   "name": "Dumbbell Curl",
+   "cues": [
+    "Elbows pinned at your sides, palms forward.",
+    "Curl up without your elbows moving forward.",
+    "Lower all the way down."
+   ],
+   "mistake": "Swinging your body to lift the weight.",
+   "muscles": [
+    "Biceps",
+    "Forearms"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Stand tall with a dumbbell in each hand, arms straight, palms facing forward. Tuck your elbows against your sides.",
+   "rep": [
+    {
+     "label": "Curl",
+     "cue": "Curl up while your elbows stay pinned at your sides."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower slowly until your arms are fully straight."
+    }
+   ],
+   "breathing": "Breathe out as you curl up, breathe in as you lower.",
+   "mistakes": [
+    "Swinging your body — stand still and use a lighter weight.",
+    "Elbows drifting forward — keep them at your sides the whole rep.",
+    "Stopping short at the bottom — lower until your arms are straight."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "hammer": {
+   "name": "Hammer Curl",
+   "cues": [
+    "Palms facing each other, elbows at your sides.",
+    "Curl up with your thumbs on top.",
+    "Lower all the way down."
+   ],
+   "mistake": "Elbows drifting forward.",
+   "muscles": [
+    "Biceps",
+    "Forearms"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Stand tall with a dumbbell in each hand at your sides, palms facing your legs. Keep your elbows close to your body.",
+   "rep": [
+    {
+     "label": "Curl",
+     "cue": "Curl with your thumbs on top and your elbows still."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower slowly until your arms are straight, palms still facing in."
+    }
+   ],
+   "breathing": "Breathe out as you curl up, breathe in as you lower.",
+   "mistakes": [
+    "Elbows drifting forward — keep them by your sides.",
+    "Swinging your body — stand still and use a lighter weight.",
+    "Turning your wrists — keep your palms facing each other the whole rep."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "bcurl": {
+   "name": "Barbell Curl",
+   "cues": [
+    "Shoulder-width grip, elbows at your sides.",
+    "Curl the bar up to your chest.",
+    "Lower until your arms are straight."
+   ],
+   "mistake": "Leaning back to swing the bar up.",
+   "muscles": [
+    "Biceps",
+    "Forearms"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Stand tall holding the bar palms forward, hands shoulder-width. Let it hang against your thighs with your elbows at your sides.",
+   "rep": [
+    {
+     "label": "Curl",
+     "cue": "Curl the bar up while your elbows stay at your sides."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower slowly until your arms are straight."
+    }
+   ],
+   "breathing": "Breathe out as you curl up, breathe in as you lower.",
+   "mistakes": [
+    "Leaning back — keep your body still and use a lighter bar.",
+    "Elbows moving forward at the top — keep them by your sides and stop there.",
+    "Cutting the bottom short — straighten your arms on every rep."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "ccurl": {
+   "name": "Cable Curl",
+   "cues": [
+    "Stand close to the low pulley, elbows at your sides.",
+    "Curl the bar up to your chest.",
+    "Lower slowly against the cable."
+   ],
+   "mistake": "Elbows drifting forward.",
+   "muscles": [
+    "Biceps",
+    "Forearms"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Clip a straight bar to the low pulley and grip it palms up, hands shoulder-width. Stand close with arms straight and elbows at your sides.",
+   "rep": [
+    {
+     "label": "Curl",
+     "cue": "Curl the bar to your chest with your elbows still."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower slowly against the cable until your arms are straight."
+    }
+   ],
+   "breathing": "Breathe out as you curl up, breathe in as you lower.",
+   "mistakes": [
+    "Elbows drifting forward — keep them at your sides.",
+    "Leaning back — stand tall and use less weight.",
+    "Letting the cable pull your arms down fast — lower slowly the whole way."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "superman": {
+   "name": "Superman",
+   "cues": [
+    "Lie face down, arms reaching forward.",
+    "Lift your arms, chest and legs off the floor together.",
+    "Hold a second, then lower slowly."
+   ],
+   "mistake": "Throwing your head back to look up.",
+   "muscles": [
+    "Lower back",
+    "Glutes",
+    "Upper back"
+   ],
+   "tempo": "1 s up · hold · 1 s down",
+   "setup": "Lie face down on a mat with your arms stretched forward and legs straight. Keep your eyes on the floor.",
+   "rep": [
+    {
+     "label": "Lift",
+     "cue": "Squeeze your glutes and back to lift arms, chest and legs together, eyes on the floor."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower your arms, chest and legs slowly back to the mat."
+    }
+   ],
+   "breathing": "Breathe out as you lift and keep breathing through the hold.",
+   "mistakes": [
+    "Throwing your head back — keep your eyes on the floor and your neck long.",
+    "Jerking up fast — lift slowly and hold for a second.",
+    "Bending your knees to lift your feet — keep your legs straight and lift from your glutes."
+   ],
+   "easier": [],
+   "harder": [
+    "backext"
+   ]
+  },
+  "deadlift": {
+   "name": "Deadlift",
+   "cues": [
+    "Bar over mid-foot, shins close, hands just outside your legs.",
+    "Flat back, chest up, then push the floor away.",
+    "Stand tall, then lower the bar down your legs to the floor."
+   ],
+   "mistake": "Rounding your lower back as the bar leaves the floor.",
+   "muscles": [
+    "Hamstrings",
+    "Glutes",
+    "Lower back",
+    "Forearms"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Stand with the bar over the middle of your feet, feet hip-width. Hinge down, grip just outside your legs, and lift your chest until your back is flat.",
+   "rep": [
+    {
+     "label": "Lift",
+     "cue": "Push the floor away, keeping the bar against your legs as hips and shoulders rise together."
+    },
+    {
+     "label": "Lower",
+     "cue": "Push your hips back first, then bend your knees once the bar passes them."
+    }
+   ],
+   "breathing": "Take a big breath and brace your stomach before each lift, breathe out at the top.",
+   "mistakes": [
+    "Rounding your lower back — brace hard and keep your chest up and back flat.",
+    "Bar drifting away from your legs — keep it touching your shins and thighs.",
+    "Hips shooting up first — push with your legs so hips and shoulders rise together."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "rdl": {
+   "name": "Romanian Deadlift",
+   "cues": [
+    "Start standing with the bar, knees soft.",
+    "Push your hips back and let the bar slide down your thighs.",
+    "Stop when your hamstrings stretch, around mid-shin, then stand up."
+   ],
+   "mistake": "Bending the knees and turning it into a squat.",
+   "muscles": [
+    "Hamstrings",
+    "Glutes",
+    "Lower back"
+   ],
+   "tempo": "3 s down · 1 s up",
+   "setup": "Take the bar from a rack or lift it from the floor and stand tall, hands just outside your thighs. Soften your knees slightly and keep them there.",
+   "rep": [
+    {
+     "label": "Hinge",
+     "cue": "Push your hips back and let the bar slide down your thighs, back flat."
+    },
+    {
+     "label": "Stand",
+     "cue": "Drive your hips forward to stand tall, squeezing your glutes at the top."
+    }
+   ],
+   "breathing": "Breathe in and brace at the top, breathe out as you stand back up.",
+   "mistakes": [
+    "Bending your knees into a squat — keep a slight bend and move from your hips.",
+    "Rounding your back to reach lower — stop before your back starts to round.",
+    "Bar drifting away from your legs — keep it brushing your thighs."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "plank": {
+   "name": "Plank",
+   "cues": [
+    "Hands under your shoulders, straight from head to heels.",
+    "Brace your stomach and squeeze your glutes.",
+    "Breathe and hold."
+   ],
+   "mistake": "Hips sagging toward the floor.",
+   "muscles": [
+    "Core",
+    "Abs",
+    "Front shoulders"
+   ],
+   "tempo": "Hold for time",
+   "setup": "Kneel on a mat and place your hands under your shoulders. Step your feet back one at a time until your legs are straight.",
+   "rep": [
+    {
+     "label": "Set up",
+     "cue": "Step your feet back hip-width apart and line up your head, hips and heels."
+    },
+    {
+     "label": "Hold",
+     "cue": "Brace your stomach and squeeze your glutes so your hips stay level."
+    }
+   ],
+   "breathing": "Breathe slowly and steadily the whole time instead of holding your breath.",
+   "mistakes": [
+    "Hips sagging — squeeze your glutes and stomach to bring them level.",
+    "Hips pushed up high — lower them until your body is one straight line.",
+    "Holding your breath — keep breathing slowly through the hold."
+   ],
+   "easier": [
+    "deadbug"
+   ],
+   "harder": []
+  },
+  "crunch": {
+   "name": "Crunch",
+   "cues": [
+    "Knees bent, hands lightly behind your head.",
+    "Curl your shoulders off the floor, ribs toward hips.",
+    "Lower slowly."
+   ],
+   "mistake": "Pulling on your neck with your hands.",
+   "muscles": [
+    "Abs",
+    "Obliques"
+   ],
+   "tempo": "1 s up · hold · 1 s down",
+   "setup": "Lie on your back with knees bent and feet flat on the floor. Rest your fingertips lightly behind your head, elbows wide.",
+   "rep": [
+    {
+     "label": "Curl",
+     "cue": "Curl your ribs toward your hips, lifting only your shoulders off the floor."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower your shoulders slowly back to the floor without flopping."
+    }
+   ],
+   "breathing": "Breathe out as you curl up, breathe in as you lower.",
+   "mistakes": [
+    "Pulling on your neck — keep your hands light and lift with your stomach.",
+    "Sitting all the way up — lift only your shoulders off the floor.",
+    "Rushing the reps — pause at the top and lower slowly."
+   ],
+   "easier": [],
+   "harder": [
+    "cablecrunch",
+    "legraise"
+   ]
+  },
+  "legraise": {
+   "name": "Hanging Leg Raise",
+   "cues": [
+    "Hang with straight arms, shoulders pulled down.",
+    "Raise your straight legs to hip height.",
+    "Lower slowly without swinging."
+   ],
+   "mistake": "Swinging to get the legs up.",
+   "muscles": [
+    "Abs",
+    "Hip flexors"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Grab a pull-up bar with hands shoulder-width and hang with straight arms. Pull your shoulders down and keep your legs together and still.",
+   "rep": [
+    {
+     "label": "Lift",
+     "cue": "Tighten your stomach and lift your straight legs to hip height, not using momentum."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower your legs slowly until they hang straight below you, without swinging."
+    }
+   ],
+   "breathing": "Breathe out as you raise your legs, breathe in as you lower them.",
+   "mistakes": [
+    "Swinging — pause still at the bottom before each rep.",
+    "Dropping your legs fast — lower them slowly to the start.",
+    "Shrugging into your ears — keep your shoulders pulled down."
+   ],
+   "easier": [
+    "deadbug"
+   ],
+   "harder": []
+  },
+  "csrow": {
+   "name": "Chest-Supported Incline Row",
+   "cues": [
+    "Lie chest-down on a bench set to 30–45°, dumbbells hanging straight down.",
+    "Row the dumbbells to your lower ribs, elbows close.",
+    "Lower until your arms are straight, chest still on the pad."
+   ],
+   "mistake": "Lifting your chest off the pad to heave the weight.",
+   "muscles": [
+    "Upper back",
+    "Lats",
+    "Rear shoulders",
+    "Biceps"
+   ],
+   "tempo": "1 s up · hold · 2 s down",
+   "setup": "Set the bench to 30–45° and lie chest-down with your chin just past the top, toes on the floor. Pick up a dumbbell in each hand and let them hang straight down.",
+   "rep": [
+    {
+     "label": "Pull",
+     "cue": "Drive your elbows back toward your hips and squeeze your shoulder blades together."
+    },
+    {
+     "label": "Return",
+     "cue": "Lower slowly until your arms are straight, chest still on the pad."
+    }
+   ],
+   "breathing": "Breathe out as you row, breathe in as you lower.",
+   "mistakes": [
+    "Chest lifting off the pad — keep it pressed down and use lighter dumbbells.",
+    "Shrugging toward your ears — keep your shoulders down as you pull.",
+    "Cutting the bottom short — let your arms straighten fully each rep."
+   ],
+   "easier": [],
+   "harder": [
+    "dbrow",
+    "row"
+   ]
+  },
+  "preacher": {
+   "name": "Preacher Curl",
+   "cues": [
+    "Sit with the backs of your upper arms flat on the pad.",
+    "Curl the weight up without lifting your elbows.",
+    "Lower slowly until your arms are nearly straight."
+   ],
+   "mistake": "Letting the weight drop fast at the bottom.",
+   "muscles": [
+    "Biceps",
+    "Forearms"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Set the seat so your armpits rest near the top of the pad. Lay the backs of your upper arms flat on it and take the bar or dumbbells palms up.",
+   "rep": [
+    {
+     "label": "Curl",
+     "cue": "Curl up while your elbows and upper arms stay flat on the pad."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower slowly and stop just before your arms lock straight."
+    }
+   ],
+   "breathing": "Breathe out as you curl up, breathe in as you lower.",
+   "mistakes": [
+    "Letting the weight drop at the bottom — lower slowly and stop just short of locked arms.",
+    "Lifting your elbows off the pad — keep your upper arms pressed down.",
+    "Rocking your body to lift — stay still and use a lighter weight."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "backext": {
+   "name": "Back Extension",
+   "cues": [
+    "Set the pad just below your hip bones, heels under the rollers.",
+    "Hinge down at your hips with a flat back.",
+    "Rise until your body is in a straight line, no further."
+   ],
+   "mistake": "Swinging up past straight and arching your lower back.",
+   "muscles": [
+    "Lower back",
+    "Glutes",
+    "Hamstrings"
+   ],
+   "tempo": "1 s up · hold · 2 s down",
+   "setup": "Adjust the pad so its top sits just below your hip bones, then hook your heels under the rollers. Start with your body in a straight line, arms crossed on your chest.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Hinge at your hips and lower your chest with a flat back until your hamstrings stretch."
+    },
+    {
+     "label": "Rise",
+     "cue": "Squeeze your glutes to rise until your body is one straight line, then stop."
+    }
+   ],
+   "breathing": "Breathe in as you lower, breathe out as you rise.",
+   "mistakes": [
+    "Arching past straight at the top — stop when your body forms a straight line.",
+    "Rounding your back on the way down — hinge at your hips and keep your back flat.",
+    "Pad set too high — move it below your hip bones so your hips can bend freely."
+   ],
+   "easier": [
+    "superman"
+   ],
+   "harder": []
   },
   "squat": {
    "name": "Back Squat",
@@ -118,38 +1531,29 @@
     "Adductors",
     "Lower back"
    ],
-   "tempo": "2 s down · 1 s up"
-  },
-  "deadlift": {
-   "name": "Deadlift",
-   "cues": [
-    "Bar over mid-foot, shins close, hands just outside your legs.",
-    "Flat back, chest up, then push the floor away.",
-    "Hips and shoulders rise together. Stand tall, then lower the bar along your legs."
+   "tempo": "2 s down · 1 s up",
+   "setup": "Step under the bar so it rests across your upper back, not on your neck, hands a little wider than your shoulders. Stand it up, take two or three steps back and set your feet shoulder-width.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Brace your stomach and sit down and back, pushing your knees out over your toes."
+    },
+    {
+     "label": "Stand",
+     "cue": "Push the floor away through your whole foot, chest and hips rising together."
+    }
    ],
-   "mistake": "Rounding your lower back as the bar leaves the floor.",
-   "muscles": [
-    "Hamstrings",
-    "Glutes",
-    "Back",
-    "Grip"
+   "breathing": "Take a big breath and hold it on the way down, then breathe out near the top.",
+   "mistakes": [
+    "Knees caving inward on the way up — push your knees out over your toes.",
+    "Heels lifting off the floor — keep your weight over the middle of your foot.",
+    "Hips shooting up first so you tip forward — lead with your chest and rise as one piece."
    ],
-   "tempo": "1 s up · 2 s down"
-  },
-  "rdl": {
-   "name": "Romanian Deadlift",
-   "cues": [
-    "Start standing with the bar, knees soft.",
-    "Push your hips back and let the bar slide down your thighs.",
-    "Stop when your hamstrings stretch, around mid-shin, then stand up."
+   "easier": [
+    "goblet",
+    "bwsquat"
    ],
-   "mistake": "Bending the knees and turning it into a squat.",
-   "muscles": [
-    "Hamstrings",
-    "Glutes",
-    "Lower back"
-   ],
-   "tempo": "3 s down · 1 s up"
+   "harder": []
   },
   "fsquat": {
    "name": "Front Squat",
@@ -162,9 +1566,31 @@
    "muscles": [
     "Quads",
     "Glutes",
-    "Upper back"
+    "Upper back",
+    "Core"
    ],
-   "tempo": "2 s down · 1 s up"
+   "tempo": "2 s down · 1 s up",
+   "setup": "Set the bar on the front of your shoulders, close to your throat, with your fingertips under it just outside your shoulders. Lift your elbows until your upper arms point forward, then step back.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Sit straight down between your heels, chest tall and elbows up."
+    },
+    {
+     "label": "Stand",
+     "cue": "Drive up through your whole foot, lifting your elbows as you rise."
+    }
+   ],
+   "breathing": "Breathe in and brace before you go down, then breathe out near the top.",
+   "mistakes": [
+    "Elbows dropping so the bar rolls forward — push your elbows up as you stand.",
+    "Upper back rounding at the bottom — keep your chest tall and stop where you can hold it.",
+    "Heels lifting — keep your weight over the middle of your foot."
+   ],
+   "easier": [
+    "goblet"
+   ],
+   "harder": []
   },
   "goblet": {
    "name": "Goblet Squat",
@@ -179,7 +1605,31 @@
     "Glutes",
     "Core"
    ],
-   "tempo": "2 s down · 1 s up"
+   "tempo": "2 s down · 1 s up",
+   "setup": "Hold one dumbbell upright by its top end, tight against your chest. Stand with your feet a little wider than your shoulders, toes turned out a little.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Sit down between your knees, chest up, until your elbows reach the inside of your knees."
+    },
+    {
+     "label": "Stand",
+     "cue": "Stand up through your whole foot, keeping the dumbbell against your chest."
+    }
+   ],
+   "breathing": "Breathe in at the top and hold it on the way down, then breathe out as you stand.",
+   "mistakes": [
+    "Heels lifting off the floor — keep your weight over the middle of your foot and only go as low as your heels stay down.",
+    "Dumbbell drifting away from your chest — keep it pulled in tight.",
+    "Knees caving inward — push them out over your toes."
+   ],
+   "easier": [
+    "bwsquat"
+   ],
+   "harder": [
+    "fsquat",
+    "squat"
+   ]
   },
   "bwsquat": {
    "name": "Bodyweight Squat",
@@ -193,7 +1643,28 @@
     "Quads",
     "Glutes"
    ],
-   "tempo": "2 s down · 1 s up"
+   "tempo": "2 s down · 1 s up",
+   "setup": "Stand with your feet shoulder-width, toes turned out a little. Raise your arms in front of you for balance.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Sit down and back, knees moving out over your toes."
+    },
+    {
+     "label": "Stand",
+     "cue": "Stand up through your whole foot and squeeze your glutes at the top."
+    }
+   ],
+   "breathing": "Breathe in on the way down, out on the way up.",
+   "mistakes": [
+    "Knees caving inward — push them out over your toes.",
+    "Heels lifting — sit back more and keep your weight over the middle of your foot.",
+    "Stopping short — go down until your thighs are about level with the floor."
+   ],
+   "easier": [],
+   "harder": [
+    "goblet"
+   ]
   },
   "lunge": {
    "name": "Dumbbell Lunge",
@@ -208,7 +1679,31 @@
     "Glutes",
     "Adductors"
    ],
-   "tempo": "2 s down · 1 s up"
+   "tempo": "2 s down · 1 s up",
+   "setup": "Stand tall with a dumbbell in each hand at your sides. Take a long step forward, feet hip-width apart side to side, back heel lifted.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Drop your back knee straight down until it nearly touches the floor, chest up."
+    },
+    {
+     "label": "Stand",
+     "cue": "Push through your front heel to come back up, weight staying on the front leg."
+    }
+   ],
+   "breathing": "Breathe in on the way down, out as you push up.",
+   "mistakes": [
+    "Leaning forward over the front leg — keep your chest up and drop the back knee straight down.",
+    "Front knee caving inward — keep it in line with your middle toes.",
+    "Step too short, so the front heel lifts — take a longer step so the front foot stays flat."
+   ],
+   "easier": [
+    "bwlunge"
+   ],
+   "harder": [
+    "lungebar",
+    "bss"
+   ]
   },
   "lungebar": {
    "name": "Barbell Lunge",
@@ -223,539 +1718,29 @@
     "Glutes",
     "Adductors"
    ],
-   "tempo": "2 s down · 1 s up"
-  },
-  "legpress": {
-   "name": "Leg Press",
-   "cues": [
-    "Back flat against the pad, feet shoulder-width on the plate.",
-    "Lower until your knees come toward your chest, lower back still on the pad.",
-    "Press up without snapping your knees straight."
-   ],
-   "mistake": "Lower back rolling off the pad at the bottom.",
-   "muscles": [
-    "Quads",
-    "Glutes"
-   ],
-   "tempo": "2 s down · 1 s up"
-  },
-  "legext": {
-   "name": "Leg Extension",
-   "cues": [
-    "Knees lined up with the machine’s pivot.",
-    "Straighten your legs fully and squeeze.",
-    "Lower slowly."
-   ],
-   "mistake": "Swinging the weight up with momentum.",
-   "muscles": [
-    "Quads"
-   ],
-   "tempo": "1 s up · hold · 2 s down"
-  },
-  "legcurl": {
-   "name": "Leg Curl",
-   "cues": [
-    "Knees lined up with the pivot, thigh pad snug.",
-    "Curl your heels down and back as far as they go.",
-    "Return slowly to straight."
-   ],
-   "mistake": "Hips lifting off the seat.",
-   "muscles": [
-    "Hamstrings"
-   ],
-   "tempo": "1 s curl · hold · 2 s back"
-  },
-  "abduct": {
-   "name": "Hip Abduction",
-   "cues": [
-    "Sit tall, pads on the outside of your knees.",
-    "Push your knees apart as far as you can.",
-    "Bring them back slowly."
-   ],
-   "mistake": "Rocking your torso to move the weight.",
-   "muscles": [
-    "Side glutes"
-   ],
-   "tempo": "1 s out · 2 s in"
-  },
-  "adduct": {
-   "name": "Hip Adduction",
-   "cues": [
-    "Sit tall, pads on the inside of your knees.",
-    "Squeeze your knees together.",
-    "Let them open slowly."
-   ],
-   "mistake": "Letting the weight slam back.",
-   "muscles": [
-    "Adductors"
-   ],
-   "tempo": "1 s in · 2 s out"
-  },
-  "calf": {
-   "name": "Calf Raise",
-   "cues": [
-    "Balls of your feet on the step, heels hanging off.",
-    "Lower your heels for a full stretch.",
-    "Rise as high as you can and pause."
-   ],
-   "mistake": "Bouncing at the bottom.",
-   "muscles": [
-    "Calves"
-   ],
-   "tempo": "1 s up · pause · 2 s down"
-  },
-  "hipthrust": {
-   "name": "Hip Thrust",
-   "cues": [
-    "Upper back on the bench, bar padded across your hips.",
-    "Drive through your heels until you’re flat from shoulders to knees.",
-    "Chin tucked, squeeze your glutes at the top."
-   ],
-   "mistake": "Arching your lower back instead of using your hips.",
-   "muscles": [
-    "Glutes",
-    "Hamstrings"
-   ],
-   "tempo": "1 s up · hold · 2 s down"
-  },
-  "kbswing": {
-   "name": "Kettlebell Swing",
-   "cues": [
-    "Hinge and hike the kettlebell back between your legs.",
-    "Snap your hips forward so it floats to chest height.",
-    "Let it swing back and hinge again."
-   ],
-   "mistake": "Squatting it up or lifting with your arms.",
-   "muscles": [
-    "Glutes",
-    "Hamstrings",
-    "Back"
-   ],
-   "tempo": "Fast hips, relaxed arms"
-  },
-  "curl": {
-   "name": "Dumbbell Curl",
-   "cues": [
-    "Elbows pinned at your sides, palms forward.",
-    "Curl up without your elbows moving forward.",
-    "Lower all the way down."
-   ],
-   "mistake": "Swinging your body to lift the weight.",
-   "muscles": [
-    "Biceps",
-    "Forearms"
-   ],
-   "tempo": "1 s up · 2 s down"
-  },
-  "hammer": {
-   "name": "Hammer Curl",
-   "cues": [
-    "Palms facing each other, elbows at your sides.",
-    "Curl up with your thumbs on top.",
-    "Lower all the way down."
-   ],
-   "mistake": "Elbows drifting forward.",
-   "muscles": [
-    "Biceps",
-    "Brachialis",
-    "Forearms"
-   ],
-   "tempo": "1 s up · 2 s down"
-  },
-  "bcurl": {
-   "name": "Barbell Curl",
-   "cues": [
-    "Shoulder-width grip, elbows at your sides.",
-    "Curl the bar up to your chest.",
-    "Lower until your arms are straight."
-   ],
-   "mistake": "Leaning back to swing the bar up.",
-   "muscles": [
-    "Biceps",
-    "Forearms"
-   ],
-   "tempo": "1 s up · 2 s down"
-  },
-  "ccurl": {
-   "name": "Cable Curl",
-   "cues": [
-    "Stand close to the low pulley, elbows at your sides.",
-    "Curl the bar up to your chest.",
-    "Lower slowly against the cable."
-   ],
-   "mistake": "Elbows drifting forward.",
-   "muscles": [
-    "Biceps"
-   ],
-   "tempo": "1 s up · 2 s down"
-  },
-  "lateral": {
-   "name": "Lateral Raise",
-   "cues": [
-    "Elbows slightly bent, dumbbells at your sides.",
-    "Raise out to the sides until your arms are level with your shoulders.",
-    "Lower slowly."
-   ],
-   "mistake": "Shrugging your shoulders up as you lift.",
-   "muscles": [
-    "Side shoulders"
-   ],
-   "tempo": "1 s up · 2 s down"
-  },
-  "front": {
-   "name": "Front Raise",
-   "cues": [
-    "Dumbbells in front of your thighs, palms down.",
-    "Raise straight ahead to shoulder height.",
-    "Lower slowly."
-   ],
-   "mistake": "Swinging with your back.",
-   "muscles": [
-    "Front shoulders"
-   ],
-   "tempo": "1 s up · 2 s down"
-  },
-  "reardelt": {
-   "name": "Rear Delt Fly",
-   "cues": [
-    "Hinge forward until your back is near 45°.",
-    "Open your arms out to the sides, elbows soft.",
-    "Squeeze your shoulder blades, then lower slowly."
-   ],
-   "mistake": "Standing up as you lift.",
-   "muscles": [
-    "Rear shoulders",
-    "Upper back"
-   ],
-   "tempo": "1 s up · hold · 2 s down"
-  },
-  "uprow": {
-   "name": "Upright Row",
-   "cues": [
-    "Hands a little narrower than shoulder-width.",
-    "Pull the bar up along your body, elbows leading.",
-    "Stop at chest height, then lower."
-   ],
-   "mistake": "Pulling so high it pinches your shoulders.",
-   "muscles": [
-    "Shoulders",
-    "Traps"
-   ],
-   "tempo": "1 s up · 2 s down"
-  },
-  "fly": {
-   "name": "Dumbbell Fly",
-   "cues": [
-    "Dumbbells over your chest, palms facing, elbows soft.",
-    "Open your arms in a wide arc until your chest stretches.",
-    "Bring them back together over your chest."
-   ],
-   "mistake": "Bending the elbows so it turns into a press.",
-   "muscles": [
-    "Chest",
-    "Front shoulders"
-   ],
-   "tempo": "2 s down · 1 s up"
-  },
-  "incline": {
-   "name": "Incline Bench Press",
-   "cues": [
-    "Bench at about 30°, shoulder blades squeezed.",
-    "Lower the bar to your upper chest.",
-    "Press up and slightly back over your shoulders."
-   ],
-   "mistake": "Lifting your hips off the bench.",
-   "muscles": [
-    "Upper chest",
-    "Front shoulders",
-    "Triceps"
-   ],
-   "tempo": "2 s down · 1 s up"
-  },
-  "incdb": {
-   "name": "Incline Dumbbell Press",
-   "cues": [
-    "Bench at about 30°, dumbbells at chest level.",
-    "Press up and slightly in.",
-    "Lower under control to the sides of your chest."
-   ],
-   "mistake": "Letting the dumbbells drift too far apart.",
-   "muscles": [
-    "Upper chest",
-    "Front shoulders",
-    "Triceps"
-   ],
-   "tempo": "2 s down · 1 s up"
-  },
-  "press": {
-   "name": "Overhead Press",
-   "cues": [
-    "Bar on the front of your shoulders, glutes tight.",
-    "Press straight up and move your head back out of the way.",
-    "Finish with the bar over the middle of your head."
-   ],
-   "mistake": "Leaning back to push the bar.",
-   "muscles": [
-    "Shoulders",
-    "Triceps",
-    "Upper chest"
-   ],
-   "tempo": "1 s up · 2 s down"
-  },
-  "pullup": {
-   "name": "Pull Up",
-   "cues": [
-    "Grip a little wider than your shoulders, arms straight.",
-    "Pull your chest toward the bar, elbows down.",
-    "Lower all the way under control."
-   ],
-   "mistake": "Kicking your legs to get up.",
-   "muscles": [
-    "Lats",
-    "Upper back",
-    "Biceps"
-   ],
-   "tempo": "1 s up · 2 s down"
-  },
-  "chinup": {
-   "name": "Chin Up",
-   "cues": [
-    "Palms facing you, hands shoulder-width.",
-    "Pull until your chin clears the bar.",
-    "Lower all the way under control."
-   ],
-   "mistake": "Half reps without straightening your arms.",
-   "muscles": [
-    "Lats",
-    "Biceps"
-   ],
-   "tempo": "1 s up · 2 s down"
-  },
-  "pushup": {
-   "name": "Push Up",
-   "cues": [
-    "Hands under your shoulders, body in a straight line.",
-    "Lower your chest to just above the floor, elbows at about 45°.",
-    "Push back up without your hips sagging."
-   ],
-   "mistake": "Hips sagging or piking up.",
-   "muscles": [
-    "Chest",
-    "Triceps",
-    "Core"
-   ],
-   "tempo": "2 s down · 1 s up"
-  },
-  "plank": {
-   "name": "Plank",
-   "cues": [
-    "Hands under your shoulders, straight from head to heels.",
-    "Brace your stomach and squeeze your glutes.",
-    "Breathe and hold."
-   ],
-   "mistake": "Hips sagging toward the floor.",
-   "muscles": [
-    "Core",
-    "Shoulders"
-   ],
-   "tempo": "Hold for time"
-  },
-  "dip": {
-   "name": "Dip",
-   "cues": [
-    "Arms straight on the bars, shoulders down.",
-    "Lower until your upper arms are about level with the bars.",
-    "Press back up to straight arms."
-   ],
-   "mistake": "Shrugging your shoulders toward your ears.",
-   "muscles": [
-    "Chest",
-    "Triceps",
-    "Front shoulders"
-   ],
-   "tempo": "2 s down · 1 s up"
-  },
-  "crunch": {
-   "name": "Crunch",
-   "cues": [
-    "Knees bent, hands lightly behind your head.",
-    "Curl your shoulders off the floor, ribs toward hips.",
-    "Lower slowly."
-   ],
-   "mistake": "Pulling on your neck with your hands.",
-   "muscles": [
-    "Abs"
-   ],
-   "tempo": "1 s up · hold · 1 s down"
-  },
-  "legraise": {
-   "name": "Hanging Leg Raise",
-   "cues": [
-    "Hang with straight arms, shoulders pulled down.",
-    "Raise your straight legs to hip height.",
-    "Lower slowly without swinging."
-   ],
-   "mistake": "Swinging to get the legs up.",
-   "muscles": [
-    "Abs",
-    "Hip flexors"
-   ],
-   "tempo": "1 s up · 2 s down"
-  },
-  "shrug": {
-   "name": "Barbell Shrug",
-   "cues": [
-    "Bar in front of your thighs, arms straight.",
-    "Lift your shoulders straight up toward your ears.",
-    "Pause, then lower."
-   ],
-   "mistake": "Rolling your shoulders in circles.",
-   "muscles": [
-    "Traps"
-   ],
-   "tempo": "1 s up · pause · 1 s down"
-  },
-  "dbshrug": {
-   "name": "Dumbbell Shrug",
-   "cues": [
-    "Dumbbells at your sides, arms straight.",
-    "Lift your shoulders straight up toward your ears.",
-    "Pause, then lower."
-   ],
-   "mistake": "Rolling your shoulders in circles.",
-   "muscles": [
-    "Traps"
-   ],
-   "tempo": "1 s up · pause · 1 s down"
-  },
-  "ohext": {
-   "name": "Overhead Triceps Extension",
-   "cues": [
-    "Hold one dumbbell overhead with both hands.",
-    "Lower it behind your head, elbows pointing up.",
-    "Straighten your arms back up."
-   ],
-   "mistake": "Elbows flaring out wide.",
-   "muscles": [
-    "Triceps"
-   ],
-   "tempo": "2 s down · 1 s up"
-  },
-  "dbrow": {
-   "name": "Dumbbell Row",
-   "cues": [
-    "Hinge until your back is near 45°, dumbbells hanging.",
-    "Row them to your hips, elbows close.",
-    "Lower under control."
-   ],
-   "mistake": "Jerking the weight up with your back.",
-   "muscles": [
-    "Lats",
-    "Upper back",
-    "Biceps"
-   ],
-   "tempo": "1 s up · hold · 1.5 s down"
-  },
-  "crow": {
-   "name": "Seated Cable Row",
-   "cues": [
-    "Sit tall, knees soft, feet on the plate.",
-    "Pull the handle to your stomach, chest up.",
-    "Let your arms straighten without rounding forward."
-   ],
-   "mistake": "Rocking far back to move the weight.",
-   "muscles": [
-    "Upper back",
-    "Lats",
-    "Biceps"
-   ],
-   "tempo": "1 s pull · hold · 2 s back"
-  },
-  "bike": {
-   "name": "Bike Ride",
-   "cues": [
-    "Seat at hip height, with a slight bend in the knee at the bottom.",
-    "Easy pace: breathing harder, still able to talk.",
-    "Spin smoothly, about 80 turns a minute."
-   ],
-   "mistake": "Starting too hard, so you’re tired before the first lift.",
-   "muscles": [
-    "Legs",
-    "Heart and lungs"
-   ],
-   "tempo": "About 80 turns a minute, 5 minutes"
-  },
-  "invrow": {
-   "name": "Inverted Row",
-   "cues": [
-    "Lie under a sturdy table, hands on the edge, body straight.",
-    "Pull your chest up to the edge, elbows close.",
-    "Lower until your arms are straight."
-   ],
-   "mistake": "Letting your hips sag toward the floor.",
-   "muscles": [
-    "Upper back",
-    "Lats",
-    "Biceps"
-   ],
-   "tempo": "1 s up · 2 s down"
-  },
-  "pike": {
-   "name": "Pike Push Up",
-   "cues": [
-    "Hands and feet on the floor, hips high like an upside-down V.",
-    "Bend your elbows and lower the top of your head toward the floor.",
-    "Press back up to straight arms."
-   ],
-   "mistake": "Letting your hips drop so it becomes a normal push-up.",
-   "muscles": [
-    "Shoulders",
-    "Triceps"
-   ],
-   "tempo": "2 s down · 1 s up"
-  },
-  "diapush": {
-   "name": "Diamond Push Up",
-   "cues": [
-    "Hands close together under your chest.",
-    "Lower with your elbows brushing your sides.",
-    "Push back up, body straight."
-   ],
-   "mistake": "Elbows flaring out wide.",
-   "muscles": [
-    "Triceps",
-    "Chest"
-   ],
-   "tempo": "2 s down · 1 s up"
-  },
-  "superman": {
-   "name": "Superman",
-   "cues": [
-    "Lie face down, arms reaching forward.",
-    "Lift your arms, chest and legs off the floor together.",
-    "Hold a second, then lower slowly."
-   ],
-   "mistake": "Throwing your head back to look up.",
-   "muscles": [
-    "Lower back",
-    "Glutes",
-    "Upper back"
-   ],
-   "tempo": "1 s up · hold · 1 s down"
-  },
-  "bridge": {
-   "name": "Glute Bridge",
-   "cues": [
-    "Lie on your back, knees bent, feet flat.",
-    "Drive through your heels and lift your hips until you’re straight from shoulders to knees.",
-    "Squeeze your glutes, then lower."
-   ],
-   "mistake": "Arching your lower back instead of using your glutes.",
-   "muscles": [
-    "Glutes",
-    "Hamstrings"
-   ],
-   "tempo": "1 s up · hold · 1.5 s down"
+   "tempo": "2 s down · 1 s up",
+   "setup": "Set the bar across your upper back and step out of the rack. Take a long step forward, feet hip-width apart side to side, back heel lifted.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Drop your back knee straight down until it nearly touches the floor, chest up."
+    },
+    {
+     "label": "Stand",
+     "cue": "Push through your front heel to come back up, keeping the bar level."
+    }
+   ],
+   "breathing": "Breathe in and brace on the way down, breathe out as you push up.",
+   "mistakes": [
+    "Leaning forward over the front leg — keep your chest up and drop the back knee straight down.",
+    "Feet in one line, like on a tightrope, so you wobble — keep them hip-width apart side to side.",
+    "Front knee caving inward — keep it in line with your middle toes."
+   ],
+   "easier": [
+    "lunge",
+    "bwlunge"
+   ],
+   "harder": []
   },
   "bwlunge": {
    "name": "Bodyweight Lunge",
@@ -769,7 +1754,230 @@
     "Quads",
     "Glutes"
    ],
-   "tempo": "2 s down · 1 s up"
+   "tempo": "2 s down · 1 s up",
+   "setup": "Stand tall with your hands on your hips. Take a long step forward, feet hip-width apart side to side, back heel lifted.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Drop your back knee straight down until it nearly touches the floor, chest up."
+    },
+    {
+     "label": "Stand",
+     "cue": "Push through your front heel to come back up, weight staying on the front leg."
+    }
+   ],
+   "breathing": "Breathe in on the way down, out as you push up.",
+   "mistakes": [
+    "Leaning forward over the front leg — keep your chest up and drop the back knee straight down.",
+    "Front knee caving inward — keep it in line with your middle toes.",
+    "Step too short, so the front heel lifts — take a longer step so the front foot stays flat."
+   ],
+   "easier": [
+    "bwsquat"
+   ],
+   "harder": [
+    "lunge",
+    "bss"
+   ]
+  },
+  "legpress": {
+   "name": "Leg Press",
+   "cues": [
+    "Back flat against the pad, feet shoulder-width on the plate.",
+    "Lower until your knees come toward your chest, lower back still on the pad.",
+    "Press up without snapping your knees straight."
+   ],
+   "mistake": "Lower back rolling off the pad at the bottom.",
+   "muscles": [
+    "Quads",
+    "Glutes",
+    "Adductors"
+   ],
+   "tempo": "2 s down · 1 s up",
+   "setup": "Sit with your back and hips flat against the pad and your feet shoulder-width in the middle of the plate. Press the plate up, then release the safety handles.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Lower slowly until your knees come toward your chest, stopping before your lower back lifts off the pad."
+    },
+    {
+     "label": "Press",
+     "cue": "Press through your whole foot and stop just short of locking your knees."
+    }
+   ],
+   "breathing": "Breathe in on the way down, out as you press.",
+   "mistakes": [
+    "Lower back rolling off the pad at the bottom — stop a little higher.",
+    "Snapping your knees straight at the top — stop with a slight bend.",
+    "Heels lifting off the plate — press through your whole foot, or place your feet a little higher."
+   ],
+   "easier": [],
+   "harder": [
+    "squat"
+   ]
+  },
+  "legext": {
+   "name": "Leg Extension",
+   "cues": [
+    "Knees lined up with the machine’s pivot.",
+    "Straighten your legs fully and squeeze.",
+    "Lower slowly."
+   ],
+   "mistake": "Swinging the weight up with momentum.",
+   "muscles": [
+    "Quads"
+   ],
+   "tempo": "1 s up · hold · 2 s down",
+   "setup": "Sit back in the seat with your knees lined up with the machine’s pivot. Set the pad on the front of your shins just above your ankles and hold the handles.",
+   "rep": [
+    {
+     "label": "Straighten",
+     "cue": "Straighten your legs fully and squeeze your thighs for a moment."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower slowly and stop just before the weight touches down."
+    }
+   ],
+   "breathing": "Breathe out as you straighten your legs, in as you lower.",
+   "mistakes": [
+    "Swinging the weight up with momentum — lift smoothly and pause at the top.",
+    "Hips lifting off the seat — hold the handles and keep your back against the pad.",
+    "Dropping the weight fast — take two seconds to lower."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "legcurl": {
+   "name": "Leg Curl",
+   "cues": [
+    "Knees lined up with the pivot, thigh pad snug.",
+    "Curl your heels down and back as far as they go.",
+    "Return slowly to straight."
+   ],
+   "mistake": "Hips lifting off the seat.",
+   "muscles": [
+    "Hamstrings",
+    "Calves"
+   ],
+   "tempo": "1 s curl · hold · 2 s back",
+   "setup": "Sit with your back against the pad and your knees lined up with the pivot, lower pad just above your heels. Bring the thigh pad down until it holds your legs snug.",
+   "rep": [
+    {
+     "label": "Curl",
+     "cue": "Curl your heels down and back as far as they go, and pause."
+    },
+    {
+     "label": "Return",
+     "cue": "Let your legs return slowly to straight, without letting the weight touch down."
+    }
+   ],
+   "breathing": "Breathe out as you curl, in as you return.",
+   "mistakes": [
+    "Hips lifting off the seat — snug the thigh pad down and hold the handles.",
+    "Letting the weight snap back — take two seconds to straighten your legs.",
+    "Cutting the curl short — bring your heels as far under you as they go."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "abduct": {
+   "name": "Hip Abduction",
+   "cues": [
+    "Sit tall, pads on the outside of your knees.",
+    "Push your knees apart as far as you can.",
+    "Bring them back slowly."
+   ],
+   "mistake": "Rocking your torso to move the weight.",
+   "muscles": [
+    "Side glutes",
+    "Glutes"
+   ],
+   "tempo": "1 s out · 2 s in",
+   "setup": "Sit back in the seat with the pads on the outside of your knees. Hold the handles and sit tall.",
+   "rep": [
+    {
+     "label": "Push out",
+     "cue": "Push your knees apart as far as you can and pause."
+    },
+    {
+     "label": "Return",
+     "cue": "Bring your knees back together slowly, without letting the weight touch down."
+    }
+   ],
+   "breathing": "Breathe out as you push out, in as your knees come back.",
+   "mistakes": [
+    "Rocking your torso to move the weight — sit still and move only at the hips.",
+    "Letting the weight slam back — take two seconds to bring your knees in."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "adduct": {
+   "name": "Hip Adduction",
+   "cues": [
+    "Sit tall, pads on the inside of your knees.",
+    "Squeeze your knees together.",
+    "Let them open slowly."
+   ],
+   "mistake": "Letting the weight slam back.",
+   "muscles": [
+    "Adductors"
+   ],
+   "tempo": "1 s in · 2 s out",
+   "setup": "Sit back in the seat with the pads on the inside of your knees and hold the handles. Set the starting width so you feel a light stretch, not a strain.",
+   "rep": [
+    {
+     "label": "Squeeze",
+     "cue": "Squeeze your knees together and pause."
+    },
+    {
+     "label": "Return",
+     "cue": "Let your knees open slowly, without letting the weight touch down."
+    }
+   ],
+   "breathing": "Breathe out as you squeeze in, in as your knees open.",
+   "mistakes": [
+    "Letting the weight slam back — take two seconds to open.",
+    "Starting too wide — set the machine so the stretch feels comfortable.",
+    "Rocking your torso to move the weight — sit still and move only at the hips."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "calf": {
+   "name": "Calf Raise",
+   "cues": [
+    "Balls of your feet on the step, heels hanging off.",
+    "Lower your heels for a full stretch.",
+    "Rise as high as you can and pause."
+   ],
+   "mistake": "Bouncing at the bottom.",
+   "muscles": [
+    "Calves"
+   ],
+   "tempo": "1 s up · pause · 2 s down",
+   "setup": "Stand with the balls of your feet on the edge of the step, heels hanging off. Stand tall with your knees straight but not locked.",
+   "rep": [
+    {
+     "label": "Rise",
+     "cue": "Rise as high as you can onto the balls of your feet and pause."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower your heels slowly until you feel a full stretch in your calves."
+    }
+   ],
+   "breathing": "Breathe out as you rise, in as you lower.",
+   "mistakes": [
+    "Bouncing at the bottom — lower slowly and stop for a moment in the stretch.",
+    "Half reps — go all the way down and all the way up.",
+    "Rolling onto the outer edges of your feet — keep your weight over your big toes."
+   ],
+   "easier": [
+    "bwcalf"
+   ],
+   "harder": []
   },
   "bwcalf": {
    "name": "Bodyweight Calf Raise",
@@ -782,7 +1990,378 @@
    "muscles": [
     "Calves"
    ],
-   "tempo": "1 s up · pause · 2 s down"
+   "tempo": "1 s up · pause · 2 s down",
+   "setup": "Stand with the balls of your feet on the edge of a step, heels hanging off. Rest a hand on a wall or rail for balance.",
+   "rep": [
+    {
+     "label": "Rise",
+     "cue": "Rise as high as you can onto the balls of your feet and pause."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower your heels slowly until you feel a full stretch in your calves."
+    }
+   ],
+   "breathing": "Breathe out as you rise, in as you lower.",
+   "mistakes": [
+    "Bouncing at the bottom — lower slowly and stop for a moment in the stretch.",
+    "Half reps — go all the way down and all the way up.",
+    "Rolling onto the outer edges of your feet — keep your weight over your big toes."
+   ],
+   "easier": [],
+   "harder": [
+    "calf"
+   ]
+  },
+  "hipthrust": {
+   "name": "Hip Thrust",
+   "cues": [
+    "Upper back on the bench, bar padded across your hips.",
+    "Drive through your heels until you’re flat from shoulders to knees.",
+    "Chin tucked, squeeze your glutes at the top."
+   ],
+   "mistake": "Arching your lower back instead of using your hips.",
+   "muscles": [
+    "Glutes",
+    "Hamstrings"
+   ],
+   "tempo": "1 s up · hold · 2 s down",
+   "setup": "Sit on the floor with your upper back against the edge of a bench and the padded bar across your hips. Plant your feet flat, about hip-width, close enough that your shins are upright at the top.",
+   "rep": [
+    {
+     "label": "Drive up",
+     "cue": "Drive through your heels until you’re flat from shoulders to knees, then squeeze your glutes."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower your hips slowly toward the floor, chin still tucked."
+    }
+   ],
+   "breathing": "Breathe in and brace at the bottom, breathe out at the top.",
+   "mistakes": [
+    "Arching your lower back at the top — stop when you’re flat and squeeze your glutes.",
+    "Feet too far out, so you feel it mostly in your hamstrings — bring them in until your shins are upright at the top.",
+    "Pushing through your toes — keep your heels down and drive through them."
+   ],
+   "easier": [
+    "bridge"
+   ],
+   "harder": []
+  },
+  "bridge": {
+   "name": "Glute Bridge",
+   "cues": [
+    "Lie on your back, knees bent, feet flat.",
+    "Drive through your heels and lift your hips until you’re straight from shoulders to knees.",
+    "Squeeze your glutes, then lower."
+   ],
+   "mistake": "Arching your lower back instead of using your glutes.",
+   "muscles": [
+    "Glutes",
+    "Hamstrings"
+   ],
+   "tempo": "1 s up · hold · 1.5 s down",
+   "setup": "Lie on your back with your knees bent and feet flat, about hip-width. Bring your heels close enough that your fingertips can almost touch them, arms resting by your sides.",
+   "rep": [
+    {
+     "label": "Drive up",
+     "cue": "Drive through your heels and lift your hips until you’re straight from shoulders to knees."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower your hips slowly until they almost touch the floor."
+    }
+   ],
+   "breathing": "Breathe out as you lift, in as you lower.",
+   "mistakes": [
+    "Arching your lower back at the top — stop when you’re straight and squeeze your glutes.",
+    "Feet too far away, so you feel it mostly in your hamstrings — bring your heels closer.",
+    "Knees falling inward — keep them in line with your feet."
+   ],
+   "easier": [],
+   "harder": [
+    "hipthrust"
+   ]
+  },
+  "kbswing": {
+   "name": "Kettlebell Swing",
+   "cues": [
+    "Hinge and hike the kettlebell back between your legs.",
+    "Snap your hips forward so it floats to chest height.",
+    "Let it swing back and hinge again."
+   ],
+   "mistake": "Squatting it up or lifting with your arms.",
+   "muscles": [
+    "Glutes",
+    "Hamstrings",
+    "Lower back"
+   ],
+   "tempo": "Fast hips, relaxed arms",
+   "setup": "Set the kettlebell about 30 cm in front of you, feet a little wider than your shoulders. Push your hips back, grip the handle with both hands and tip it toward you.",
+   "rep": [
+    {
+     "label": "Hinge",
+     "cue": "Wait until your arms reach your body, then push your hips back and let the bell pass high between your legs."
+    },
+    {
+     "label": "Snap",
+     "cue": "Snap your hips forward and squeeze your glutes, so the bell floats up to chest height."
+    }
+   ],
+   "breathing": "Breathe in as the bell swings back, and breathe out sharply as your hips snap forward.",
+   "mistakes": [
+    "Squatting the bell up — push your hips back, not down, with your shins nearly upright.",
+    "Lifting with your arms — let your hips throw the bell and keep your arms loose.",
+    "Leaning back at the top — finish standing tall, straight from head to heels."
+   ],
+   "easier": [
+    "rdl"
+   ],
+   "harder": []
+  },
+  "bike": {
+   "name": "Bike Ride",
+   "cues": [
+    "Seat at hip height, with a slight bend in the knee at the bottom.",
+    "Easy pace: breathing harder, still able to talk.",
+    "Spin smoothly, about 80 turns a minute."
+   ],
+   "mistake": "Starting too hard, so you’re tired before the first lift.",
+   "muscles": [
+    "Quads",
+    "Glutes",
+    "Hamstrings",
+    "Calves"
+   ],
+   "tempo": "About 80 turns a minute, 5 minutes",
+   "setup": "Set the seat so your knee keeps a slight bend with the pedal at the bottom. Sit tall with your hands resting lightly on the bars.",
+   "rep": [
+    {
+     "label": "Start",
+     "cue": "Start at a light resistance and build up over the first minute."
+    },
+    {
+     "label": "Keep going",
+     "cue": "Hold about 80 turns a minute at a level where you can still talk."
+    }
+   ],
+   "breathing": "Breathe steadily; you should still be able to talk in short sentences.",
+   "mistakes": [
+    "Starting too hard — keep it easy enough to talk; this is a warm-up.",
+    "Seat too low, so your knees bend a lot at the bottom — raise it until only a slight bend is left.",
+    "Hips rocking side to side — lower the seat a little."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "bss": {
+   "name": "Bulgarian Split Squat",
+   "cues": [
+    "Back foot resting on a bench behind you, a dumbbell in each hand.",
+    "Drop your back knee straight down, front knee staying over your foot.",
+    "Push through your whole front foot to come back up."
+   ],
+   "mistake": "Front foot too close to the bench, so the front heel lifts.",
+   "muscles": [
+    "Quads",
+    "Glutes",
+    "Adductors"
+   ],
+   "tempo": "2 s down · 1 s up",
+   "setup": "Stand in front of a bench with a dumbbell in each hand and rest the top of your back foot on it. Step the front foot out far enough that the front knee stays over the foot at the bottom.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Drop your back knee straight down, keeping most of your weight on the front foot."
+    },
+    {
+     "label": "Stand",
+     "cue": "Push through your whole front foot to stand back up, chest up."
+    }
+   ],
+   "breathing": "Breathe in on the way down, out as you push up.",
+   "mistakes": [
+    "Front foot too close to the bench, so the heel lifts — move the front foot farther forward.",
+    "Pushing off the back foot — keep your weight on the front leg; the back foot is only for balance.",
+    "Front knee caving inward — keep it in line with your middle toes."
+   ],
+   "easier": [
+    "lunge",
+    "bwlunge"
+   ],
+   "harder": []
+  },
+  "lylegcurl": {
+   "name": "Lying Leg Curl",
+   "cues": [
+    "Lie face down, knees lined up with the pivot, pad just above your heels.",
+    "Curl your heels toward your glutes, hips pressed into the pad.",
+    "Lower slowly until your legs are almost straight."
+   ],
+   "mistake": "Hips lifting off the pad as you curl.",
+   "muscles": [
+    "Hamstrings",
+    "Calves"
+   ],
+   "tempo": "1 s curl · hold · 2 s back",
+   "setup": "Lie face down on the machine with your knees just past the end of the pad, lined up with the pivot. Set the roller just above your heels and hold the handles.",
+   "rep": [
+    {
+     "label": "Curl",
+     "cue": "Curl your heels toward your glutes, keeping your hips pressed into the pad."
+    },
+    {
+     "label": "Return",
+     "cue": "Lower slowly until your legs are almost straight, without letting the weight touch down."
+    }
+   ],
+   "breathing": "Breathe out as you curl, in as you lower.",
+   "mistakes": [
+    "Hips lifting off the pad as you curl — use less weight and press your hips down.",
+    "Letting the weight drop — take two seconds to lower.",
+    "Knees resting on the pad instead of just past it — slide down so they line up with the pivot."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "cablecrunch": {
+   "name": "Cable Crunch",
+   "cues": [
+    "Kneel below a high pulley, holding the rope beside your head.",
+    "Curl your ribs down toward your hips, rounding your back.",
+    "Keep your hips still, then uncurl slowly."
+   ],
+   "mistake": "Bending at the hips instead of curling your back.",
+   "muscles": [
+    "Abs",
+    "Obliques"
+   ],
+   "tempo": "1 s down · hold · 2 s up",
+   "setup": "Attach a rope to a high pulley and kneel facing the machine. Hold the rope ends beside your head, then lean forward a little from the hips and keep your hips there.",
+   "rep": [
+    {
+     "label": "Crunch",
+     "cue": "Curl your ribs down toward your hips, bringing your elbows toward your thighs."
+    },
+    {
+     "label": "Return",
+     "cue": "Uncurl slowly until your back is long again, hips staying where they are."
+    }
+   ],
+   "breathing": "Breathe out hard as you curl down, in as you come back up.",
+   "mistakes": [
+    "Sitting back toward your heels — keep your hips still and curl your back instead.",
+    "Pulling the rope with your arms — keep your hands fixed beside your head.",
+    "Letting the stack yank you back up — use a weight you can return slowly."
+   ],
+   "easier": [
+    "crunch"
+   ],
+   "harder": []
+  },
+  "deadbug": {
+   "name": "Dead Bug",
+   "cues": [
+    "Lie on your back, arms up to the ceiling, knees bent 90° over your hips.",
+    "Lower one arm and the opposite leg slowly toward the floor.",
+    "Keep your lower back pressed down, come back, then switch sides."
+   ],
+   "mistake": "Lower back arching off the floor as the leg goes down.",
+   "muscles": [
+    "Abs",
+    "Core"
+   ],
+   "tempo": "2 s out · 2 s back",
+   "setup": "Lie on your back with your arms pointing at the ceiling and your knees bent 90° over your hips. Press your lower back flat into the floor before you start.",
+   "rep": [
+    {
+     "label": "Reach",
+     "cue": "Reach one arm back past your head as you straighten the opposite leg toward the floor, stopping before your lower back lifts."
+    },
+    {
+     "label": "Return",
+     "cue": "Bring the arm and leg back to the start slowly, then switch sides."
+    }
+   ],
+   "breathing": "Breathe out as you reach, in as you come back.",
+   "mistakes": [
+    "Lower back arching off the floor — lower the leg less far and breathe out as you reach.",
+    "Moving the arm and leg on the same side — pair them crosswise: right arm with left leg.",
+    "Rushing so your body rocks — move slowly enough that your hips stay still."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "russtwist": {
+   "name": "Russian Twist",
+   "cues": [
+    "Sit with knees bent and lean back until your stomach tightens.",
+    "Turn your shoulders to one side and touch beside your hip.",
+    "Turn through the middle to the other side, chest up."
+   ],
+   "mistake": "Swinging only your arms while your shoulders stay still.",
+   "muscles": [
+    "Obliques",
+    "Abs",
+    "Hip flexors"
+   ],
+   "tempo": "1 s each side",
+   "setup": "Sit with your knees bent and heels on the floor, then lean back with a straight back until your stomach tightens. Hold your hands together or a weight at your chest; lift your feet only if you can stay steady.",
+   "rep": [
+    {
+     "label": "Turn",
+     "cue": "Turn your shoulders to one side and touch your hands or the weight to the floor beside your hip."
+    },
+    {
+     "label": "Back to the middle",
+     "cue": "Come back through the middle with control before turning to the other side."
+    }
+   ],
+   "breathing": "Breathe out as you turn to each side, in as you pass the middle.",
+   "mistakes": [
+    "Moving only your arms — turn your chest and shoulders with your hands.",
+    "Slumping with a rounded back — sit tall and lean back with your back straight.",
+    "Lifting your feet before you’re steady — keep your heels down until you can turn without rocking."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "burpee": {
+   "name": "Burpee",
+   "cues": [
+    "Squat down and put your hands flat on the floor.",
+    "Jump your feet back to a plank, straight from head to heels.",
+    "Jump your feet back in, then jump up with your arms overhead."
+   ],
+   "mistake": "Hips sagging when you land in the plank.",
+   "muscles": [
+    "Quads",
+    "Glutes",
+    "Core",
+    "Front shoulders"
+   ],
+   "tempo": "Steady pace you can keep for the whole set",
+   "setup": "Stand tall with your feet shoulder-width and arms at your sides. Leave enough room behind you to jump your feet back into a plank.",
+   "rep": [
+    {
+     "label": "Down",
+     "cue": "Squat, put your hands flat on the floor, then jump your feet back into a straight plank."
+    },
+    {
+     "label": "Up",
+     "cue": "Jump your feet in close to your hands, then jump straight up and land softly."
+    }
+   ],
+   "breathing": "Breathe out as you jump up and keep breathing steadily; don’t hold your breath.",
+   "mistakes": [
+    "Hips sagging in the plank — tighten your stomach so you land in a straight line.",
+    "Landing hard on straight legs — land softly with your knees bent.",
+    "Feet landing far from your hands on the way in — jump them close so you can stand with your chest up."
+   ],
+   "easier": [
+    "bwsquat"
+   ],
+   "harder": []
   }
  },
  "library": [
@@ -845,9 +2424,9 @@
   {
    "title": "Cable Fly Crossovers",
    "group": "Chest",
-   "rig": "fly",
+   "rig": "cablefly",
    "weight": 15,
-   "close": true
+   "close": false
   },
   {
    "title": "Butterfly (Pec Deck)",
@@ -990,6 +2569,13 @@
    "close": true
   },
   {
+   "title": "Chest Supported Incline Row (Dumbbell)",
+   "group": "Back",
+   "rig": "csrow",
+   "weight": 24,
+   "close": false
+  },
+  {
    "title": "Lat Pulldown (Cable)",
    "group": "Back",
    "rig": "pulldown",
@@ -1069,9 +2655,9 @@
   {
    "title": "Back Extension (Hyperextension)",
    "group": "Back",
-   "rig": "rdl",
+   "rig": "backext",
    "weight": 20,
-   "close": true
+   "close": false
   },
   {
    "title": "Good Morning (Barbell)",
@@ -1216,8 +2802,15 @@
   {
    "title": "Preacher Curl (Barbell)",
    "group": "Arms",
-   "rig": "bcurl",
+   "rig": "preacher",
    "weight": 25,
+   "close": false
+  },
+  {
+   "title": "Preacher Curl (Machine)",
+   "group": "Arms",
+   "rig": "preacher",
+   "weight": 30,
    "close": true
   },
   {
@@ -1265,9 +2858,9 @@
   {
    "title": "Skullcrusher (Barbell)",
    "group": "Arms",
-   "rig": "ohext",
+   "rig": "skull",
    "weight": 25,
-   "close": true
+   "close": false
   },
   {
    "title": "Triceps Dip",
@@ -1279,9 +2872,9 @@
   {
    "title": "Bench Dip",
    "group": "Arms",
-   "rig": "dip",
+   "rig": "benchdip",
    "weight": 0,
-   "close": true
+   "close": false
   },
   {
    "title": "Close Grip Bench Press",
@@ -1368,11 +2961,11 @@
    "close": false
   },
   {
-   "title": "Bulgarian Split Squat",
+   "title": "Bulgarian Split Squat (Dumbbell)",
    "group": "Legs",
-   "rig": "lunge",
+   "rig": "bss",
    "weight": 14,
-   "close": true
+   "close": false
   },
   {
    "title": "Walking Lunge (Dumbbell)",
@@ -1405,9 +2998,9 @@
   {
    "title": "Lying Leg Curl (Machine)",
    "group": "Legs",
-   "rig": "legcurl",
+   "rig": "lylegcurl",
    "weight": 40,
-   "close": true
+   "close": false
   },
   {
    "title": "Standing Calf Raise (Dumbbell)",
@@ -1473,6 +3066,13 @@
    "close": false
   },
   {
+   "title": "Burpee",
+   "group": "Legs",
+   "rig": "burpee",
+   "weight": 0,
+   "close": false
+  },
+  {
    "title": "Crunch",
    "group": "Core",
    "rig": "crunch",
@@ -1489,9 +3089,9 @@
   {
    "title": "Cable Crunch",
    "group": "Core",
-   "rig": "crunch",
-   "weight": 0,
-   "close": true
+   "rig": "cablecrunch",
+   "weight": 30,
+   "close": false
   },
   {
    "title": "Hanging Leg Raise",
@@ -1515,6 +3115,13 @@
    "close": false
   },
   {
+   "title": "Dead Bug",
+   "group": "Core",
+   "rig": "deadbug",
+   "weight": 0,
+   "close": false
+  },
+  {
    "title": "Side Plank",
    "group": "Core",
    "rig": "plank",
@@ -1531,9 +3138,16 @@
   {
    "title": "Russian Twist",
    "group": "Core",
-   "rig": "crunch",
+   "rig": "russtwist",
    "weight": 0,
-   "close": true
+   "close": false
+  },
+  {
+   "title": "Russian Twist (Bodyweight)",
+   "group": "Core",
+   "rig": "russtwist",
+   "weight": 0,
+   "close": false
   },
   {
    "title": "Lying Leg Raise",

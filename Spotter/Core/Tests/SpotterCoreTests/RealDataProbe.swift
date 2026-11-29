@@ -29,6 +29,7 @@ final class RealDataProbe: XCTestCase {
               "none:", usedInfos.filter { $0.match == .none }.map { "\($0.title) [\($0.kind.rawValue)]" })
         print("CLOSE:", usedInfos.filter { $0.match == .close }.map { "\($0.title) → \($0.rig ?? "")" })
         print("KINDS:", Dictionary(grouping: usedInfos, by: \.kind.rawValue).mapValues(\.count))
+        print("NO MUSCLES:", usedInfos.filter { $0.muscles.isEmpty }.map(\.title))
 
         for routine in cache.routines {
             let plan = Planner.plan(routine: routine, infos: infos, history: history, options: DayOptions())

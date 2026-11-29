@@ -213,6 +213,38 @@ final class Trainer {
         await flushOutbox()
     }
 
+    /// Adds a program to Hevy: its folder (reused if one with the same title exists) and the
+    /// routines it doesn't have yet, then syncs and makes its first day next.
+    func add(_ program: Program) async throws {
+        guard let client = client() else { throw HevyError.unauthorized }
+        let missing = program.missing(in: cache.templates)
+        guard missing.isEmpty else { throw ProgramError.missing(missing) }
+        let folder: HevyFolder
+        if let existing = cache.folders.first(where: { $0.title == program.title }) {
+            folder = existing
+        } else {
+            folder = try await client.createFolder(program.title)
+        }
+        let have = Set(cache.routines.filter { $0.folderId == folder.id }.map(\.title))
+        var first: String?
+        for body in program.routines(templates: cache.templates, folderId: folder.id) where !have.contains(body.routine.title) {
+            let routine = try await client.createRoutine(body)
+            if first == nil { first = routine.id }
+        }
+        await sync()
+        if let firstDay = program.days.first?.title,
+           let r = cache.routines.first(where: { $0.folderId == folder.id && $0.title == firstDay }) ?? cache.routines.first(where: { $0.id == first }) {
+            routineId = r.id
+        }
+    }
+
+    /// Whether a program's folder already holds all its days.
+    func has(_ program: Program) -> Bool {
+        guard let folder = cache.folders.first(where: { $0.title == program.title }) else { return false }
+        let titles = Set(cache.routines.filter { $0.folderId == folder.id }.map(\.title))
+        return program.days.allSatisfy { titles.contains($0.title) }
+    }
+
     /// Syncs if the last one is more than 15 minutes old.
     func syncIfStale() async {
         guard hasKey, (cache.syncedAt ?? .distantPast) < Date().addingTimeInterval(-15 * 60) else {

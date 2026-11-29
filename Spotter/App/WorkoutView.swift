@@ -121,7 +121,8 @@ private struct SetView: View {
                 ScrollView {
                     VStack(spacing: 14) {
                         ZStack(alignment: .bottom) {
-                            DemoView(rig: e.info.rig, weight: e.kind.usesWeight ? session.weight : 0, zoom: 1.05, ty: -0.3, theme: "dark", level: 1)
+                            DemoView(rig: e.info.rig, weight: e.kind.usesWeight ? session.weight : 0, view: "auto", muscles: e.info.muscles,
+                                     zoom: 1.05, ty: -0.3, theme: "dark", level: 1)
                                 .frame(height: 470)
                                 .onTapGesture { showTechnique = true }
                             GlassCard {
@@ -130,6 +131,7 @@ private struct SetView: View {
                                         VStack(alignment: .leading, spacing: 3) {
                                             Text(e.title).font(.title3.bold())
                                             subtitle(step: step, e: e).font(.subheadline).foregroundStyle(.secondary)
+                                            MuscleLine(muscles: e.info.muscles).padding(.top, 2)
                                         }
                                         Spacer()
                                         Button { showTechnique = true } label: {
@@ -163,6 +165,9 @@ private struct SetView: View {
                         VStack(spacing: 12) {
                             if e.kind == .barbell { PlatesView(total: session.weight) }
                             if step.kind == .work { CoachNote(text: e.reason) }
+                            if e.info.match == .exact, let cue = e.info.rig.flatMap({ Catalog.shared.rigs[$0]?.cues.first }) {
+                                CoachNote(text: cue, icon: "figure.strengthtraining.traditional")
+                            }
                             if let notes = e.notes { CoachNote(text: notes) }
                             logged(exercise: step.exercise)
                         }
@@ -196,7 +201,7 @@ private struct SetView: View {
             }
             .sheet(isPresented: $showSwap) { SwapSheet(exercise: step.exercise) }
             .sheet(isPresented: $showTechnique) {
-                TechniqueSheet(rig: e.info.rig, title: e.title, weight: session.weight, match: e.info.match)
+                TechniqueSheet(info: e.info, title: e.title, weight: session.weight)
             }
         }
     }
@@ -243,7 +248,8 @@ private struct RestView: View {
     var body: some View {
         let e = session.currentExercise
         ZStack {
-            DemoView(rig: e?.info.rig, weight: e?.kind.usesWeight == true ? session.weight : 0, zoom: 0.68, ty: -0.62, theme: "soft", level: 1)
+            DemoView(rig: e?.info.rig, weight: e?.kind.usesWeight == true ? session.weight : 0, view: "auto", muscles: e?.info.muscles ?? Muscles(),
+                     zoom: 0.68, ty: -0.62, theme: "soft", level: 1)
                 .ignoresSafeArea()
             VStack(spacing: 18) {
                 TopBar(session: session)
@@ -488,24 +494,48 @@ struct SwapSheet: View {
     }
 }
 
-/// The movement up close: a 3D view you can turn, slow motion, the bar path, the cues.
+/// How to do an exercise: the demo (turn it, slow it, see the muscles), how to set up, the two
+/// halves of the rep, what goes wrong, and easier or harder versions.
 struct TechniqueSheet: View {
-    let rig: String?
+    let info: ExerciseInfo
     let title: String
     var weight: Double = 0
-    var match: DemoMatch = .exact
     @Environment(\.dismiss) private var dismiss
-    @State private var view = "q"
+
+    var body: some View {
+        NavigationStack {
+            TechniquePage(rig: info.rig, title: title, weight: weight, match: info.match, muscles: info.muscles)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+                .navigationDestination(for: String.self) { rig in
+                    let r = Catalog.shared.rigs[rig]
+                    TechniquePage(rig: rig, title: r?.name ?? rig, weight: 0, match: .exact,
+                                  muscles: Muscles(primary: Array((r?.muscles ?? []).prefix(1)), secondary: Array((r?.muscles ?? []).dropFirst())))
+                }
+        }
+        .onDisappear {
+            DemoEngine.shared.play(true)
+            DemoEngine.shared.speed(1)
+        }
+    }
+}
+
+private struct TechniquePage: View {
+    let rig: String?
+    let title: String
+    let weight: Double
+    let match: DemoMatch
+    let muscles: Muscles
+    @State private var view = "auto"
     @State private var speed = 1.0
     @State private var playing = true
-    @State private var path = true
+    @State private var path = false
 
     var body: some View {
         let notes = rig.flatMap { Catalog.shared.rigs[$0] }
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    DemoView(rig: rig, weight: weight, path: path, view: view, interactive: true, zoom: 1, ty: 0, theme: "dark", level: 2)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 12) {
+                    DemoView(rig: rig, weight: weight, path: path, view: view, muscles: muscles, interactive: true, zoom: 1, ty: 0, theme: "dark", level: 2)
                         .frame(height: 330)
                         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                         .overlay(alignment: .bottomLeading) {
@@ -513,9 +543,11 @@ struct TechniqueSheet: View {
                         }
                     if rig != nil {
                         Picker("View", selection: $view) {
+                            Text("Auto").tag("auto")
                             Text("3/4").tag("q")
-                            Text("Side").tag("s")
                             Text("Front").tag("f")
+                            Text("Side").tag("s")
+                            Text("Back").tag("b")
                         }
                         .pickerStyle(.segmented)
                         HStack {
@@ -524,6 +556,7 @@ struct TechniqueSheet: View {
                             }
                             .buttonStyle(.glass)
                             .buttonBorderShape(.circle)
+                            .accessibilityLabel(playing ? "Pause" : "Play")
                             Picker("Speed", selection: $speed) {
                                 Text("Slow").tag(0.4)
                                 Text("Normal").tag(1.0)
@@ -533,45 +566,86 @@ struct TechniqueSheet: View {
                             Toggle("Path", isOn: $path).toggleStyle(.button)
                         }
                     }
-                    if match == .close, let notes {
-                        CoachNote(text: "Shown with the \(notes.name.lowercased()) demo, the closest movement Spotter has.")
+                    MuscleLine(muscles: muscles, font: .subheadline.weight(.semibold))
+                }
+                if match == .close, let notes {
+                    CoachNote(text: "Shown with the \(notes.name.lowercased()) demo, the closest movement Spotter has.")
+                }
+                if let notes {
+                    if let setup = notes.setup { section("Set up") { Text(setup) } }
+                    section("The rep") {
+                        ForEach(Array((notes.rep ?? []).enumerated()), id: \.offset) { _, half in
+                            Text("\(Text(half.label).bold())  \(half.cue)")
+                        }
+                        Label(notes.tempo, systemImage: "metronome")
+                        if let breathing = notes.breathing { Label(breathing, systemImage: "wind") }
                     }
-                    if let notes {
-                        HStack(spacing: 6) {
-                            ForEach(notes.muscles, id: \.self) { m in
-                                Text(m).font(.caption.weight(.semibold)).padding(.horizontal, 9).padding(.vertical, 5)
-                                    .background(Color.accentColor.opacity(0.14), in: Capsule())
+                    section("Key points") {
+                        ForEach(Array(notes.cues.enumerated()), id: \.offset) { i, cue in
+                            HStack(alignment: .top, spacing: 10) {
+                                Text("\(i + 1)").font(.subheadline.bold()).frame(width: 22, height: 22)
+                                    .background(Color.accentColor.opacity(0.15), in: Circle())
+                                Text(cue)
                             }
                         }
-                        Label(notes.tempo, systemImage: "metronome").font(.subheadline)
-                        VStack(alignment: .leading, spacing: 10) {
-                            ForEach(Array(notes.cues.enumerated()), id: \.offset) { i, cue in
-                                HStack(alignment: .top, spacing: 10) {
-                                    Text("\(i + 1)").font(.subheadline.bold()).frame(width: 22, height: 22)
-                                        .background(Color.accentColor.opacity(0.15), in: Circle())
-                                    Text(cue).fixedSize(horizontal: false, vertical: true)
+                    }
+                    section("Watch out") {
+                        ForEach(notes.mistakes ?? [notes.mistake], id: \.self) { m in
+                            let parts = m.components(separatedBy: " — ")
+                            HStack(alignment: .top, spacing: 10) {
+                                Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange).frame(width: 22)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(parts[0])
+                                    if parts.count > 1 {
+                                        let fix = parts.dropFirst().joined(separator: " — ")
+                                        Text(fix.prefix(1).uppercased() + fix.dropFirst()).foregroundStyle(.secondary)
+                                    }
                                 }
                             }
                         }
-                        HStack(alignment: .top, spacing: 10) {
-                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Most common mistake").font(.subheadline.weight(.semibold))
-                                Text(notes.mistake).foregroundStyle(.secondary)
-                            }
-                        }
-                    } else {
-                        Text("No demo for this exercise yet. It's on the Library's list to check.").foregroundStyle(.secondary)
                     }
+                    let easier = notes.easier ?? [], harder = notes.harder ?? []
+                    if !easier.isEmpty || !harder.isEmpty {
+                        section("Other versions") {
+                            versions("Easier", easier)
+                            versions("Harder", harder)
+                        }
+                    }
+                } else {
+                    Text("No demo for this exercise yet. It's on the Library's list to check.").foregroundStyle(.secondary)
                 }
-                .padding(16)
             }
-            .navigationTitle(title)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
-            .onDisappear {
-                DemoEngine.shared.play(true)
-                DemoEngine.shared.speed(1)
+            .padding(16)
+        }
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func section<C: View>(_ title: String, @ViewBuilder _ content: () -> C) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title).font(.headline)
+            content()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private func versions(_ label: String, _ rigs: [String]) -> some View {
+        if !rigs.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(label).font(.subheadline).foregroundStyle(.secondary)
+                ForEach(rigs, id: \.self) { r in
+                    NavigationLink(value: r) {
+                        HStack {
+                            Text(Catalog.shared.rigs[r]?.name ?? r)
+                            Spacer()
+                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                        }
+                        .padding(12)
+                        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    }
+                    .tint(.primary)
+                }
             }
         }
     }

@@ -141,7 +141,7 @@ struct LibraryView: View {
             }
             .navigationTitle("Library")
             .searchable(text: $search, prompt: "Exercises")
-            .sheet(item: $shown) { info in TechniqueSheet(rig: info.rig, title: info.title, match: info.match) }
+            .sheet(item: $shown) { info in TechniqueSheet(info: info, title: info.title) }
         }
     }
 
@@ -214,6 +214,19 @@ struct SettingsView: View {
                         }
                     } else {
                         HevyConnectForm()
+                    }
+                }
+                if trainer.hasKey {
+                    Section {
+                        NavigationLink {
+                            ProgramView(program: .pushPullLegs)
+                        } label: {
+                            LabeledContent("Push Pull Legs", value: trainer.has(.pushPullLegs) ? "In your Hevy" : "3 days")
+                        }
+                    } header: {
+                        Text("Programs")
+                    } footer: {
+                        Text("Adds a folder of routines to your Hevy. Today then goes through them in order.")
                     }
                 }
                 Section {

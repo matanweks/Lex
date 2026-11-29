@@ -103,6 +103,27 @@ public struct HevyClient: Sendable {
         throw HevyError.badResponse("no workout in the answer to POST /v1/workouts")
     }
 
+    /// Makes a routine folder (Hevy puts it first in the list).
+    public func createFolder(_ title: String) async throws -> HevyFolder {
+        let data = try await send("POST", "/v1/routine_folders", body: try Self.encoder.encode(HevyNewFolder(title: title)))
+        struct Wrapped: Decodable { var routineFolder: HevyFolder }
+        if let w = try? Self.decoder.decode(Wrapped.self, from: data) { return w.routineFolder }
+        if let bare = try? Self.decoder.decode(HevyFolder.self, from: data) { return bare }
+        throw HevyError.badResponse("no folder in the answer to POST /v1/routine_folders")
+    }
+
+    /// Makes a routine. Returns it as Hevy stored it.
+    public func createRoutine(_ routine: HevyNewRoutine) async throws -> HevyRoutine {
+        let data = try await send("POST", "/v1/routines", body: try Self.encoder.encode(routine))
+        // The spec returns {"routine": Routine}; accept a one-element array or a bare routine too.
+        struct One: Decodable { var routine: HevyRoutine }
+        struct Many: Decodable { var routine: [HevyRoutine] }
+        if let one = try? Self.decoder.decode(One.self, from: data) { return one.routine }
+        if let many = try? Self.decoder.decode(Many.self, from: data), let first = many.routine.first { return first }
+        if let bare = try? Self.decoder.decode(HevyRoutine.self, from: data) { return bare }
+        throw HevyError.badResponse("no routine in the answer to POST /v1/routines")
+    }
+
     // MARK: Plumbing
 
     private func all<Item>(pageSize: Int, _ fetch: ([URLQueryItem]) async throws -> ([Item], Int)) async throws -> [Item] {

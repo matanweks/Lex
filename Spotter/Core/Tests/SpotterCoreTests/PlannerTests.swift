@@ -21,9 +21,20 @@ enum Fixed {
 final class CatalogTests: XCTestCase {
     func testCatalogLoads() {
         let c = Catalog.shared
-        XCTAssertEqual(c.rigs.count, 55)
-        XCTAssertEqual(c.library.count, 116)
+        XCTAssertEqual(c.rigs.count, 67)
+        XCTAssertEqual(c.library.count, 121)
         for row in c.library { if let rig = row.rig { XCTAssertNotNil(c.rigs[rig], row.title) } }
+        for (key, rig) in c.rigs {
+            XCTAssertEqual(rig.cues.count, 3, key)
+            XCTAssertFalse(rig.setup?.isEmpty ?? true, key)
+            XCTAssertEqual(rig.rep?.count, 2, key)
+            XCTAssertFalse(rig.breathing?.isEmpty ?? true, key)
+            XCTAssertGreaterThanOrEqual(rig.mistakes?.count ?? 0, 2, key)
+            for other in (rig.easier ?? []) + (rig.harder ?? []) {
+                XCTAssertNotNil(c.rigs[other], "\(key) links to \(other)")
+                XCTAssertNotEqual(other, key)
+            }
+        }
         XCTAssertEqual(c.hevyTitle(rig: "pushup"), "Push Up")
         XCTAssertEqual(c.hevyTitle(rig: "pike"), "Pike Pushup")
         XCTAssertEqual(c.stretches(lowerBody: true).count, 4)

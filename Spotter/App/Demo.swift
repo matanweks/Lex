@@ -1,9 +1,11 @@
+import SpotterCore
 import SwiftUI
+import UniformTypeIdentifiers
 import WebKit
 
-/// The 3D movement demos (Web/demo.html running the design's three.js engine). There's one web
-/// view, moved to whichever screen shows a demo, so there's one WebGL context however many
-/// screens are stacked.
+/// The 3D movement demos (Web/demo.html: the human body in body.glb posed by rigs.js, on three.js).
+/// There's one web view, moved to whichever screen shows a demo, so there's one WebGL context
+/// however many screens are stacked.
 @MainActor
 final class DemoEngine: NSObject, WKScriptMessageHandler {
     static let shared = DemoEngine()
@@ -12,7 +14,11 @@ final class DemoEngine: NSObject, WKScriptMessageHandler {
         var rig: String
         var weight: Double
         var path = false
+        /// q (front three-quarter), s, f, b (back three-quarter), or auto: q, or b when the muscles
+        /// it works face away.
         var view = "q"
+        /// Lit on the body: primary red, secondary amber.
+        var muscles = Muscles()
         var interactive = false
         var zoom = 1.0
         var ty = 0.0
@@ -21,7 +27,7 @@ final class DemoEngine: NSObject, WKScriptMessageHandler {
         /// Which screen wins when several want the demo: Today 0, the workout 1, a sheet 2.
         var level = 0
 
-        private enum CodingKeys: String, CodingKey { case rig, weight, path, view, interactive, zoom, ty, theme }
+        private enum CodingKeys: String, CodingKey { case rig, weight, path, view, muscles, interactive, zoom, ty, theme }
     }
 
     private final class Host {
@@ -43,6 +49,8 @@ final class DemoEngine: NSObject, WKScriptMessageHandler {
         let config = WKWebViewConfiguration()
         let controller = WKUserContentController()
         config.userContentController = controller
+        // From a custom scheme, not file://: WebKit won't run module scripts or fetch body.glb from files.
+        config.setURLSchemeHandler(BundleFiles(), forURLScheme: BundleFiles.scheme)
         web = WKWebView(frame: CGRect(x: 0, y: 0, width: 300, height: 200), configuration: config)
         super.init()
         controller.add(WeakHandler(self), name: "spotter")
@@ -53,9 +61,7 @@ final class DemoEngine: NSObject, WKScriptMessageHandler {
         web.scrollView.bounces = false
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        if let url = Bundle.main.url(forResource: "demo", withExtension: "html") {
-            web.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
-        }
+        web.load(URLRequest(url: URL(string: "\(BundleFiles.scheme)://app/demo.html")!))
     }
 
     nonisolated func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
@@ -117,6 +123,31 @@ final class DemoEngine: NSObject, WKScriptMessageHandler {
     }
 }
 
+/// Serves the demo's files (demo.html, rigs.js, three.js, body.glb) from the app bundle.
+private final class BundleFiles: NSObject, WKURLSchemeHandler {
+    static let scheme = "spotter-demo"
+
+    func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
+        guard let url = task.request.url else { return }
+        let name = url.lastPathComponent
+        let ext = (name as NSString).pathExtension.lowercased()
+        let allowed = ["html", "js", "glb"]
+        guard allowed.contains(ext), let file = Bundle.main.url(forResource: (name as NSString).deletingPathExtension, withExtension: ext),
+              let data = try? Data(contentsOf: file) else {
+            task.didReceive(HTTPURLResponse(url: url, statusCode: 404, httpVersion: "HTTP/1.1", headerFields: nil)!)
+            task.didFinish()
+            return
+        }
+        let type = ext == "js" ? "text/javascript" : ext == "glb" ? "model/gltf-binary" : UTType(filenameExtension: ext)?.preferredMIMEType ?? "text/html"
+        task.didReceive(HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
+                                        headerFields: ["Content-Type": type, "Content-Length": "\(data.count)", "Access-Control-Allow-Origin": "*"])!)
+        task.didReceive(data)
+        task.didFinish()
+    }
+
+    func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
+}
+
 /// WKUserContentController keeps its handlers; this keeps it from keeping the engine.
 private final class WeakHandler: NSObject, WKScriptMessageHandler {
     weak var target: WKScriptMessageHandler?
@@ -132,6 +163,7 @@ struct DemoView: View {
     var weight: Double = 0
     var path = false
     var view = "q"
+    var muscles = Muscles()
     var interactive = false
     var zoom = 1.0
     var ty = 0.0
@@ -142,7 +174,7 @@ struct DemoView: View {
 
     var body: some View {
         if let rig {
-            DemoHost(config: .init(rig: rig, weight: weight, path: path, view: view, interactive: interactive, zoom: zoom, ty: ty,
+            DemoHost(config: .init(rig: rig, weight: weight, path: path, view: view, muscles: muscles, interactive: interactive, zoom: zoom, ty: ty,
                                    theme: theme ?? (scheme == .dark ? "dark" : "light"), level: level))
         } else {
             ZStack {

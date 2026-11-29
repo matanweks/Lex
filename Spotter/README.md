@@ -18,9 +18,17 @@ private workout) and Apple Health.
   workouts go to Health as strength training.
 - **The workout**: 5 minutes on the bike, warm-up sets with the plates worked out, working sets
   you can adjust, rest timers, Swap (alternatives from your own history, or the no-weights
-  version), a technique sheet (3D you can turn, slow motion, bar path, cues), cool-down stretches
-  and a summary with personal records and what changes next time. The screen stays on, and a
-  workout survives the app being closed.
+  version), cool-down stretches and a summary with personal records and what changes next time.
+  The screen stays on, and a workout survives the app being closed.
+- **The demos**: a real human body (Quaternius, CC0) doing each movement on real-size equipment,
+  67 movements in all. The muscles the exercise works light up on the body (main ones red, the
+  rest amber), and the camera turns to the side they're on; the set screen names them and gives
+  the one cue that matters most. The technique sheet adds views (auto, ¾, front, side, back),
+  slow motion, the bar path, how to set up, the two halves of the rep with tempo and breathing,
+  common mistakes with the fix, and easier and harder versions.
+- **Programs** (Settings): Push Pull Legs, built from Hevy's own exercises. Add to Hevy makes a
+  folder with the three routines (after a confirm); Today then goes through them in order, with
+  weights from your history.
 - **Lock Screen**: the rest countdown with +30 s and Log as planned. The Action Button can run
   the "Log Set" shortcut.
 - **Week** and **Library**: this week and your top set over time; every exercise in your Hevy
@@ -60,10 +68,10 @@ that later, go to Settings › Privacy & Security › Health › Spotter.
 |---|---|
 | `Core/` | `SpotterCore`, the logic with no UI: Hevy client and models, exercise catalog, planner, readiness from Apple Health, workout session, summary, sample data and a pretend Hevy. `swift test --package-path Spotter/Core` |
 | `App/` | The SwiftUI app: `Trainer` (state, sync, uploads), the screens, `Demo.swift` (one shared web view for the 3D demos) |
-| `App/Web/` | `demo.html` + `rigs.js` (the design's three.js engine) + three.js r149 (MIT) |
+| `App/Web/` | `demo.html` + `rigs.js` (the movements, each solved with two-bone IK onto the body; the muscle map and its tint) + `body.glb` (Quaternius Universal Base Characters "Superhero" male, CC0) + three.js r149 (MIT) as ES modules. The app serves them from a `spotter-demo://` scheme, since WebKit won't run modules from files |
 | `Live/` | The Lock Screen activity and its buttons, built into the app and the widget |
 | `Widgets/` | The widget extension that draws the Lock Screen and Dynamic Island |
-| `web-source/spotter.html` | The design. `node scripts/spotter-catalog.mjs` rebuilds `Core/…/catalog.json` and `App/Web/rigs.js` from it |
+| `web-source/spotter.html` | The design, where `catalog.json` and `rigs.js` started. Both are edited directly now |
 
 ## Testing without your Hevy account
 
@@ -72,3 +80,6 @@ SpotterStubHevy -bool YES` in the simulator) talk to a pretend Hevy account with
 sample workouts. Nothing reaches api.hevyapp.com. Settings shows what was posted.
 `-SpotterStubHealth YES` stands in for Apple Health with a short night and a low HRV, since the
 simulator has no Watch.
+
+To try a demo in a browser, serve `App/Web` (`python3 -m http.server -d Spotter/App/Web`) and open
+`demo.html?rig=squat&weight=100&view=auto&muscles=Quads&secondary=Glutes,Adductors`.

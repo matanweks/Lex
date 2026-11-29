@@ -321,6 +321,43 @@ public struct HevyNewWorkout: Codable, Hashable, Sendable {
     public var workout: Body
 }
 
+/// The body of POST /v1/routine_folders.
+public struct HevyNewFolder: Codable, Hashable, Sendable {
+    public struct Body: Codable, Hashable, Sendable { public var title: String }
+    public var routineFolder: Body
+
+    public init(title: String) { routineFolder = Body(title: title) }
+}
+
+/// The body of POST /v1/routines.
+public struct HevyNewRoutine: Codable, Hashable, Sendable {
+    public struct Body: Codable, Hashable, Sendable {
+        public var title: String
+        public var folderId: Int?
+        public var notes: String?
+        public var exercises: [Exercise]
+    }
+
+    public struct Exercise: Codable, Hashable, Sendable {
+        public var exerciseTemplateId: String
+        public var supersetId: Int?
+        public var restSeconds: Int?
+        public var notes: String?
+        public var sets: [Set]
+    }
+
+    public struct Set: Codable, Hashable, Sendable {
+        /// "warmup" or "normal".
+        public var type: String
+        public var weightKg: Double?
+        public var reps: Int?
+        public var durationSeconds: Int?
+        public var repRange: HevyRoutineSet.RepRange?
+    }
+
+    public var routine: Body
+}
+
 // MARK: - Pages
 
 struct HevyWorkoutsPage: Codable { var page: Int; var pageCount: Int; var workouts: [HevyWorkout] }

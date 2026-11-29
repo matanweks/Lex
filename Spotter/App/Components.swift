@@ -109,13 +109,14 @@ struct PlatesView: View {
     }
 }
 
-/// The coach's reason for today's numbers.
+/// The coach's reason for today's numbers, or a technique cue.
 struct CoachNote: View {
     let text: String
+    var icon = "sparkles"
 
     var body: some View {
         HStack(alignment: .top, spacing: 8) {
-            Image(systemName: "sparkles").foregroundStyle(.tint)
+            Image(systemName: icon).foregroundStyle(.tint)
             Text(text).font(.subheadline).fixedSize(horizontal: false, vertical: true)
         }
         .padding(12)
@@ -203,5 +204,23 @@ extension PlannedExercise {
     var increase: String? {
         guard kind.usesWeight, kind != .assisted, let last, last.weight > 0, weight > last.weight else { return nil }
         return "↑\(Format.kg(weight - last.weight))"
+    }
+}
+
+/// The muscles an exercise works, coloured like the demo body: primary red, secondary amber.
+struct MuscleLine: View {
+    let muscles: Muscles
+    var font: Font = .caption.weight(.semibold)
+
+    var body: some View {
+        if !muscles.isEmpty {
+            let primary = Text(muscles.primary.joined(separator: " · ")).foregroundStyle(.red)
+            let secondary = Text(muscles.secondary.isEmpty ? "" : "   " + muscles.secondary.joined(separator: " · ")).foregroundStyle(.orange)
+            Text("\(primary)\(secondary)")
+                .font(font)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel("Works \(muscles.primary.joined(separator: ", "))" + (muscles.secondary.isEmpty ? "" : ", also \(muscles.secondary.joined(separator: ", "))"))
+        }
     }
 }

@@ -7,6 +7,8 @@ public final class HevyStub: @unchecked Sendable {
     public private(set) var data: SampleData
     /// Bodies of POST /v1/workouts, as sent.
     public private(set) var posted: [Data] = []
+    /// Bodies of POST /v1/routine_folders and /v1/routines, as sent.
+    public private(set) var createdRoutines: [Data] = []
     private let lock = NSLock()
 
     public init(now: Date = Date()) {
@@ -68,6 +70,39 @@ public final class HevyStub: @unchecked Sendable {
             data.workouts.insert(stored, at: 0)
             let json = String(decoding: (try? enc.encode([stored])) ?? Data(), as: UTF8.self)
             return (201, Data(#"{"workout":\#(json)}"#.utf8))
+        case ("POST", "/v1/routine_folders"):
+            guard let body, let new = try? HevyClient.decoder.decode(HevyNewFolder.self, from: body) else {
+                return (400, Data(#"{"error":"Invalid folder"}"#.utf8))
+            }
+            let folder = HevyFolder(id: (data.folders.map(\.id).max() ?? 0) + 1, index: 0, title: new.routineFolder.title)
+            for i in data.folders.indices { data.folders[i].index += 1 }
+            data.folders.insert(folder, at: 0)
+            return (201, (try? enc.encode(["routine_folder": folder])) ?? Data())
+        case ("POST", "/v1/routines"):
+            guard let body, let new = try? HevyClient.decoder.decode(HevyNewRoutine.self, from: body) else {
+                return (400, Data(#"{"error":"Invalid routine"}"#.utf8))
+            }
+            if let folder = new.routine.folderId, !data.folders.contains(where: { $0.id == folder }) {
+                return (400, Data(#"{"error":"No such folder"}"#.utf8))
+            }
+            if let missing = new.routine.exercises.first(where: { x in !data.templates.contains { $0.id == x.exerciseTemplateId } }) {
+                return (400, Data(#"{"error":"Unknown exercise \#(missing.exerciseTemplateId)"}"#.utf8))
+            }
+            createdRoutines.append(body)
+            let r = new.routine
+            let stored = HevyRoutine(
+                id: "created-\(createdRoutines.count)", title: r.title, folderId: r.folderId,
+                updatedAt: HevyDate.string(Date()), createdAt: HevyDate.string(Date()),
+                exercises: r.exercises.enumerated().map { i, x in
+                    HevyRoutineExercise(index: i, title: data.templates.first { $0.id == x.exerciseTemplateId }?.title ?? x.exerciseTemplateId,
+                                        restSeconds: x.restSeconds, notes: x.notes, exerciseTemplateId: x.exerciseTemplateId, supersetId: x.supersetId,
+                                        sets: x.sets.enumerated().map { n, s in
+                                            HevyRoutineSet(index: n, type: s.type, weightKg: s.weightKg, reps: s.reps, repRange: s.repRange,
+                                                           durationSeconds: s.durationSeconds.map(Double.init))
+                                        })
+                })
+            data.routines.append(stored)
+            return (201, (try? enc.encode(["routine": stored])) ?? Data())
         default:
             return (404, Data(#"{"error":"Not found"}"#.utf8))
         }
