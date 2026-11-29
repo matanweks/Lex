@@ -1,6 +1,7 @@
 import SpotterCore
 import SwiftUI
 import UniformTypeIdentifiers
+import os
 import WebKit
 
 /// The 3D movement demos (Web/demo.html: the human body in body.glb posed by rigs.js, on three.js).
@@ -9,16 +10,21 @@ import WebKit
 @MainActor
 final class DemoEngine: NSObject, WKScriptMessageHandler {
     static let shared = DemoEngine()
+    nonisolated static let log = Logger(subsystem: "dev.lex.spotter", category: "Demo")
 
     struct Config: Equatable, Encodable {
         var rig: String
         var weight: Double
         var path = false
-        /// q (front three-quarter), s, f, b (back three-quarter), or auto: q, or b when the muscles
-        /// it works face away.
+        /// q (front three-quarter), s, f, b (back three-quarter), or auto: the side, or the front
+        /// for movements that open out to the sides.
         var view = "q"
         /// Lit on the body: primary red, secondary amber.
         var muscles = Muscles()
+        /// The rep's two halves ("Lower", "Press"), shown over the demo as it plays them, at capY
+        /// (0–1 down the view; below 0 hides them).
+        var phases: [String] = []
+        var capY = -1.0
         var interactive = false
         var zoom = 1.0
         var ty = 0.0
@@ -27,7 +33,7 @@ final class DemoEngine: NSObject, WKScriptMessageHandler {
         /// Which screen wins when several want the demo: Today 0, the workout 1, a sheet 2.
         var level = 0
 
-        private enum CodingKeys: String, CodingKey { case rig, weight, path, view, muscles, interactive, zoom, ty, theme }
+        private enum CodingKeys: String, CodingKey { case rig, weight, path, view, muscles, phases, capY, interactive, zoom, ty, theme }
     }
 
     private final class Host {
@@ -66,6 +72,7 @@ final class DemoEngine: NSObject, WKScriptMessageHandler {
 
     nonisolated func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         let body = message.body as? String
+        if let body, body.hasPrefix("error ") { DemoEngine.log.error("\(body, privacy: .public)") }
         Task { @MainActor in
             guard body == "ready" else { return }
             self.ready = true
@@ -164,6 +171,8 @@ struct DemoView: View {
     var path = false
     var view = "q"
     var muscles = Muscles()
+    /// Show the two halves of the rep at this height (0–1 down the view), or not (below 0).
+    var captionY = -1.0
     var interactive = false
     var zoom = 1.0
     var ty = 0.0
@@ -174,7 +183,9 @@ struct DemoView: View {
 
     var body: some View {
         if let rig {
-            DemoHost(config: .init(rig: rig, weight: weight, path: path, view: view, muscles: muscles, interactive: interactive, zoom: zoom, ty: ty,
+            DemoHost(config: .init(rig: rig, weight: weight, path: path, view: view, muscles: muscles,
+                                   phases: captionY < 0 ? [] : Catalog.shared.rigs[rig]?.rep?.map(\.label) ?? [], capY: captionY,
+                                   interactive: interactive, zoom: zoom, ty: ty,
                                    theme: theme ?? (scheme == .dark ? "dark" : "light"), level: level))
         } else {
             ZStack {

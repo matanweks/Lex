@@ -9,11 +9,27 @@ html,body{margin:0;height:100%;overflow:hidden;background:transparent;-webkit-us
 #stage{position:absolute;inset:0;--ph-3d-bg:#1c1c1e;--ph-3d-floor:#2a2a2d;--ph-3d-grid:#38383c;--ph-3d-mode:dark;--ph-blue:#0a84ff}
 #stage.light{--ph-3d-bg:#ededf0;--ph-3d-floor:#e3e4e8;--ph-3d-grid:#d4d6db;--ph-3d-mode:light;--ph-blue:#0071e3}
 #stage.soft{--ph-3d-bg:#3a3c43;--ph-3d-floor:#4a4d55;--ph-3d-grid:#565a62;--ph-3d-mode:dark}
+/* The two halves of the rep, the one playing filling up: "Lower 2 s" then "Press 1 s". */
+#cap{position:absolute;z-index:2;display:none;gap:6px;font:600 16px/1 -apple-system,system-ui,sans-serif;pointer-events:none}
+#cap .step{--p:0%;display:flex;align-items:baseline;gap:6px;padding:8px 12px;border-radius:999px;color:rgba(255,255,255,.55);
+  background:linear-gradient(90deg,rgba(10,132,255,.95) var(--p),rgba(255,255,255,.14) var(--p));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#cap .step span{font-weight:500;font-size:13px;opacity:.85}
+#cap .step.on{color:#fff}
+#cap.light .step{color:rgba(0,0,0,.45);background:linear-gradient(90deg,rgba(0,113,227,.92) var(--p),rgba(255,255,255,.72) var(--p))}
+#cap.light .step.on{color:#fff}
+#cap.light .step.on:not(.full){color:#000}
 </style>
 <script type="importmap">{ "imports": { "three": "./three.module.js" } }</script>
 </head>
 <body>
 <div id="stage"></div>
+<div id="cap"><div class="step"><b></b><span></span></div><div class="step"><b></b><span></span></div></div>
+<script>
+// Errors go to the app's log (Console.app, category Demo), since a web view keeps them to itself.
+const report = m => { try { window.webkit.messageHandlers.spotter.postMessage('error ' + m); } catch (e) {} };
+window.addEventListener('error', e => report(e.message + ' @ ' + (e.filename || '').split('/').pop() + ':' + e.lineno));
+window.addEventListener('unhandledrejection', e => report(String(e.reason && (e.reason.stack || e.reason))));
+</script>
 <script type="module">
 // Spotter's movement demo. The app shows one web view and moves it to whichever screen needs a
 // demo, then calls spotter.show({...}). The body is Quaternius' Universal Base Characters
@@ -38,7 +54,32 @@ await new Promise((ok, fail) => {
 
 const host = document.getElementById('stage');
 const state = { rig: 'bench', weight: 80, path: false, view: 'q', interactive: false, zoom: 1, ty: 0, theme: 'dark',
-                playing: true, speed: 1, visible: true, muscles: null };
+                playing: true, speed: 1, visible: true, muscles: null,
+                // The rep's two halves ["Lower", "Press"], shown at capY (0–1 down the view; below 0 hides
+                // them), on the left or, with capRight, the right.
+                phases: [], capY: -1, capRight: false };
+const cap = document.getElementById('cap'), steps = [...cap.children];
+let capKey = '';
+function caption(info) {
+  const show = !!(info && state.capY >= 0 && state.phases && state.phases.length === 2 && state.visible);
+  cap.style.display = show ? 'flex' : 'none';
+  if (!show) return;
+  const key = [...state.phases, ...info.secs, state.capY, state.capRight, state.theme].join('|');
+  if (key !== capKey) {
+    capKey = key;
+    steps.forEach((el, i) => { el.querySelector('b').textContent = state.phases[i]; el.querySelector('span').textContent = Math.round(info.secs[i] * 10) / 10 + ' s'; });
+    cap.className = state.theme === 'light' ? 'light' : '';
+    cap.style.left = state.capRight ? '' : '16px';
+    cap.style.right = state.capRight ? '16px' : '';
+    cap.style.top = state.capY * 100 + '%';
+  }
+  steps.forEach((el, i) => {
+    const on = info.half === i;
+    el.classList.toggle('on', on);
+    el.classList.toggle('full', on && info.u > 0.5);
+    el.style.setProperty('--p', on ? Math.round(info.u * 100) + '%' : '0%');
+  });
+}
 let clock = 0, last = performance.now(), odd = false;
 
 function apply() {
@@ -55,7 +96,7 @@ function frame(now) {
   last = now;
   if (state.playing) clock += dt * state.speed;
   odd = !odd;
-  if (window.G3 && state.visible && (state.interactive || odd)) G3.frame(clock, now / 1000);
+  if (window.G3 && state.visible && (state.interactive || odd)) caption(G3.frame(clock, now / 1000));
   requestAnimationFrame(frame);
 }
 
@@ -63,19 +104,21 @@ window.spotter = {
   show(o) { Object.assign(state, o, { visible: true }); apply(); },
   play(on) { state.playing = !!on; },
   speed(x) { state.speed = Number(x) || 1; },
+  seek(t) { clock = Number(t) || 0; if (window.G3) caption(G3.frame(clock, 0)); },   // for checking a moment of the rep
   view(name) { state.view = name; if (window.G3) G3.setView(name); },
-  hide() { state.visible = false; },
+  hide() { state.visible = false; caption(null); },
   resize() { apply(); },
   ready: !!window.G3,
 };
 window.addEventListener('resize', apply);
 
-// Trying a demo in a browser: ?rig=…&weight=…&view=q|s|f|b|auto&muscles=a,b&secondary=c
+// Trying a demo in a browser: ?rig=…&weight=…&view=q|s|f|b|auto&muscles=a,b&secondary=c&phases=Lower,Press
 const q = new URLSearchParams(location.search);
 if (q.get('rig')) {
   const list = k => (q.get(k) || '').split(',').filter(Boolean);
   spotter.show({ rig: q.get('rig'), weight: Number(q.get('weight') || 60), view: q.get('view') || 'q', interactive: true,
-                 path: q.get('path') === '1', muscles: q.get('muscles') ? { primary: list('muscles'), secondary: list('secondary') } : null });
+                 path: q.get('path') === '1', muscles: q.get('muscles') ? { primary: list('muscles'), secondary: list('secondary') } : null,
+                 phases: list('phases'), capY: q.get('phases') ? 0.04 : -1 });
 }
 requestAnimationFrame(frame);
 try { window.webkit.messageHandlers.spotter.postMessage(window.G3 ? 'ready' : 'no-webgl'); } catch (e) {}

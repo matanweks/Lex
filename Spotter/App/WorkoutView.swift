@@ -122,7 +122,7 @@ private struct SetView: View {
                     VStack(spacing: 14) {
                         ZStack(alignment: .bottom) {
                             DemoView(rig: e.info.rig, weight: e.kind.usesWeight ? session.weight : 0, view: "auto", muscles: e.info.muscles,
-                                     zoom: 1.05, ty: -0.3, theme: "dark", level: 1)
+                                     captionY: 0.26, zoom: 1.05, ty: -0.3, theme: "dark", level: 1)
                                 .frame(height: 470)
                                 .onTapGesture { showTechnique = true }
                             GlassCard {
@@ -535,7 +535,8 @@ private struct TechniquePage: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 12) {
-                    DemoView(rig: rig, weight: weight, path: path, view: view, muscles: muscles, interactive: true, zoom: 1, ty: 0, theme: "dark", level: 2)
+                    DemoView(rig: rig, weight: weight, path: path, view: view, muscles: muscles, captionY: 0.04, interactive: true, zoom: 1, ty: 0,
+                             theme: "dark", level: 2)
                         .frame(height: 330)
                         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                         .overlay(alignment: .bottomLeading) {
