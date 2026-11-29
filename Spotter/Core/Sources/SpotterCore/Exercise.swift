@@ -177,20 +177,27 @@ public enum Classifier {
         if has("front squat") { return "fsquat" }
         if has("goblet") { return "goblet" }
         if has("bulgarian", "rear foot elevated") { return "bss" }
+        if has("jumping lunge", "jump lunge", "split jump") { return "jumplunge" }
+        if has("reverse lunge") { return "revlunge" }
+        if has("jump squat", "squat jump") { return "jumpsquat" }
         if has("split squat", "lunge", "step up") { return body ? "bwlunge" : barbell ? "lungebar" : "lunge" }
         if has("squat") { return body ? "bwsquat" : dumbbell ? "goblet" : "squat" }
         if has("back extension", "hyperextension", "reverse hyper") { return "backext" }
         if has("romanian", "rdl", "stiff leg", "good morning") { return "rdl" }
         if has("deadlift", "rack pull") { return "deadlift" }
         if has("hip thrust") { return "hipthrust" }
+        if has("single leg") && has("bridge") { return "slbridge" }
         if has("glute bridge", "bridge") { return "bridge" }
         if has("swing") { return "kbswing" }
         if has("leg extension") { return "legext" }
-        if has("lying leg curl", "prone leg curl", "nordic") { return "lylegcurl" }
+        if has("nordic") { return "nordic" }
+        if has("lying leg curl", "prone leg curl") { return "lylegcurl" }
         if has("leg curl", "hamstring curl", "hamstrings curl") { return "legcurl" }
         if has("abduct") { return "abduct" }
         if has("adduct") { return "adduct" }
+        if has("seated calf") { return "seatcalf" }
         if has("calf") { return body ? "bwcalf" : "calf" }
+        if has("clap") && has("push") { return "clappush" }
         if has("push up", "pushup", "press up") { return has("pike") ? "pike" : has("diamond", "close grip") ? "diapush" : "pushup" }
         if has("incline") && has("press", "bench") { return barbell ? "incline" : "incdb" }
         if has("bench press", "chest press", "floor press") { return barbell ? "bench" : "dbbench" }
@@ -201,6 +208,7 @@ public enum Classifier {
         if has("dip") { return "dip" }
         if has("pulldown", "pull down") { return "pulldown" }
         if has("chin up", "chinup") { return "chinup" }
+        if has("negative") && has("pull") { return "negpull" }
         if has("pull up", "pullup") { return "pullup" }
         if has("inverted row") { return "invrow" }
         if has("upright row") { return "uprow" }
@@ -209,22 +217,27 @@ public enum Classifier {
         if has("shrug") { return dumbbell ? "dbshrug" : "shrug" }
         if has("lateral raise", "side raise", "y raise") { return "lateral" }
         if has("front raise") { return "front" }
-        if has("overhead press", "shoulder press", "military press", "arnold", "push press") { return barbell ? "press" : "ohp" }
-        if has("pushdown", "push down") { return "pushdown" }
+        if has("overhead press", "shoulder press", "military press", "arnold", "push press") { return barbell ? "press" : dumbbell && !has("seated") ? "dbpress" : "ohp" }
+        if has("pushdown", "push down") { return has("rope") ? "ropepush" : "pushdown" }
         if has("skull", "lying triceps extension", "lying tricep extension") { return "skull" }
         if has("triceps extension", "tricep extension", "overhead extension", "kickback") { return "ohext" }
         if has("hammer") { return "hammer" }
+        if has("wrist curl") { return "wristcurl" }
         if has("preacher", "scott curl") { return "preacher" }
-        if has("curl") { return has("cable") ? "ccurl" : barbell || has("ez bar") ? "bcurl" : "curl" }
+        if has("curl") { return has("cable") ? "ccurl" : has("ez bar", "ez curl") ? "ezcurl" : barbell ? "bcurl" : "curl" }
         if has("burpee") { return "burpee" }
         if has("dead bug") { return "deadbug" }
-        if has("twist", "woodchop", "wood chop") { return "russtwist" }
+        if has("woodchop", "wood chop", "cable twist") { return "woodchop" }
+        if has("twist") { return "russtwist" }
+        if has("bicycle") { return "bicycle" }
         if has("cable crunch", "kneeling crunch") { return "cablecrunch" }
         if has("crunch", "sit up", "situp") { return "crunch" }
         if has("leg raise", "knee raise", "toes to bar") { return "legraise" }
+        if has("side plank") { return "sideplank" }
         if has("plank", "ab wheel", "hollow") { return "plank" }
         if has("superman") { return "superman" }
         if has("cycling", "bike", "spin") { return "bike" }
+        if has("treadmill") { return "treadmill" }
         return nil
     }
 }

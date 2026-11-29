@@ -22,7 +22,7 @@ private workout) and Apple Health.
   The screen stays on, and a workout survives the app being closed.
 - **The demos**: in the style of a gym poster: a smooth grey figure in dark shorts (Quaternius'
   human body, CC0) on a white studio background, seen from three-quarters, doing each movement on
-  real-size equipment, 67 movements in all. The muscles the exercise works are red (the ones that
+  real-size equipment, 83 movements in all. The muscles the exercise works are red (the ones that
   help, a lighter red); the shoulder blades move with the arms; weights sit in the hands and are
   kept out of the body. Each rep pauses briefly at each end, and its two halves are captioned as
   they play ("Lower 2 s", "Press 1 s"). The set screen names the muscles and gives the one cue that

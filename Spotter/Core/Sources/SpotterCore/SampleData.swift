@@ -191,18 +191,19 @@ public struct SampleData: Sendable {
         case "Cardio": return "cardio"
         case "Back":
             switch row.rig {
-            case "pulldown", "pullup", "chinup": return "lats"
+            case "pulldown", "pullup", "chinup", "negpull": return "lats"
             case "deadlift", "rdl", "superman": return "lower_back"
             case "shrug", "dbshrug": return "traps"
             default: return "upper_back"
             }
         case "Arms":
-            return ["curl", "hammer", "bcurl", "ccurl"].contains(row.rig ?? "") ? "biceps" : "triceps"
+            if row.rig == "wristcurl" { return "forearms" }
+            return ["curl", "hammer", "bcurl", "ccurl", "ezcurl", "preacher"].contains(row.rig ?? "") ? "biceps" : "triceps"
         default:
             switch row.rig {
-            case "legcurl", "rdl": return "hamstrings"
-            case "calf", "bwcalf": return "calves"
-            case "hipthrust", "bridge", "kbswing": return "glutes"
+            case "legcurl", "lylegcurl", "nordic", "rdl": return "hamstrings"
+            case "calf", "bwcalf", "seatcalf": return "calves"
+            case "hipthrust", "bridge", "slbridge", "kbswing": return "glutes"
             case "abduct": return "abductors"
             case "adduct": return "adductors"
             default: return "quadriceps"

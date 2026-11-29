@@ -21,8 +21,8 @@ enum Fixed {
 final class CatalogTests: XCTestCase {
     func testCatalogLoads() {
         let c = Catalog.shared
-        XCTAssertEqual(c.rigs.count, 67)
-        XCTAssertEqual(c.library.count, 121)
+        XCTAssertEqual(c.rigs.count, 83)
+        XCTAssertEqual(c.library.count, 136)
         for row in c.library { if let rig = row.rig { XCTAssertNotNil(c.rigs[rig], row.title) } }
         for (key, rig) in c.rigs {
             XCTAssertEqual(rig.cues.count, 3, key)

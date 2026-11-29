@@ -37,7 +37,7 @@ final class RealShapesTests: XCTestCase {
         XCTAssertEqual(i["NPU"]?.kind, .bodyweight, "bodyweight_weighted: reps, weight optional")
         XCTAssertEqual(i["APU"]?.kind, .assisted)
         XCTAssertEqual(i["CYC"]?.kind, .cardio)
-        XCTAssertEqual(i["NOR"]?.rig, "lylegcurl", "a hamstring curl, not a biceps curl")
+        XCTAssertEqual(i["NOR"]?.rig, "nordic", "its own demo: a hamstring curl, not a biceps curl")
     }
 
     func testOpeningWarmUpBecomesTheWarmUp() {

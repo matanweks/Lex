@@ -2362,6 +2362,598 @@
     "bwsquat"
    ],
    "harder": []
+  },
+  "sideplank": {
+   "name": "Side Plank",
+   "cues": [
+    "Elbow under your shoulder, forearm flat and pointing forward.",
+    "Lift your hips so your body is one straight line.",
+    "Stack your feet and hold."
+   ],
+   "mistake": "Hips dropping toward the floor.",
+   "muscles": [
+    "Obliques",
+    "Abs",
+    "Side glutes"
+   ],
+   "tempo": "Hold for time",
+   "setup": "Lie on your side with your elbow under your shoulder and your forearm pointing forward. Stack your feet, or put the top foot in front for balance.",
+   "rep": [
+    {
+     "label": "Set up",
+     "cue": "Press your forearm into the floor and lift your hips until your body is straight from head to feet."
+    },
+    {
+     "label": "Hold",
+     "cue": "Keep your hips high and your top shoulder stacked over the bottom one."
+    }
+   ],
+   "breathing": "Breathe slowly the whole time instead of holding your breath.",
+   "mistakes": [
+    "Hips sagging — push the floor away and lift them back into line.",
+    "Rolling forward or back — keep your shoulders and hips stacked.",
+    "Elbow out ahead of the shoulder — put it straight under."
+   ],
+   "easier": [
+    "plank"
+   ],
+   "harder": []
+  },
+  "ropepush": {
+   "name": "Rope Pushdown",
+   "cues": [
+    "Elbows pinned to your sides.",
+    "Push down and pull the rope ends apart at the bottom.",
+    "Let your forearms come up slowly."
+   ],
+   "mistake": "Elbows drifting forward as the weight goes up.",
+   "muscles": [
+    "Triceps",
+    "Forearms"
+   ],
+   "tempo": "1 s down · squeeze · 1.5 s up",
+   "setup": "Put a rope on the high pulley. Hold the ends with your thumbs up, step back a little and lean forward slightly with your elbows at your sides.",
+   "rep": [
+    {
+     "label": "Push",
+     "cue": "Straighten your arms and spread the rope ends past your thighs."
+    },
+    {
+     "label": "Return",
+     "cue": "Let your forearms rise until they're just past level, elbows still at your sides."
+    }
+   ],
+   "breathing": "Breathe out as you push down, in as your hands come up.",
+   "mistakes": [
+    "Leaning over the rope to push with your body — stand tall and use a lighter weight.",
+    "Elbows moving forward and back — keep them fixed at your sides.",
+    "Stopping short of straight — finish each rep with your arms straight."
+   ],
+   "easier": [
+    "pushdown"
+   ],
+   "harder": [
+    "skull"
+   ]
+  },
+  "seatcalf": {
+   "name": "Seated Calf Raise",
+   "cues": [
+    "Balls of your feet on the edge, the pad on your thighs.",
+    "Push up onto your toes as high as you can.",
+    "Lower until your heels drop below your toes."
+   ],
+   "mistake": "Bouncing at the bottom.",
+   "muscles": [
+    "Calves"
+   ],
+   "tempo": "1 s up · pause · 2 s down",
+   "setup": "Sit with the pad snug on your thighs just above the knees and the balls of your feet on the edge of the block. Release the safety.",
+   "rep": [
+    {
+     "label": "Rise",
+     "cue": "Push through the balls of your feet and lift your heels as high as they go."
+    },
+    {
+     "label": "Lower",
+     "cue": "Let your heels sink slowly below the block for a full stretch."
+    }
+   ],
+   "breathing": "Breathe out as you rise, in as you lower.",
+   "mistakes": [
+    "Bouncing out of the bottom — pause for a second in the stretch.",
+    "Half reps — go from a full stretch to all the way up.",
+    "Rolling onto the outside of your feet — push evenly through the big toe."
+   ],
+   "easier": [
+    "bwcalf"
+   ],
+   "harder": [
+    "calf"
+   ]
+  },
+  "slbridge": {
+   "name": "Single Leg Glute Bridge",
+   "cues": [
+    "One foot flat, the other leg straight.",
+    "Drive through the heel and lift your hips level.",
+    "Squeeze at the top, then lower slowly."
+   ],
+   "mistake": "Hips tilting to one side.",
+   "muscles": [
+    "Glutes",
+    "Hamstrings"
+   ],
+   "tempo": "1 s up · hold · 1.5 s down",
+   "setup": "Lie on your back with one knee bent and that foot flat near your hips. Straighten the other leg in line with your thigh and rest your arms on the floor.",
+   "rep": [
+    {
+     "label": "Drive up",
+     "cue": "Push through the heel of the bent leg and lift your hips until your body is straight from shoulders to knee."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower your hips under control, keeping them level."
+    }
+   ],
+   "breathing": "Breathe out as you lift, in as you lower.",
+   "mistakes": [
+    "Hips dropping on the straight-leg side — keep them level, as if balancing a glass.",
+    "Pushing through your toes — keep the heel down and drive through it.",
+    "Arching your lower back at the top — stop when your body is straight and squeeze your glutes."
+   ],
+   "easier": [
+    "bridge"
+   ],
+   "harder": [
+    "hipthrust"
+   ]
+  },
+  "revlunge": {
+   "name": "Reverse Lunge",
+   "cues": [
+    "Step back, not forward.",
+    "Lower until the back knee nearly touches the floor.",
+    "Drive through the front heel to stand."
+   ],
+   "mistake": "Front knee caving inward.",
+   "muscles": [
+    "Quads",
+    "Glutes",
+    "Adductors"
+   ],
+   "tempo": "2 s down · 1 s up",
+   "setup": "Stand tall with your feet hip-width apart and your hands on your hips.",
+   "rep": [
+    {
+     "label": "Step back",
+     "cue": "Take a long step back and lower straight down until both knees are bent about 90°."
+    },
+    {
+     "label": "Drive up",
+     "cue": "Push through your front heel and bring the back foot forward to stand."
+    }
+   ],
+   "breathing": "Breathe in as you step back and lower, out as you drive up.",
+   "mistakes": [
+    "Short step — step far enough back that your front shin stays upright.",
+    "Leaning forward over the front knee — keep your chest up.",
+    "Pushing off the back foot — let the front leg do the work."
+   ],
+   "easier": [
+    "bwsquat"
+   ],
+   "harder": [
+    "lunge",
+    "bss"
+   ]
+  },
+  "jumpsquat": {
+   "name": "Jump Squat",
+   "cues": [
+    "Squat down with your arms back.",
+    "Jump straight up, swinging your arms.",
+    "Land softly and sink into the next squat."
+   ],
+   "mistake": "Landing stiff-legged.",
+   "muscles": [
+    "Quads",
+    "Glutes",
+    "Calves"
+   ],
+   "tempo": "Quick down, explode up",
+   "setup": "Stand with your feet shoulder-width apart, toes slightly out.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Sit back and down into a squat while your arms swing behind you."
+    },
+    {
+     "label": "Jump",
+     "cue": "Drive through your feet and jump, arms swinging forward, then land on the balls of your feet with soft knees."
+    }
+   ],
+   "breathing": "Breathe in on the way down, out as you jump.",
+   "mistakes": [
+    "Landing with straight legs — bend your knees as you land to absorb it.",
+    "Knees caving in on take-off or landing — push them out over your toes.",
+    "Rushing reps — reset into a good squat before each jump."
+   ],
+   "easier": [
+    "bwsquat"
+   ],
+   "harder": [
+    "burpee"
+   ]
+  },
+  "jumplunge": {
+   "name": "Jumping Lunge",
+   "cues": [
+    "Start in a lunge, chest up.",
+    "Jump and switch legs in the air.",
+    "Land softly back in a lunge."
+   ],
+   "mistake": "Landing with the front knee caving in.",
+   "muscles": [
+    "Quads",
+    "Glutes",
+    "Hamstrings"
+   ],
+   "tempo": "Steady and springy",
+   "setup": "Step into a lunge with one foot forward and both knees bent, hands on your hips.",
+   "rep": [
+    {
+     "label": "Jump",
+     "cue": "Drive up explosively and scissor your legs in the air."
+    },
+    {
+     "label": "Land",
+     "cue": "Land softly in a lunge with the other foot forward and sink straight down."
+    }
+   ],
+   "breathing": "Breathe out on each jump, in as you land.",
+   "mistakes": [
+    "Landing on straight legs — bend both knees to absorb it.",
+    "Feet landing in one line — keep them hip-width apart for balance.",
+    "Leaning forward — keep your chest up and land under your hips."
+   ],
+   "easier": [
+    "revlunge"
+   ],
+   "harder": [
+    "burpee"
+   ]
+  },
+  "bicycle": {
+   "name": "Bicycle Crunch",
+   "cues": [
+    "Hands behind your head, shoulders off the floor.",
+    "Turn one elbow toward the opposite knee.",
+    "Straighten the other leg, then switch."
+   ],
+   "mistake": "Pulling on your neck.",
+   "muscles": [
+    "Obliques",
+    "Abs",
+    "Hip flexors"
+   ],
+   "tempo": "About 1 s each side",
+   "setup": "Lie on your back with your hands lightly behind your head, knees up at 90° and shoulders lifted off the floor.",
+   "rep": [
+    {
+     "label": "Twist",
+     "cue": "Turn your chest toward one knee as you draw it in and straighten the other leg."
+    },
+    {
+     "label": "Switch",
+     "cue": "Turn to the other side as your legs swap."
+    }
+   ],
+   "breathing": "Breathe out on each twist.",
+   "mistakes": [
+    "Pulling your head with your hands — hold it lightly and turn from your ribs.",
+    "Moving only your elbows — turn your whole chest toward the knee.",
+    "Lower back lifting off the floor — keep it pressed down and the straight leg higher."
+   ],
+   "easier": [
+    "crunch"
+   ],
+   "harder": [
+    "legraise"
+   ]
+  },
+  "clappush": {
+   "name": "Clap Push Up",
+   "cues": [
+    "Lower like a normal push-up.",
+    "Push hard enough to lift your hands and clap.",
+    "Land with soft elbows, straight into the next rep."
+   ],
+   "mistake": "Landing with locked arms.",
+   "muscles": [
+    "Chest",
+    "Triceps",
+    "Front shoulders"
+   ],
+   "tempo": "Controlled down, explode up",
+   "setup": "Start in a push-up position with your hands a little wider than your shoulders and your body straight.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Bend your elbows and lower your chest close to the floor."
+    },
+    {
+     "label": "Push",
+     "cue": "Push explosively so your hands leave the floor, clap, and catch yourself with bent elbows."
+    }
+   ],
+   "breathing": "Breathe in as you lower, out as you push.",
+   "mistakes": [
+    "Hips sagging on take-off — keep your body stiff from head to heels.",
+    "Landing on straight arms — land with your elbows bent to absorb it.",
+    "Clapping before you're high enough — push higher first, then clap."
+   ],
+   "easier": [
+    "pushup"
+   ],
+   "harder": [
+    "burpee"
+   ]
+  },
+  "wristcurl": {
+   "name": "Wrist Curl",
+   "cues": [
+    "Forearms on your thighs, wrists just past your knees.",
+    "Curl the weights up with your wrists only.",
+    "Let them roll down slowly."
+   ],
+   "mistake": "Lifting your forearms off your thighs.",
+   "muscles": [
+    "Forearms"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Sit on a bench with a dumbbell in each hand, palms up, forearms resting on your thighs and wrists just past your knees.",
+   "rep": [
+    {
+     "label": "Curl up",
+     "cue": "Curl your wrists up as far as they go, keeping your forearms down."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower the weights slowly until your wrists bend all the way back."
+    }
+   ],
+   "breathing": "Breathe out as you curl, in as you lower.",
+   "mistakes": [
+    "Forearms lifting — keep them pressed onto your thighs.",
+    "Going heavy and bouncing — use a weight you can lower slowly.",
+    "Short range — let your wrists bend fully back at the bottom."
+   ],
+   "easier": [],
+   "harder": []
+  },
+  "dbpress": {
+   "name": "Standing Dumbbell Press",
+   "cues": [
+    "Dumbbells at your shoulders, palms forward.",
+    "Press straight up until your arms are straight.",
+    "Lower back to your shoulders under control."
+   ],
+   "mistake": "Leaning back to push the weight up.",
+   "muscles": [
+    "Front shoulders",
+    "Side shoulders",
+    "Triceps",
+    "Core"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Stand with your feet hip-width apart and hold the dumbbells at shoulder height, palms forward, elbows under your wrists.",
+   "rep": [
+    {
+     "label": "Press",
+     "cue": "Press both dumbbells up until your arms are straight overhead."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower them back to your shoulders under control."
+    }
+   ],
+   "breathing": "Breathe in at the bottom, out as you press.",
+   "mistakes": [
+    "Arching your lower back — squeeze your glutes and brace your stomach.",
+    "Pressing forward — press straight up so the weights end over your shoulders.",
+    "Elbows flaring wide — keep them slightly in front of your body."
+   ],
+   "easier": [
+    "ohp"
+   ],
+   "harder": [
+    "press"
+   ]
+  },
+  "ezcurl": {
+   "name": "EZ Bar Curl",
+   "cues": [
+    "Hold the angled grips, elbows at your sides.",
+    "Curl the bar up toward your shoulders.",
+    "Lower it all the way down slowly."
+   ],
+   "mistake": "Swinging the bar up with your back.",
+   "muscles": [
+    "Biceps",
+    "Forearms"
+   ],
+   "tempo": "1 s up · 2 s down",
+   "setup": "Stand tall holding the EZ bar on its angled grips, arms straight and elbows close to your sides.",
+   "rep": [
+    {
+     "label": "Curl",
+     "cue": "Bend your elbows and bring the bar up toward your shoulders without moving your elbows forward."
+    },
+    {
+     "label": "Lower",
+     "cue": "Lower the bar slowly until your arms are straight."
+    }
+   ],
+   "breathing": "Breathe out as you curl, in as you lower.",
+   "mistakes": [
+    "Swinging with your hips — stand still and use a lighter bar.",
+    "Elbows drifting forward — keep them pinned at your sides.",
+    "Half reps at the bottom — straighten your arms fully each rep."
+   ],
+   "easier": [
+    "curl"
+   ],
+   "harder": [
+    "preacher"
+   ]
+  },
+  "nordic": {
+   "name": "Nordic Hamstring Curl",
+   "cues": [
+    "Kneel tall with your heels anchored.",
+    "Lower your body forward as slowly as you can.",
+    "Catch yourself with your hands, then pull back up."
+   ],
+   "mistake": "Bending at the hips.",
+   "muscles": [
+    "Hamstrings",
+    "Glutes",
+    "Calves"
+   ],
+   "tempo": "3 s down · push back up",
+   "setup": "Kneel on a pad with your heels hooked under a bar or held by a partner. Keep your body straight from knees to head.",
+   "rep": [
+    {
+     "label": "Lower",
+     "cue": "Lean forward slowly, fighting the drop with your hamstrings, until you have to catch yourself."
+    },
+    {
+     "label": "Pull up",
+     "cue": "Push off the floor lightly and pull yourself back up with your hamstrings."
+    }
+   ],
+   "breathing": "Breathe in as you lower, out as you come back up.",
+   "mistakes": [
+    "Bending at the hips — keep a straight line from knees to head.",
+    "Dropping fast — make the way down as slow as you can.",
+    "Pushing hard off the floor — use your hands only as much as you need."
+   ],
+   "easier": [
+    "lylegcurl"
+   ],
+   "harder": []
+  },
+  "woodchop": {
+   "name": "Cable Wood Chop (Low to High)",
+   "cues": [
+    "Stand side-on to a low pulley.",
+    "Pull the handle up and across your body, arms long.",
+    "Turn through your hips and pivot the back foot."
+   ],
+   "mistake": "Pulling with your arms instead of turning.",
+   "muscles": [
+    "Obliques",
+    "Abs",
+    "Front shoulders"
+   ],
+   "tempo": "1.5 s up · 2 s back",
+   "setup": "Set the cable low. Stand side-on with your feet wider than your shoulders and hold the handle with both hands next to the outside of your knee.",
+   "rep": [
+    {
+     "label": "Pull up",
+     "cue": "Turn your chest away from the pulley and lift the handle diagonally to above your far shoulder, arms long."
+    },
+    {
+     "label": "Return",
+     "cue": "Turn back and lower the handle along the same line."
+    }
+   ],
+   "breathing": "Breathe out as you lift, in as you return.",
+   "mistakes": [
+    "Bending your arms to pull — keep them long and let your trunk turn.",
+    "Feet stuck — pivot the back foot so your hips can turn.",
+    "Rounding your back at the bottom — bend your knees to reach low."
+   ],
+   "easier": [
+    "russtwist"
+   ],
+   "harder": []
+  },
+  "treadmill": {
+   "name": "Treadmill Run",
+   "cues": [
+    "Run tall, eyes forward.",
+    "Land under your hips, not out in front.",
+    "Relaxed arms swinging forward and back."
+   ],
+   "mistake": "Holding the handrails.",
+   "muscles": [
+    "Quads",
+    "Hamstrings",
+    "Calves",
+    "Glutes"
+   ],
+   "tempo": "A pace you can keep",
+   "setup": "Start the belt slowly, step on and build up to your pace. Clip the safety key to your clothes.",
+   "rep": [
+    {
+     "label": "Land",
+     "cue": "Land lightly on the middle of your foot, under your hips."
+    },
+    {
+     "label": "Push off",
+     "cue": "Push the belt back and drive your knee forward."
+    }
+   ],
+   "breathing": "Breathe in a steady rhythm you can keep, like in for two steps and out for two.",
+   "mistakes": [
+    "Holding the rails — let go and slow the belt until you can run freely.",
+    "Overstriding — take shorter, quicker steps.",
+    "Looking down at your feet — look ahead and stay tall."
+   ],
+   "easier": [
+    "bike"
+   ],
+   "harder": []
+  },
+  "negpull": {
+   "name": "Negative Pull Up",
+   "cues": [
+    "Get to the top with a jump or a step.",
+    "Lower yourself as slowly as you can.",
+    "All the way down to straight arms."
+   ],
+   "mistake": "Dropping fast at the bottom.",
+   "muscles": [
+    "Lats",
+    "Upper back",
+    "Biceps"
+   ],
+   "tempo": "Jump up · 4 s down",
+   "setup": "Stand on a box under the bar. Grip a little wider than your shoulders and jump or step to the top, chin over the bar.",
+   "rep": [
+    {
+     "label": "Jump up",
+     "cue": "Jump or step up so your chin is over the bar and your shoulders are down."
+    },
+    {
+     "label": "Lower slowly",
+     "cue": "Lower yourself over about four seconds until your arms are straight."
+    }
+   ],
+   "breathing": "Breathe in at the top, then breathe steadily as you lower.",
+   "mistakes": [
+    "Letting go of the last part — control it all the way to straight arms.",
+    "Shrugging up at the top — pull your shoulders down before you lower.",
+    "Swinging — keep your legs still under you."
+   ],
+   "easier": [
+    "pulldown"
+   ],
+   "harder": [
+    "pullup"
+   ]
   }
  },
  "library": [
@@ -2795,9 +3387,9 @@
   {
    "title": "EZ Bar Biceps Curl",
    "group": "Arms",
-   "rig": "bcurl",
+   "rig": "ezcurl",
    "weight": 25,
-   "close": true
+   "close": false
   },
   {
    "title": "Preacher Curl (Barbell)",
@@ -2837,9 +3429,9 @@
   {
    "title": "Triceps Rope Pushdown",
    "group": "Arms",
-   "rig": "pushdown",
+   "rig": "ropepush",
    "weight": 22.5,
-   "close": true
+   "close": false
   },
   {
    "title": "Triceps Extension (Dumbbell)",
@@ -3019,9 +3611,9 @@
   {
    "title": "Seated Calf Raise",
    "group": "Legs",
-   "rig": "calf",
+   "rig": "seatcalf",
    "weight": 40,
-   "close": true
+   "close": false
   },
   {
    "title": "Standing Calf Raise",
@@ -3124,9 +3716,9 @@
   {
    "title": "Side Plank",
    "group": "Core",
-   "rig": "plank",
+   "rig": "sideplank",
    "weight": 0,
-   "close": true
+   "close": false
   },
   {
    "title": "Ab Wheel",
@@ -3166,7 +3758,7 @@
   {
    "title": "Treadmill",
    "group": "Cardio",
-   "rig": null,
+   "rig": "treadmill",
    "weight": 0,
    "close": false
   },
@@ -3211,6 +3803,111 @@
    "rig": null,
    "weight": 0,
    "close": false
+  },
+  {
+   "title": "Single Leg Glute Bridge",
+   "group": "Legs",
+   "rig": "slbridge",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Reverse Lunge",
+   "group": "Legs",
+   "rig": "revlunge",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Jump Squat",
+   "group": "Legs",
+   "rig": "jumpsquat",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Jumping Lunge",
+   "group": "Legs",
+   "rig": "jumplunge",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Bicycle Crunch",
+   "group": "Core",
+   "rig": "bicycle",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Clap Push Ups",
+   "group": "Chest",
+   "rig": "clappush",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Seated Palms Up Wrist Curl",
+   "group": "Arms",
+   "rig": "wristcurl",
+   "weight": 8,
+   "close": false
+  },
+  {
+   "title": "Shoulder Press (Dumbbell)",
+   "group": "Shoulders",
+   "rig": "dbpress",
+   "weight": 16,
+   "close": false
+  },
+  {
+   "title": "Nordic Hamstrings Curls",
+   "group": "Legs",
+   "rig": "nordic",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Cable Twist (Down to up)",
+   "group": "Core",
+   "rig": "woodchop",
+   "weight": 15,
+   "close": false
+  },
+  {
+   "title": "Negative Pull Up",
+   "group": "Back",
+   "rig": "negpull",
+   "weight": 0,
+   "close": false
+  },
+  {
+   "title": "Crunch (Machine)",
+   "group": "Core",
+   "rig": "cablecrunch",
+   "weight": 30,
+   "close": true
+  },
+  {
+   "title": "Seated Shoulder Press (Machine)",
+   "group": "Shoulders",
+   "rig": "ohp",
+   "weight": 30,
+   "close": true
+  },
+  {
+   "title": "Push Up - Close Grip",
+   "group": "Chest",
+   "rig": "diapush",
+   "weight": 0,
+   "close": true
+  },
+  {
+   "title": "Single Leg Standing Calf Raise",
+   "group": "Legs",
+   "rig": "bwcalf",
+   "weight": 0,
+   "close": true
   }
  ],
  "bodyweight": {
