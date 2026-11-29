@@ -6,6 +6,7 @@ struct TodayView: View {
     @Environment(Trainer.self) private var trainer
     let openSettings: () -> Void
     @State private var technique: PlannedExercise?
+    @State private var stretching = false
 
     var body: some View {
         NavigationStack {
@@ -148,8 +149,6 @@ struct TodayView: View {
                         Divider().padding(.leading, 86)
                         Button { technique = e } label: { exerciseRow(e) }.buttonStyle(.plain)
                     }
-                    Divider().padding(.leading, 16)
-                    row("Cool-down", trailing: "5 min stretch", soft: true)
                 }
                 .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
 
@@ -180,6 +179,12 @@ struct TodayView: View {
                 .buttonStyle(.glassProminent)
                 .controlSize(.large)
 
+                Button { stretching = true } label: {
+                    Label("5-Minute Stretch", systemImage: "figure.flexibility").font(.headline).frame(maxWidth: .infinity, minHeight: 34)
+                }
+                .buttonStyle(.glass)
+                .controlSize(.large)
+
                 if let synced = trainer.cache.syncedAt {
                     Text("From your Hevy, synced \(synced.formatted(.relative(presentation: .named))).")
                         .font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity)
@@ -189,6 +194,7 @@ struct TodayView: View {
             .padding(.bottom, 30)
         }
         .task { await trainer.refreshHealth() }
+        .fullScreenCover(isPresented: $stretching) { StretchView(recent: trainer.recentWorkout).environment(trainer) }
     }
 
     /// What Apple Health saw last night, and whether it picked how you feel.

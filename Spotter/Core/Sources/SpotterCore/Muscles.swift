@@ -37,6 +37,23 @@ public struct Muscles: Codable, Hashable, Sendable {
         }
     }
 
+    /// The parts of the body a muscle name covers, as the demo body's regions: "Shoulders" is the
+    /// front, side and rear of the shoulder; "Upper back" is just that.
+    public static func regions(_ name: String) -> Set<String> {
+        let k = name.lowercased().trimmingCharacters(in: .whitespaces).replacingOccurrences(of: " ", with: "_")
+        switch k {
+        case "chest": return ["chest", "upper_chest"]
+        case "shoulders": return ["front_delts", "side_delts", "rear_delts"]
+        case "front_shoulders": return ["front_delts"]
+        case "side_shoulders": return ["side_delts"]
+        case "rear_shoulders": return ["rear_delts"]
+        case "abdominals", "abs", "core": return ["abs", "obliques"]
+        case "quadriceps": return ["quads"]
+        case "abductors": return ["side_glutes"]
+        default: return [k]
+        }
+    }
+
     /// The demo's own muscles when it shows this exact exercise (the catalog names them more finely
     /// than Hevy); otherwise Hevy's groups for the exercise; otherwise the close demo's.
     public static func of(_ info: ExerciseInfo, catalog: Catalog = .shared) -> Muscles {

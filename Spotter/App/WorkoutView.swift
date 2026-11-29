@@ -12,8 +12,7 @@ struct WorkoutView: View {
                 case .warmup(let until): BikeView(session: s, until: until)
                 case .set: SetView(session: s)
                 case .rest(let until, let total): RestView(session: s, until: until, total: total)
-                case .cooldown: CoolDownView(session: s)
-                case .finished: SummaryView(session: s)
+                case .cooldown, .finished: SummaryView(session: s)
                 }
             }
         }
@@ -281,62 +280,6 @@ private struct RestView: View {
             }
             .padding(.bottom, 8)
         }
-    }
-}
-
-// MARK: - Cool-down
-
-private struct CoolDownView: View {
-    @Environment(Trainer.self) private var trainer
-    let session: WorkoutSession
-
-    var body: some View {
-        let stretches = Catalog.shared.stretches(lowerBody: session.plan.isLowerBody)
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                ZStack(alignment: .bottomLeading) {
-                    DemoView(rig: "plank", zoom: 1.25, ty: -0.3, level: 1).frame(height: 300)
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text("Last part · about 5 minutes").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
-                        Text("Cool-down").font(.largeTitle.bold())
-                    }
-                    .padding(20)
-                }
-                VStack(spacing: 0) {
-                    ForEach(Array(stretches.enumerated()), id: \.offset) { i, s in
-                        if i > 0 { Divider().padding(.leading, 52) }
-                        Button { trainer.toggleStretch(i) } label: {
-                            HStack(spacing: 14) {
-                                let done = session.stretchesDone.indices.contains(i) && session.stretchesDone[i]
-                                Image(systemName: done ? "checkmark.circle.fill" : "circle")
-                                    .font(.title2).foregroundStyle(done ? Color.accentColor : Color.secondary)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(s.name)
-                                    Text(s.duration).font(.subheadline).foregroundStyle(.secondary)
-                                }
-                                Spacer()
-                            }
-                            .padding(.horizontal, 14).padding(.vertical, 12)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-                .padding(.horizontal, 16)
-                Text("Stretches for what you trained. Tap each one when it’s done.")
-                    .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 20)
-                Button { trainer.finish() } label: {
-                    Text("Finish Workout").font(.headline).frame(maxWidth: .infinity, minHeight: 34)
-                }
-                .buttonStyle(.glassProminent)
-                .controlSize(.large)
-                .padding(.horizontal, 16)
-            }
-            .padding(.bottom, 30)
-        }
-        .ignoresSafeArea(edges: .top)
-        .background(Color(.systemGroupedBackground))
     }
 }
 

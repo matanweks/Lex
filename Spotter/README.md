@@ -21,14 +21,20 @@ private workout) and Apple Health.
   workouts go to Health as strength training.
 - **The workout**: 5 minutes on the bike, warm-up sets with the plates worked out, working sets
   you can adjust, rest timers, Swap (alternatives from your own history, or the no-weights
-  version), cool-down stretches and a summary with personal records and what changes next time.
+  version) and a summary with personal records and what changes next time.
   The screen stays on, and a workout survives the app being closed.
+- **5-Minute Stretch** (on Today, separate from the workout): about five minutes of stretches for
+  the full body, the upper or the lower body, or, within 12 hours of a workout, for what it
+  trained; always ending with child's pose (`StretchRoutine.swift` picks them). Each stretch has
+  its demo and a timer; two-sided ones buzz halfway to switch sides (the demo turns to the other
+  side), and the next one starts by itself. Down Dog has no API, so a button just opens it for a
+  longer session.
 - **The demos**: in the style of a gym poster: a smooth grey figure in dark shorts (Quaternius'
   human body, CC0) on a white studio background, seen from three-quarters, doing each movement on
-  real-size equipment, 83 movements in all. The muscles the exercise works are red (the ones that
-  help, a lighter red); the shoulder blades move with the arms; weights sit in the hands and are
-  kept out of the body. Each rep pauses briefly at each end, and its two halves are captioned as
-  they play ("Lower 2 s", "Press 1 s"). The set screen names the muscles and gives the one cue that
+  real-size equipment, 83 movements and 14 stretches in all. The muscles the exercise works are
+  red (the ones that help, a lighter red); the shoulder blades move with the arms; weights sit in
+  the hands and are kept out of the body. Each rep pauses briefly at each end, and its two halves
+  are captioned as they play ("Lower 2 s", "Press 1 s"). The set screen names the muscles and gives the one cue that
   matters most. The technique sheet adds views (auto, ¾, front, side, back), slow motion, the bar
   path, how to set up, the two halves of the rep with tempo and breathing, common mistakes with
   the fix, and easier and harder versions.

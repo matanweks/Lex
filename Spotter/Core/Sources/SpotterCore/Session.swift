@@ -1,7 +1,7 @@
 import Foundation
 
 /// A workout under way: the bike, then every warm-up and working set in order, rests between
-/// them, then the cool-down. It's a value that's saved after every change, so the workout
+/// them, then the summary. It's a value that's saved after every change, so the workout
 /// survives the app being closed.
 public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
     public enum StepKind: String, Codable, Hashable, Sendable { case warmup, work }
@@ -37,6 +37,7 @@ public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
         case warmup(until: Date)
         case set
         case rest(until: Date, total: Int)
+        /// Only in sessions saved by older versions, which ended in a cool-down; read as finished.
         case cooldown
         case finished
     }
@@ -59,7 +60,6 @@ public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
     public private(set) var finishedAt: Date?
     /// How long the warm-up took, once it's over.
     public private(set) var warmupSeconds: Int?
-    public var stretchesDone: [Bool]
     private var carry: [Int: Carry] = [:]
     private var skipped: Set<Int> = []
     private var noWarmups: Set<Int> = []
@@ -69,7 +69,6 @@ public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
         self.plan = plan
         startedAt = date
         phase = .warmup(until: date.addingTimeInterval(TimeInterval(plan.start.seconds)))
-        stretchesDone = Array(repeating: false, count: catalog.stretches(lowerBody: plan.isLowerBody).count)
         load()
     }
 
@@ -100,7 +99,7 @@ public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
             }
             i += group.count
         }
-        // The cool-down follows the last set, not a rest.
+        // The workout ends with the last set, not a rest.
         if !out.isEmpty { out[out.count - 1].rest = 0 }
         return out
     }
@@ -131,7 +130,7 @@ public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
 
     /// "Set 4 of 14" or "Warm-up set 2 of 3".
     public var label: String {
-        guard let step = current else { return "Cool-down" }
+        guard let step = current else { return "Done" }
         if case .warmup = phase { return "Warm-up ride" }
         if step.kind == .warmup { return "Warm-up set \(step.number) of \(step.of)" }
         let work = steps.filter { $0.kind == .work }.count
@@ -205,16 +204,13 @@ public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
 
     /// Logs the current set with what's on screen (or the given numbers), then rests or moves on.
     public mutating func logCurrent(at date: Date, weight w: Double? = nil, reps r: Int? = nil) {
-        guard let step = current else { phase = .cooldown; return }
+        guard let step = current else { return finish(at: date) }
         let e = plan.exercises[step.exercise]
         let weight = w ?? self.weight, reps = r ?? self.reps
         logs.append(Logged(key: step.key, exercise: step.exercise, kind: step.kind, templateId: e.info.templateId, title: e.title,
                            exerciseKind: e.kind, weight: e.kind.usesWeight ? weight : 0, reps: reps, at: date))
         if step.kind == .work { carry[step.exercise] = Carry(weight: weight, reps: reps) }
-        guard current != nil else {
-            phase = .cooldown
-            return
-        }
+        guard current != nil else { return finish(at: date) }
         let rest = step.kind == .warmup ? Self.warmupRest : step.rest
         phase = rest > 0 ? .rest(until: date.addingTimeInterval(TimeInterval(rest)), total: rest) : .set
         load()
@@ -248,21 +244,14 @@ public struct WorkoutSession: Codable, Hashable, Identifiable, Sendable {
         load()
     }
 
-    /// Leaves an exercise out today.
-    public mutating func skip(exercise index: Int) {
+    /// Leaves an exercise out today; leaving out the last one ends the workout.
+    public mutating func skip(exercise index: Int, at date: Date) {
         skipped.insert(index)
-        if current == nil { phase = hasWork ? .cooldown : .finished } else { load() }
+        if current == nil { finish(at: date) } else { load() }
     }
 
-    /// The End button: on to the cool-down, or nothing to keep.
-    public mutating func end(at date: Date) {
-        if hasWork {
-            phase = .cooldown
-        } else {
-            phase = .finished
-            finishedAt = date
-        }
-    }
+    /// The End button: the sets done so far are the workout.
+    public mutating func end(at date: Date) { finish(at: date) }
 
     public mutating func finish(at date: Date) {
         phase = .finished

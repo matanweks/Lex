@@ -2954,6 +2954,511 @@
    "harder": [
     "pullup"
    ]
+  },
+  "quadstretch": {
+   "name": "Standing Quad Stretch",
+   "cues": [
+    "Stand tall on one leg, holding something if you need to.",
+    "Pull your heel toward your seat.",
+    "Knees side by side, hips pushed slightly forward."
+   ],
+   "mistake": "Letting the knee drift forward.",
+   "muscles": [
+    "Quads",
+    "Hip flexors"
+   ],
+   "tempo": "30 s each side",
+   "setup": "Stand next to a wall or rack for balance. Bend one knee and hold that ankle behind you.",
+   "rep": [
+    {
+     "label": "Ease in",
+     "cue": "Pull the heel toward your seat until you feel the front of your thigh."
+    },
+    {
+     "label": "Hold",
+     "cue": "Keep the knees together and squeeze your glutes to push the hip a little forward."
+    }
+   ],
+   "breathing": "Breathe slowly through your nose and let the stretch go a little deeper each time you breathe out.",
+   "mistakes": [
+    "Knee swinging forward or out — keep it next to the standing knee, pointing down.",
+    "Arching your lower back — tuck your tailbone under a little.",
+    "Yanking the ankle — pull gently and hold."
+   ],
+   "easier": [],
+   "harder": [
+    "hipflexor"
+   ],
+   "hold": 30,
+   "sides": 2
+  },
+  "calfstretch": {
+   "name": "Calf Stretch at the Wall",
+   "cues": [
+    "Hands on the wall, one foot back.",
+    "Back leg straight, heel down.",
+    "Lean in until you feel the calf."
+   ],
+   "mistake": "Back heel lifting off the floor.",
+   "muscles": [
+    "Calves"
+   ],
+   "tempo": "30 s each side",
+   "setup": "Face a wall with your hands on it at shoulder height. Step one foot back, toes pointing forward.",
+   "rep": [
+    {
+     "label": "Ease in",
+     "cue": "Bend the front knee and lean your hips toward the wall."
+    },
+    {
+     "label": "Hold",
+     "cue": "Keep the back knee straight and the heel pressed into the floor."
+    }
+   ],
+   "breathing": "Breathe slowly through your nose and let the stretch go a little deeper each time you breathe out.",
+   "mistakes": [
+    "Heel coming up — press it down and lean less.",
+    "Back foot turned out — point the toes straight ahead.",
+    "Bending the back knee — straighten it to stretch the upper calf."
+   ],
+   "easier": [],
+   "harder": [],
+   "hold": 30,
+   "sides": 2
+  },
+  "chestdoor": {
+   "name": "Doorway Chest Stretch",
+   "cues": [
+    "Forearm on the door frame, elbow at shoulder height.",
+    "Step through and turn away from the arm.",
+    "Shoulder down and back."
+   ],
+   "mistake": "Shrugging the shoulder up to the ear.",
+   "muscles": [
+    "Chest",
+    "Front shoulders"
+   ],
+   "tempo": "30 s each side",
+   "setup": "Stand in a doorway or next to a rack post. Put your forearm on it with the elbow bent 90° at shoulder height.",
+   "rep": [
+    {
+     "label": "Ease in",
+     "cue": "Step forward with the near foot and slowly turn your chest away from the arm."
+    },
+    {
+     "label": "Hold",
+     "cue": "Keep the shoulder down and the chest tall; stop when you feel the front of the shoulder and chest."
+    }
+   ],
+   "breathing": "Breathe slowly through your nose and let the stretch go a little deeper each time you breathe out.",
+   "mistakes": [
+    "Shoulder creeping up — draw it down away from your ear.",
+    "Elbow above the shoulder — keep it level for a gentler stretch.",
+    "Forcing it — ease off if you feel it in the joint rather than the muscle."
+   ],
+   "easier": [],
+   "harder": [],
+   "hold": 30,
+   "sides": 2
+  },
+  "latstretch": {
+   "name": "Lat Stretch on a Post",
+   "cues": [
+    "Hold a post at hip height with both hands.",
+    "Sit your hips back until your arms are straight.",
+    "Let your chest sink between your arms."
+   ],
+   "mistake": "Rounding your lower back.",
+   "muscles": [
+    "Lats",
+    "Upper back"
+   ],
+   "tempo": "40 s",
+   "setup": "Stand facing a rack post or sturdy pole and hold it with both hands at about hip height.",
+   "rep": [
+    {
+     "label": "Ease in",
+     "cue": "Walk your feet back and push your hips away until your arms and back are long."
+    },
+    {
+     "label": "Hold",
+     "cue": "Let your chest drop toward the floor and feel the stretch along your sides."
+    }
+   ],
+   "breathing": "Breathe slowly through your nose and let the stretch go a little deeper each time you breathe out.",
+   "mistakes": [
+    "Rounding your lower back — keep it flat and push the hips back instead.",
+    "Bending your elbows — keep the arms straight.",
+    "Holding your breath — breathe into your sides."
+   ],
+   "easier": [
+    "childpose"
+   ],
+   "harder": [],
+   "hold": 40,
+   "sides": 1
+  },
+  "crossbody": {
+   "name": "Cross-Body Shoulder Stretch",
+   "cues": [
+    "Bring one arm straight across your chest.",
+    "Pull it in just above the elbow.",
+    "Keep that shoulder down."
+   ],
+   "mistake": "Twisting your body to follow the arm.",
+   "muscles": [
+    "Rear shoulders",
+    "Upper back"
+   ],
+   "tempo": "30 s each side",
+   "setup": "Stand or sit tall and bring one straight arm across your chest at shoulder height.",
+   "rep": [
+    {
+     "label": "Ease in",
+     "cue": "Hook the other forearm over it just above the elbow and draw it toward you."
+    },
+    {
+     "label": "Hold",
+     "cue": "Keep the stretching shoulder down and your chest facing forward."
+    }
+   ],
+   "breathing": "Breathe slowly through your nose and let the stretch go a little deeper each time you breathe out.",
+   "mistakes": [
+    "Turning your chest with the arm — keep your chest square.",
+    "Pulling on the elbow joint — hold the upper arm above the elbow.",
+    "Shoulder hiked up — let it sink down."
+   ],
+   "easier": [],
+   "harder": [],
+   "hold": 30,
+   "sides": 2
+  },
+  "tricepstretch": {
+   "name": "Overhead Triceps Stretch",
+   "cues": [
+    "Raise one arm and drop the hand behind your head.",
+    "With the other hand, draw the elbow back.",
+    "Head tall, ribs down."
+   ],
+   "mistake": "Arching your back to get deeper.",
+   "muscles": [
+    "Triceps",
+    "Lats"
+   ],
+   "tempo": "30 s each side",
+   "setup": "Stand or sit tall. Lift one arm, bend the elbow and let the hand fall between your shoulder blades.",
+   "rep": [
+    {
+     "label": "Ease in",
+     "cue": "Hold the elbow with your other hand and ease it back behind your head."
+    },
+    {
+     "label": "Hold",
+     "cue": "Keep your head up and your ribs down while you feel the back of the arm."
+    }
+   ],
+   "breathing": "Breathe slowly through your nose and let the stretch go a little deeper each time you breathe out.",
+   "mistakes": [
+    "Arching your lower back — brace your stomach and keep the ribs down.",
+    "Pushing your head forward — keep it tall behind the arm.",
+    "Pulling hard — a light, steady pull is enough."
+   ],
+   "easier": [],
+   "harder": [],
+   "hold": 30,
+   "sides": 2
+  },
+  "hipflexor": {
+   "name": "Kneeling Hip Flexor Stretch",
+   "cues": [
+    "Kneel on one knee, the other foot forward.",
+    "Tuck your tailbone and shift your hips forward.",
+    "Reach the arm on the kneeling side up."
+   ],
+   "mistake": "Arching the lower back instead of moving the hips.",
+   "muscles": [
+    "Hip flexors",
+    "Quads"
+   ],
+   "tempo": "40 s each side",
+   "setup": "Kneel on a mat with one knee down and the other foot flat in front, both knees at about 90°.",
+   "rep": [
+    {
+     "label": "Ease in",
+     "cue": "Squeeze the glute of the kneeling leg and shift your hips forward until you feel the front of that hip."
+    },
+    {
+     "label": "Hold",
+     "cue": "Reach that side's arm up and lean slightly away for a little more."
+    }
+   ],
+   "breathing": "Breathe slowly through your nose and let the stretch go a little deeper each time you breathe out.",
+   "mistakes": [
+    "Leaning forward with an arched back — stay tall and tuck the tailbone.",
+    "Front knee caving in — keep it over the foot.",
+    "Knee on a hard floor — put a pad under it."
+   ],
+   "easier": [
+    "quadstretch"
+   ],
+   "harder": [],
+   "hold": 40,
+   "sides": 2
+  },
+  "hamstretch": {
+   "name": "Seated Hamstring Stretch",
+   "cues": [
+    "One leg straight, the other foot against it.",
+    "Fold forward from the hips.",
+    "Reach toward your foot, back long."
+   ],
+   "mistake": "Rounding your back to reach further.",
+   "muscles": [
+    "Hamstrings",
+    "Calves",
+    "Lower back"
+   ],
+   "tempo": "40 s each side",
+   "setup": "Sit on the floor with one leg straight and the sole of the other foot against its inner thigh.",
+   "rep": [
+    {
+     "label": "Ease in",
+     "cue": "Sit tall, then hinge forward from your hips over the straight leg."
+    },
+    {
+     "label": "Hold",
+     "cue": "Reach toward your ankle or foot and let your chest move toward your knee."
+    }
+   ],
+   "breathing": "Breathe slowly through your nose and let the stretch go a little deeper each time you breathe out.",
+   "mistakes": [
+    "Rounding your back — lead with your chest, not your head.",
+    "Locking the knee hard — keep a tiny bend.",
+    "Bouncing — hold still and breathe."
+   ],
+   "easier": [],
+   "harder": [
+    "downdog"
+   ],
+   "hold": 40,
+   "sides": 2
+  },
+  "figure4": {
+   "name": "Figure-4 Glute Stretch",
+   "cues": [
+    "Lie on your back, one ankle over the other knee.",
+    "Pull the bottom thigh toward your chest.",
+    "Let the top knee open out."
+   ],
+   "mistake": "Lifting your head and shoulders off the floor.",
+   "muscles": [
+    "Glutes",
+    "Side glutes"
+   ],
+   "tempo": "40 s each side",
+   "setup": "Lie on your back with both knees bent. Cross one ankle over the opposite knee.",
+   "rep": [
+    {
+     "label": "Ease in",
+     "cue": "Reach through and hold behind the bottom thigh, then draw it toward your chest."
+    },
+    {
+     "label": "Hold",
+     "cue": "Keep your head down and let the crossed knee fall gently outward."
+    }
+   ],
+   "breathing": "Breathe slowly through your nose and let the stretch go a little deeper each time you breathe out.",
+   "mistakes": [
+    "Head and shoulders lifting — rest them on the floor, use a strap if you can't reach.",
+    "Pulling the knee across — pull straight toward your chest.",
+    "Foot of the crossed leg relaxed — flex it to protect the knee."
+   ],
+   "easier": [],
+   "harder": [],
+   "hold": 40,
+   "sides": 2
+  },
+  "butterfly": {
+   "name": "Butterfly Stretch",
+   "cues": [
+    "Soles together, knees out.",
+    "Hold your feet and sit tall.",
+    "Hinge forward a little."
+   ],
+   "mistake": "Pushing your knees down with your hands.",
+   "muscles": [
+    "Adductors",
+    "Hip flexors"
+   ],
+   "tempo": "45 s",
+   "setup": "Sit on the floor with the soles of your feet together and your knees falling out to the sides.",
+   "rep": [
+    {
+     "label": "Ease in",
+     "cue": "Hold your feet, sit tall and let your knees sink toward the floor."
+    },
+    {
+     "label": "Hold",
+     "cue": "Hinge forward from your hips with a long back for a little more."
+    }
+   ],
+   "breathing": "Breathe slowly through your nose and let the stretch go a little deeper each time you breathe out.",
+   "mistakes": [
+    "Pressing the knees down — let gravity do it.",
+    "Rounding forward — keep your chest up as you hinge.",
+    "Heels too close — slide them out if your hips are tight."
+   ],
+   "easier": [],
+   "harder": [],
+   "hold": 45,
+   "sides": 1
+  },
+  "childpose": {
+   "name": "Child's Pose",
+   "cues": [
+    "Knees wide, sit back on your heels.",
+    "Arms long in front, forehead down.",
+    "Let your back and hips relax."
+   ],
+   "mistake": "Tensing your shoulders.",
+   "muscles": [
+    "Lats",
+    "Lower back",
+    "Glutes"
+   ],
+   "tempo": "60 s",
+   "setup": "Kneel on a mat with your big toes together and your knees apart.",
+   "rep": [
+    {
+     "label": "Ease in",
+     "cue": "Sit your hips back toward your heels and walk your hands forward."
+    },
+    {
+     "label": "Hold",
+     "cue": "Rest your forehead down and let your back widen with each breath."
+    }
+   ],
+   "breathing": "Breathe slowly through your nose and let the stretch go a little deeper each time you breathe out.",
+   "mistakes": [
+    "Shoulders up by your ears — let them melt down.",
+    "Hips far off the heels — put a pillow between them if they don't reach.",
+    "Holding your breath — breathe into your back."
+   ],
+   "easier": [],
+   "harder": [
+    "downdog"
+   ],
+   "hold": 60,
+   "sides": 1
+  },
+  "catcow": {
+   "name": "Cat-Cow",
+   "cues": [
+    "Hands under shoulders, knees under hips.",
+    "Round your back up, chin to chest.",
+    "Then let it sink, chest forward."
+   ],
+   "mistake": "Moving only your neck.",
+   "muscles": [
+    "Lower back",
+    "Upper back",
+    "Abs"
+   ],
+   "tempo": "45 s",
+   "setup": "Come onto your hands and knees, hands under your shoulders and knees under your hips.",
+   "rep": [
+    {
+     "label": "Ease in",
+     "cue": "Breathe out, push the floor away and round your back up toward the ceiling."
+    },
+    {
+     "label": "Hold",
+     "cue": "Breathe in, let your stomach sink and lift your chest and tailbone."
+    }
+   ],
+   "breathing": "Breathe out as you round up, in as your back sinks; move slowly with your breath.",
+   "mistakes": [
+    "Only moving your head — start the movement from your tailbone.",
+    "Rushing — one slow breath for each way.",
+    "Sagging into the shoulders — keep pushing the floor away."
+   ],
+   "easier": [],
+   "harder": [],
+   "hold": 45,
+   "sides": 1
+  },
+  "downdog": {
+   "name": "Downward Dog",
+   "cues": [
+    "Hands and feet on the floor, hips high.",
+    "Push the floor away, arms and back long.",
+    "Heels reaching toward the floor."
+   ],
+   "mistake": "Rounding your back to get the heels down.",
+   "muscles": [
+    "Hamstrings",
+    "Calves",
+    "Lats"
+   ],
+   "tempo": "45 s",
+   "setup": "From hands and knees, tuck your toes and lift your hips up and back into an upside-down V.",
+   "rep": [
+    {
+     "label": "Ease in",
+     "cue": "Push the floor away and let your chest move toward your thighs."
+    },
+    {
+     "label": "Hold",
+     "cue": "Bend your knees as much as you need to keep your back long, then reach the heels down."
+    }
+   ],
+   "breathing": "Breathe slowly through your nose and let the stretch go a little deeper each time you breathe out.",
+   "mistakes": [
+    "Rounded back — bend your knees and lift the hips higher.",
+    "Hands too close to the feet — walk them forward.",
+    "Shoulders hunched to your ears — push the floor away."
+   ],
+   "easier": [
+    "childpose"
+   ],
+   "harder": [],
+   "hold": 45,
+   "sides": 1
+  },
+  "cobra": {
+   "name": "Cobra",
+   "cues": [
+    "Lie face down, hands under your shoulders.",
+    "Press up through your hands, hips stay down.",
+    "Long neck, shoulders away from ears."
+   ],
+   "mistake": "Pushing too high and pinching your lower back.",
+   "muscles": [
+    "Abs",
+    "Hip flexors"
+   ],
+   "tempo": "30 s",
+   "setup": "Lie face down with your legs straight and your hands flat under your shoulders.",
+   "rep": [
+    {
+     "label": "Ease in",
+     "cue": "Press gently through your hands and lift your chest, keeping your hips on the floor."
+    },
+    {
+     "label": "Hold",
+     "cue": "Keep the elbows soft and the shoulders down; go only as high as feels easy."
+    }
+   ],
+   "breathing": "Breathe slowly through your nose and let the stretch go a little deeper each time you breathe out.",
+   "mistakes": [
+    "Lower back pinching — come down a little and lengthen through your legs.",
+    "Shoulders up by your ears — draw them down.",
+    "Locking the elbows — keep them soft."
+   ],
+   "easier": [],
+   "harder": [],
+   "hold": 30,
+   "sides": 1
   }
  },
  "library": [
@@ -4146,42 +4651,20 @@
    "reps": 20
   }
  },
- "stretches": {
-  "upper": [
-   {
-    "name": "Doorway chest stretch",
-    "duration": "45 s each side"
-   },
-   {
-    "name": "Lat stretch on the rack",
-    "duration": "45 s each side"
-   },
-   {
-    "name": "Cross-body shoulder stretch",
-    "duration": "30 s each side"
-   },
-   {
-    "name": "Child’s pose",
-    "duration": "60 s"
-   }
-  ],
-  "lower": [
-   {
-    "name": "Couch stretch for the hip flexors",
-    "duration": "45 s each side"
-   },
-   {
-    "name": "Seated hamstring stretch",
-    "duration": "45 s each side"
-   },
-   {
-    "name": "Pigeon stretch",
-    "duration": "45 s each side"
-   },
-   {
-    "name": "Child’s pose",
-    "duration": "60 s"
-   }
-  ]
- }
+ "stretches": [
+  "quadstretch",
+  "calfstretch",
+  "chestdoor",
+  "latstretch",
+  "crossbody",
+  "tricepstretch",
+  "hipflexor",
+  "catcow",
+  "downdog",
+  "hamstretch",
+  "figure4",
+  "butterfly",
+  "cobra",
+  "childpose"
+ ]
 }

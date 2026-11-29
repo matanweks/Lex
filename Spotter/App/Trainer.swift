@@ -86,6 +86,12 @@ final class Trainer {
         cache = Files.read(HevyCache.self, "hevy.json") ?? HevyCache()
         outbox = Files.read([OutboxItem].self, "outbox.json") ?? []
         session = Files.read(WorkoutSession.self, "session.json")
+        // Saved by an older version in its cool-down: that workout is over.
+        if var s = session, s.phase == .cooldown {
+            s.finish(at: s.logs.last?.at ?? Date())
+            session = s
+            Files.write(s, "session.json")
+        }
         hasKey = StubHevy.isOn || !(Keychain.apiKey ?? "").isEmpty
         rebuild()
         if let session, session.phase == .finished, outbox.contains(where: { $0.id == session.id }) == false, session.hasWork {
@@ -102,6 +108,13 @@ final class Trainer {
     var routines: [HevyRoutine] { Planner.ordered(cache.routines, folders: cache.folders) }
 
     var nextRoutine: HevyRoutine? { Planner.nextRoutine(cache.routines, folders: cache.folders, history: history) }
+
+    /// The last workout, when it ended in the last 12 hours: what a stretch now is for.
+    var recentWorkout: (title: String, exercises: [ExerciseInfo])? {
+        guard let w = cache.workouts.max(by: { $0.end < $1.end }), Date().timeIntervalSince(w.end) < 12 * 3600 else { return nil }
+        let exercises = w.exercises.compactMap { infos[$0.exerciseTemplateId] }
+        return exercises.isEmpty ? nil : (w.title, exercises)
+    }
 
     var selectedRoutine: HevyRoutine? { cache.routines.first { $0.id == routineId } }
 
@@ -269,24 +282,20 @@ final class Trainer {
         startTicking()
     }
 
-    /// The End button: on to the cool-down, or, with nothing done, back to Today.
+    /// The End button: on to the summary, or, with nothing done, back to Today.
     func end() {
         mutate { $0.end(at: Date()) }
         if let s = session, s.isFinished, !s.hasWork { close() }
     }
 
-    func finish() {
-        guard var s = session else { return }
-        s.finish(at: Date())
-        session = s
-        changed()
+    /// A workout just ended (last set, End, or the last exercise skipped): it goes to Hevy and Health.
+    private func finished(_ s: WorkoutSession) {
         live.end()
-        if s.hasWork {
-            outbox.append(OutboxItem(session: s, wantsHevy: saveToHevy && hasKey, wantsHealth: saveToHealth))
-            Files.write(outbox, "outbox.json")
-            rebuild()
-            Task { await flushOutbox() }
-        }
+        guard s.hasWork else { return }
+        outbox.append(OutboxItem(session: s, wantsHevy: saveToHevy && hasKey, wantsHealth: saveToHealth))
+        Files.write(outbox, "outbox.json")
+        rebuild()
+        Task { await flushOutbox() }
     }
 
     /// Leaves the summary (or a workout with nothing done) for Today.
@@ -311,8 +320,10 @@ final class Trainer {
     func setWeight(_ kg: Double) { mutate { $0.setWeight(kg) } }
     func addRest(_ seconds: Int) { mutate { $0.addRest(seconds) } }
     func endRest() { mutate { $0.endRest() } }
-    func skip(exercise: Int) { mutate { $0.skip(exercise: exercise) } }
-    func toggleStretch(_ i: Int) { mutate { s in if s.stretchesDone.indices.contains(i) { s.stretchesDone[i].toggle() } } }
+    func skip(exercise: Int) {
+        mutate { $0.skip(exercise: exercise, at: Date()) }
+        if let s = session, s.isFinished, !s.hasWork { close() }
+    }
 
     func swap(exercise: Int, to option: Alternatives.Option) {
         mutate { $0.swap(exercise: exercise, to: option.exercise) }
@@ -335,9 +346,11 @@ final class Trainer {
 
     private func mutate(_ change: (inout WorkoutSession) -> Void) {
         guard var s = session else { return }
+        let wasFinished = s.isFinished
         change(&s)
         session = s
         changed()
+        if !wasFinished, s.isFinished { finished(s) }
     }
 
     /// After every change: saved, on the Lock Screen, and the reminder for the end of the rest.
@@ -444,7 +457,7 @@ final class Trainer {
         default:
             phase = .set
         }
-        return .init(phase: phase, endsAt: endsAt, exercise: s.currentExercise?.title ?? "Cool-down",
+        return .init(phase: phase, endsAt: endsAt, exercise: s.currentExercise?.title ?? "Done",
                      setLabel: Self.setLabel(s), target: Self.target(s), progress: s.progress)
     }
 

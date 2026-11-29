@@ -53,7 +53,8 @@ final class SessionTests: XCTestCase {
             s.logCurrent(at: t)
             t += 60
         }
-        XCTAssertEqual(s.phase, .cooldown)
+        XCTAssertEqual(s.phase, .finished, "the last set ends the workout: no cool-down")
+        XCTAssertEqual(s.finishedAt, t - 60)
         s.finish(at: t0.addingTimeInterval(3600))
 
         let summary = s.summary(now: t0.addingTimeInterval(3600))

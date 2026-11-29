@@ -15,7 +15,7 @@ final class ThumbStore {
     }
 
     /// Bump when the demos change, so old pictures are drawn again.
-    static let look = "poster-2026-11-29"
+    static let look = "poster-2026-11-29c"
     static let frames = 24, px = 144
 
     private var memory: [String: Thumb] = [:]

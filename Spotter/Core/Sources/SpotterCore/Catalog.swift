@@ -2,7 +2,7 @@ import Foundation
 
 /// What Spotter knows about movements (Resources/catalog.json, first made from the design, now
 /// edited here): each movement demo ("rig") with its coaching, the Hevy exercises that use each
-/// demo, the no-weights version of each movement, and the cool-down stretches. The 3D movements
+/// demo, the no-weights version of each movement, and the stretches. The 3D movements
 /// themselves are in App/Web/rigs.js under the same keys.
 public struct Catalog: Codable, Sendable {
     public struct Rig: Codable, Hashable, Sendable {
@@ -26,6 +26,9 @@ public struct Catalog: Codable, Sendable {
         /// Other demos that are easier or harder versions.
         public var easier: [String]?
         public var harder: [String]?
+        /// Stretches only: seconds to hold, on each of `sides` sides.
+        public var hold: Int?
+        public var sides: Int?
     }
 
     /// A Hevy exercise (by its built-in title) and the demo it uses. `close` when the demo shows
@@ -45,17 +48,13 @@ public struct Catalog: Codable, Sendable {
         public var reps: Int
     }
 
-    public struct Stretch: Codable, Hashable, Sendable {
-        public var name: String
-        public var duration: String
-    }
-
     public var rigs: [String: Rig]
     public var library: [Row]
     /// By the movement's rig: the bodyweight exercise that works the same muscles.
     public var bodyweight: [String: Bodyweight]
-    /// "upper" and "lower".
-    public var stretches: [String: [Stretch]]
+    /// The stretch demos, in the order they're done: standing first, then kneeling, then on the
+    /// floor, child's pose last.
+    public var stretches: [String]
 
     public static let shared: Catalog = {
         guard let url = Bundle.module.url(forResource: "catalog", withExtension: "json"),
@@ -79,7 +78,4 @@ public struct Catalog: Codable, Sendable {
         library.first { $0.rig == rig && !$0.close }?.title
     }
 
-    public func stretches(lowerBody: Bool) -> [Stretch] {
-        stretches[lowerBody ? "lower" : "upper"] ?? []
-    }
 }
