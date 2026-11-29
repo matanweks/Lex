@@ -101,7 +101,6 @@ struct LibraryView: View {
                     Picker("Show", selection: $filter) {
                         Text("Yours").tag("yours")
                         Text("All").tag("all")
-                        Text("To check").tag("check")
                     }
                     .pickerStyle(.segmented)
                     ScrollView(.horizontal, showsIndicators: false) {
@@ -116,22 +115,20 @@ struct LibraryView: View {
                         }
                     }
                 } footer: {
-                    let c = counts
-                    Text("\(c.exact) with their own demo, \(c.close) shown with a close match, \(c.none) without a demo. Cardio other than cycling doesn't get one.")
+                    Text("Tap an exercise for how to do it. \(Image(systemName: "play.circle.fill")) means Spotter shows it moving in 3D.")
                 }
                 Section {
                     ForEach(items) { info in
                         Button { shown = info } label: {
-                            HStack {
+                            HStack(spacing: 12) {
+                                ExerciseThumb(info: info, size: 52, moving: false)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(info.title).foregroundStyle(.primary)
-                                    Text("\(info.group) · \(info.kind.rawValue)\(info.isCustom ? " · custom" : "")").font(.caption).foregroundStyle(.secondary)
+                                    Text(subtitle(info)).font(.caption).foregroundStyle(.secondary)
                                 }
-                                Spacer()
-                                switch info.match {
-                                case .exact: EmptyView()
-                                case .close: tag("Close match", .orange)
-                                case .none: tag("No demo", .gray)
+                                Spacer(minLength: 4)
+                                if info.match == .exact, info.rig != nil {
+                                    Image(systemName: "play.circle.fill").foregroundStyle(Color.accentColor).accessibilityLabel("Moving demo")
                                 }
                             }
                         }
@@ -154,28 +151,33 @@ struct LibraryView: View {
         return trainer.infos.values.filter { u.contains($0.templateId) || $0.isCustom }
     }
 
-    private var counts: (exact: Int, close: Int, none: Int) {
-        let base = filter == "all" ? Array(trainer.infos.values) : mine
-        return (base.filter { $0.match == .exact }.count, base.filter { $0.match == .close }.count, base.filter { $0.match == .none }.count)
+    /// "Chest · Barbell": what it works and what it's done with.
+    private func subtitle(_ info: ExerciseInfo) -> String {
+        let muscle = info.primaryMuscle.flatMap(Muscles.name(hevy:)) ?? info.group
+        let gear: String = switch info.kind {
+        case .barbell: "Barbell"
+        case .dumbbell: "Dumbbells"
+        case .kettlebell: "Kettlebell"
+        case .machine: "Machine or cable"
+        case .plate: "Plate"
+        case .bodyweight: "Bodyweight"
+        case .assisted: "Assisted"
+        case .duration: "Hold"
+        case .cardio: "Cardio"
+        }
+        return "\(muscle) · \(gear)" + (info.isCustom ? " · yours" : "")
     }
 
     private var items: [ExerciseInfo] {
         var base: [ExerciseInfo]
         switch filter {
         case "all": base = Array(trainer.infos.values)
-        case "check": base = mine.filter { $0.match == .none }
         default: base = mine
         }
         if group != "All" { base = base.filter { $0.group == group } }
         let q = search.trimmingCharacters(in: .whitespaces)
         if !q.isEmpty { base = base.filter { $0.title.localizedCaseInsensitiveContains(q) } }
         return base.sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
-    }
-
-    private func tag(_ text: String, _ color: Color) -> some View {
-        Text(text).font(.caption.weight(.semibold)).foregroundStyle(color)
-            .padding(.horizontal, 8).padding(.vertical, 3)
-            .background(color.opacity(0.14), in: Capsule())
     }
 }
 

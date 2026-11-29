@@ -504,7 +504,7 @@ struct TechniqueSheet: View {
 
     var body: some View {
         NavigationStack {
-            TechniquePage(rig: info.rig, title: title, weight: weight, match: info.match, muscles: info.muscles)
+            TechniquePage(rig: info.rig, title: title, weight: weight, match: info.match, muscles: info.muscles, picture: info.thumbnail.flatMap(URL.init(string:)))
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
                 .navigationDestination(for: String.self) { rig in
                     let r = Catalog.shared.rigs[rig]
@@ -525,6 +525,8 @@ private struct TechniquePage: View {
     let weight: Double
     let match: DemoMatch
     let muscles: Muscles
+    /// Hevy's picture of the exercise: instead of a demo when Spotter has none, and beside a close one.
+    var picture: URL? = nil
     @State private var view = "auto"
     @State private var speed = 1.0
     @State private var playing = true
@@ -535,12 +537,29 @@ private struct TechniquePage: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 12) {
-                    DemoView(rig: rig, weight: weight, path: path, view: view, muscles: muscles, captionY: 0.04, interactive: true, zoom: 1, ty: 0,
-                             theme: "dark", level: 2)
+                    Group {
+                        if rig == nil, let picture {
+                            HevyPicture(url: picture).padding(40).frame(maxWidth: .infinity).background(Color.white)
+                                .overlay(alignment: .bottomLeading) { Text("Picture from Hevy").font(.caption).foregroundStyle(.secondary).padding(10) }
+                        } else {
+                            DemoView(rig: rig, weight: weight, path: path, view: view, muscles: muscles, captionY: 0.04, interactive: true, zoom: 1, ty: 0,
+                                     theme: "dark", level: 2)
+                        }
+                    }
                         .frame(height: 330)
                         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                         .overlay(alignment: .bottomLeading) {
-                            if rig != nil { Text("Drag to turn").font(.caption).foregroundStyle(.white.opacity(0.7)).padding(10) }
+                            if rig != nil { Text("Drag to turn").font(.caption).foregroundStyle(.secondary).padding(10) }
+                        }
+                        .overlay(alignment: .topTrailing) {
+                            // A close demo shows a similar movement: Hevy's picture shows the exact one.
+                            if rig != nil, match == .close, let picture {
+                                VStack(spacing: 2) {
+                                    HevyPicture(url: picture).frame(width: 76, height: 76).clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                    Text("Your exercise").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+                                }
+                                .padding(8)
+                            }
                         }
                     if rig != nil {
                         Picker("View", selection: $view) {
@@ -612,8 +631,8 @@ private struct TechniquePage: View {
                             versions("Harder", harder)
                         }
                     }
-                } else {
-                    Text("No demo for this exercise yet. It's on the Library's list to check.").foregroundStyle(.secondary)
+                } else if picture == nil {
+                    Text("Spotter has no demo of this one yet.").foregroundStyle(.secondary)
                 }
             }
             .padding(16)

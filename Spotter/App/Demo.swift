@@ -48,6 +48,7 @@ final class DemoEngine: NSObject, WKScriptMessageHandler {
 
     let web: WKWebView
     private var ready = false
+    private var readyWaiters: [CheckedContinuation<Void, Never>] = []
     private var queued: [String] = []
     private var hosts: [Host] = []
 
@@ -76,6 +77,8 @@ final class DemoEngine: NSObject, WKScriptMessageHandler {
         Task { @MainActor in
             guard body == "ready" else { return }
             self.ready = true
+            for w in self.readyWaiters { w.resume() }
+            self.readyWaiters = []
             let pending = self.queued
             self.queued = []
             for script in pending { self.web.evaluateJavaScript(script) }
@@ -112,6 +115,17 @@ final class DemoEngine: NSObject, WKScriptMessageHandler {
     }
 
     func play(_ on: Bool) { run("spotter.play(\(on))") }
+
+    /// A movement as a strip of frames (one rep, side by side), drawn off screen by the demo page.
+    func thumbStrip(rig: String, muscles: Muscles, weight: Double, frames: Int, px: Int) async -> (image: UIImage, frames: Int, period: Double)? {
+        if !ready { await withCheckedContinuation { readyWaiters.append($0) } }
+        let o: [String: Any] = ["rig": rig, "n": frames, "px": px, "weight": weight,
+                                "muscles": ["primary": muscles.primary, "secondary": muscles.secondary]]
+        guard let r = try? await web.callAsyncJavaScript("return spotter.thumbs(o)", arguments: ["o": o], contentWorld: .page) as? [String: Any],
+              let s = r["strip"] as? String, let comma = s.firstIndex(of: ","),
+              let data = Data(base64Encoded: String(s[s.index(after: comma)...])), let image = UIImage(data: data) else { return nil }
+        return (image, (r["n"] as? NSNumber)?.intValue ?? frames, (r["period"] as? NSNumber)?.doubleValue ?? 4)
+    }
     func speed(_ x: Double) { run("spotter.speed(\(x))") }
 
     private func show(on view: UIView, _ c: Config) {

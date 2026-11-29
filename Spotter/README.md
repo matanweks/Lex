@@ -10,6 +10,9 @@ private workout) and Apple Health.
 - **Today**: the next routine in your Hevy rotation (the one in the same folder you did longest
   ago), with Gym / No weights, how you feel and the time you have. Weights follow double
   progression: when every set hit the top reps last time, the weight goes up one step.
+  The plan opens with a short brief (what the day works, what's heavier than last time), and each
+  exercise has its movement looping beside it with its sets and the one cue to remember. The
+  loops are drawn once by the 3D demo and kept in Caches (`Thumbs.swift`).
 - **Apple Health**: last night's sleep, resting heart rate and HRV (heart rate variability) set
   how you feel on Today until you pick it yourself. Under 6 hours of sleep, HRV more than 15%
   under your 30-day usual, or a resting heart rate 5 bpm over it starts the day on Tired (same
@@ -35,7 +38,9 @@ private workout) and Apple Health.
 - **Lock Screen**: the rest countdown with +30 s and Log as planned. The Action Button can run
   the "Log Set" shortcut.
 - **Week** and **Library**: this week and your top set over time; every exercise in your Hevy
-  with the demo it uses (exact, close match, or on the list to check).
+  with Hevy's picture of it, its main muscle and equipment, and a ▶︎ where Spotter has a moving
+  demo. Tapping one opens the technique sheet (Hevy's picture when there's no demo, and next to a
+  close one).
 
 Not yet (the design's step 3): the coach chat, logging by voice.
 

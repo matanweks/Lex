@@ -81,9 +81,11 @@ public struct ExerciseInfo: Codable, Hashable, Identifiable, Sendable {
     public var primaryMuscle: String?
     public var secondaryMuscles: [String]?
     public var isCustom: Bool
+    /// Hevy's own picture of the exercise (a small still), when it has one.
+    public var thumbnail: String?
 
     public init(templateId: String, title: String, kind: Kind, rig: String?, match: DemoMatch, group: String, primaryMuscle: String? = nil,
-                secondaryMuscles: [String]? = nil, isCustom: Bool = false) {
+                secondaryMuscles: [String]? = nil, isCustom: Bool = false, thumbnail: String? = nil) {
         self.templateId = templateId
         self.title = title
         self.kind = kind
@@ -93,6 +95,7 @@ public struct ExerciseInfo: Codable, Hashable, Identifiable, Sendable {
         self.primaryMuscle = primaryMuscle
         self.secondaryMuscles = secondaryMuscles
         self.isCustom = isCustom
+        self.thumbnail = thumbnail
     }
 
     /// What the demo body lights up and the set screen names.
@@ -125,7 +128,8 @@ public enum Classifier {
             match = .none
         }
         return ExerciseInfo(templateId: template.id, title: template.title, kind: kind, rig: rig, match: match, group: group,
-                            primaryMuscle: template.primaryMuscleGroup, secondaryMuscles: template.secondaryMuscleGroups, isCustom: template.isCustom ?? false)
+                            primaryMuscle: template.primaryMuscleGroup, secondaryMuscles: template.secondaryMuscleGroups, isCustom: template.isCustom ?? false,
+                            thumbnail: template.thumbnailUrl)
     }
 
     public static func kind(_ template: HevyTemplate) -> Kind {

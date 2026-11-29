@@ -13,6 +13,8 @@ struct SpotterApp: App {
 
     init() {
         UNUserNotificationCenter.current().delegate = notifications
+        // Hevy's exercise pictures, kept between launches.
+        URLCache.shared = URLCache(memoryCapacity: 16 << 20, diskCapacity: 120 << 20)
     }
 
     var body: some Scene {

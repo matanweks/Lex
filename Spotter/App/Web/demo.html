@@ -107,6 +107,33 @@ window.spotter = {
   seek(t) { clock = Number(t) || 0; if (window.G3) caption(G3.frame(clock, 0)); },   // for checking a moment of the rep
   view(name) { state.view = name; if (window.G3) G3.setView(name); },
   hide() { state.visible = false; caption(null); },
+  // Little looping pictures of a movement for lists: n frames of one rep side by side in one JPEG
+  // (the three-quarter view, its muscles lit), drawn off screen between two frames of the demo.
+  thumbs(o) {
+    if (!window.G3) return null;
+    const n = o.n || 24, px = o.px || 144, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const box = document.createElement('div');
+    box.style.cssText = `position:absolute;left:-10000px;top:0;width:${px / dpr}px;height:${px / dpr}px`;
+    box.dataset.zoom = String(o.zoom || 0.66);   // closer than the full demo: the figure fills the little square
+    document.body.appendChild(box);
+    const strip = document.createElement('canvas');
+    strip.width = n * px; strip.height = px;
+    const g = strip.getContext('2d'), period = G3.period(o.rig);
+    try {
+      G3.muscles(o.muscles || null);
+      G3.attach(box, o.rig, false, o.weight || 0, 'auto', false);
+      G3.thumbing = true;
+      for (let t = 0; t < period * 2; t += 1 / 15) G3.frame(t, 0);   // once round first, so the grips and the weights have settled
+      const gl = box.querySelector('canvas');
+      for (let i = 0; i < n; i++) { G3.frame(period * 2 + i / n * period, 0); g.drawImage(gl, i * px, 0, px, px); }
+    } finally {
+      G3.thumbing = false;
+      box.remove();
+      apply();
+      if (state.visible) caption(G3.frame(clock, 0));
+    }
+    return { strip: strip.toDataURL('image/jpeg', 0.82), n, period };
+  },
   resize() { apply(); },
   ready: !!window.G3,
 };

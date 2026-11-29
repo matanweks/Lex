@@ -869,7 +869,7 @@ const G3=(function(){
     if(!ex.loop&&!ex._tempo)ex._tempo=(ex.tempo||(RIG[cur]&&RIG[cur].tempo)||DT).map(([a,b,d])=>[a,b,a===b?Math.max(d,.35):d]);
     const k=ex.loop?(((t/ex.loop)%1)+1)%1:kAt({tempo:ex._tempo},t);curEx=ex;
     let P=ex.pose(k),ax=setBody(P);
-    if(SK&&CARRY.has(ex.eq)){budget=1;const f=k*NB,b0=Math.min(NB-1,Math.floor(f)),u=f-b0,s0=shiftAt(ex,b0),s1=shiftAt(ex,b0+1),s=s0&&s1?{R:s0.R.clone().lerp(s1.R,u),L:s0.L.clone().lerp(s1.L,u)}:s0||s1;
+    if(SK&&CARRY.has(ex.eq)){budget=G3pub.thumbing?99:1;const f=k*NB,b0=Math.min(NB-1,Math.floor(f)),u=f-b0,s0=shiftAt(ex,b0),s1=shiftAt(ex,b0+1),s=s0&&s1?{R:s0.R.clone().lerp(s1.R,u),L:s0.L.clone().lerp(s1.L,u)}:s0||s1;
       P=ex.pose(k);if(s)shiftP(P,s.R,s.L);ax=setBody(P);}
     if(SK)hold(ex,P,ax);
     if(ex.eq==='bar'){bar.position.copy(P.bar);loadPlates(bar,weight);}
@@ -906,6 +906,10 @@ const G3=(function(){
       tt-=d;if(a!==b)m++;}
     return null;
   }
-  return {attach:attach,frame:frame,setView:setView,detach(){host=null;},muscles(sel){if(SK)SK.muscles(sel);},body:SK,debug:{cam,R,scene,eq:{bar,dbR,dbL,lat,cbar,ez,kb}}};   // body and debug: for checking poses in a browser
+  // How long one rep (or one loop) of a movement takes, in seconds.
+  function period(k){const ex=EX[k];if(!ex)return 4;if(ex.loop)return ex.loop;if(!ex._tempo)ex._tempo=(ex.tempo||(RIG[k]&&RIG[k].tempo)||DT).map(([a,b,d])=>[a,b,a===b?Math.max(d,.35):d]);return ex._tempo.reduce((a,p)=>a+p[2],0);}
+  // thumbing: making the little pictures for lists, when every slice of the rep is worked out at once.
+  const G3pub={attach:attach,frame:frame,setView:setView,period,thumbing:false,detach(){host=null;},muscles(sel){if(SK)SK.muscles(sel);},body:SK,debug:{cam,R,scene,eq:{bar,dbR,dbL,lat,cbar,ez,kb}}};
+  return G3pub;   // body and debug: for checking poses in a browser
 })();
 window.G3 = G3;

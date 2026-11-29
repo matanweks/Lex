@@ -137,11 +137,15 @@ struct TodayView: View {
                     .pickerStyle(.segmented)
                 }
 
-                Text("Today’s plan").font(.title3.bold()).padding(.top, 6)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Today’s plan").font(.title3.bold())
+                    Text(brief(plan)).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.top, 6)
                 VStack(spacing: 0) {
                     row("Warm-up", trailing: plan.warmup.map { "\($0.minutes) min · \($0.title)" } ?? "5 min bike", soft: true)
                     ForEach(plan.exercises) { e in
-                        Divider().padding(.leading, 16)
+                        Divider().padding(.leading, 86)
                         Button { technique = e } label: { exerciseRow(e) }.buttonStyle(.plain)
                     }
                     Divider().padding(.leading, 16)
@@ -255,22 +259,48 @@ struct TodayView: View {
         .padding(.vertical, 13)
     }
 
-    private func exerciseRow(_ e: PlannedExercise) -> some View {
-        HStack(alignment: .firstTextBaseline) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(e.title)
-                if let replaces = e.replaces {
-                    Text("instead of \(replaces)").font(.caption).foregroundStyle(.secondary)
-                } else if e.supersetId != nil {
-                    Text("superset").font(.caption).foregroundStyle(.secondary)
-                }
-            }
-            Spacer(minLength: 8)
-            Text(e.summaryLine).foregroundStyle(.secondary).monospacedDigit()
-            if let up = e.increase { Text(up).font(.subheadline.weight(.semibold)).foregroundStyle(.green) }
+    /// The day in a sentence or two: what it works and what's heavier than last time.
+    private func brief(_ plan: Plan) -> String {
+        var groups: [String] = []
+        for e in plan.exercises where !["Other", "Cardio"].contains(e.info.group) && !groups.contains(e.info.group) { groups.append(e.info.group) }
+        var s = groups.isEmpty ? "" : "Works your " + ListFormatter.localizedString(byJoining: groups.map { $0.lowercased() }) + "."
+        let up = plan.exercises.filter { $0.increase != nil }
+        if !up.isEmpty {
+            s += (s.isEmpty ? "" : " ") + "Heavier than last time: " + ListFormatter.localizedString(byJoining: up.map { "\(Self.short($0.title)) +\(Format.kg($0.weight - ($0.last?.weight ?? $0.weight))) kg" }) + "."
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        return s.isEmpty ? "Tap an exercise to see how it's done." : s
+    }
+
+    /// "Bench Press (Barbell)" → "Bench Press".
+    private static func short(_ title: String) -> String {
+        title.replacingOccurrences(of: #"\s*\([^)]*\)"#, with: "", options: .regularExpression)
+    }
+
+    /// One exercise: its movement looping, the sets, and the one thing to remember.
+    private func exerciseRow(_ e: PlannedExercise) -> some View {
+        HStack(alignment: .center, spacing: 12) {
+            ExerciseThumb(info: e.info, weight: e.weight, size: 58)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(e.title).font(.body.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 6) {
+                    Text(e.summaryLine).foregroundStyle(.secondary).monospacedDigit()
+                    if let up = e.increase { Text(up).fontWeight(.semibold).foregroundStyle(.green) }
+                }
+                .font(.subheadline)
+                if let replaces = e.replaces {
+                    Text("Instead of \(replaces)").font(.caption).foregroundStyle(.secondary)
+                } else if e.info.match == .exact, let cue = e.info.rig.flatMap({ Catalog.shared.rigs[$0]?.cues.first }) {
+                    Text(cue).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                } else {
+                    MuscleLine(muscles: e.info.muscles)
+                }
+                if e.supersetId != nil { Label("Superset", systemImage: "arrow.triangle.2.circlepath").font(.caption2.weight(.semibold)).foregroundStyle(.tint) }
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
         .contentShape(Rectangle())
     }
 }
