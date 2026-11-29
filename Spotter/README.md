@@ -10,6 +10,12 @@ private workout) and Apple Health.
 - **Today**: the next routine in your Hevy rotation (the one in the same folder you did longest
   ago), with Gym / No weights, how you feel and the time you have. Weights follow double
   progression: when every set hit the top reps last time, the weight goes up one step.
+- **Apple Health**: last night's sleep, resting heart rate and HRV (heart rate variability) set
+  how you feel on Today until you pick it yourself. Under 6 hours of sleep, HRV more than 15%
+  under your 30-day usual, or a resting heart rate 5 bpm over it starts the day on Tired (same
+  weights, one set less, and the coach note says what Health saw); 7½ hours with nothing against
+  it starts on Great. Settings › Apple Health shows the numbers and turns it off. Finished
+  workouts go to Health as strength training.
 - **The workout**: 5 minutes on the bike, warm-up sets with the plates worked out, working sets
   you can adjust, rest timers, Swap (alternatives from your own history, or the no-weights
   version), a technique sheet (3D you can turn, slow motion, bar path, cues), cool-down stretches
@@ -20,7 +26,7 @@ private workout) and Apple Health.
 - **Week** and **Library**: this week and your top set over time; every exercise in your Hevy
   with the demo it uses (exact, close match, or on the list to check).
 
-Not yet (the design's step 3): the coach chat, logging by voice, readiness from Apple Health.
+Not yet (the design's step 3): the coach chat, logging by voice.
 
 ## Install on your iPhone
 
@@ -44,13 +50,15 @@ can't. It logs to `~/Library/Logs/Spotter-iPhone.log`. The job builds the checko
 in, so keep that folder on a branch that has Spotter (a git worktree of its own works well, so
 the main checkout can stay on `main`). `--auto-renew off` removes it.
 
-The first time, trust the developer in Settings › General › VPN & Device Management.
+The first time, trust the developer in Settings › General › VPN & Device Management. When Today
+first shows your plan, iOS asks to let Spotter read sleep and heart and save workouts; to change
+that later, go to Settings › Privacy & Security › Health › Spotter.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `Core/` | `SpotterCore`, the logic with no UI: Hevy client and models, exercise catalog, planner, workout session, summary, sample data and a pretend Hevy. `swift test --package-path Spotter/Core` |
+| `Core/` | `SpotterCore`, the logic with no UI: Hevy client and models, exercise catalog, planner, readiness from Apple Health, workout session, summary, sample data and a pretend Hevy. `swift test --package-path Spotter/Core` |
 | `App/` | The SwiftUI app: `Trainer` (state, sync, uploads), the screens, `Demo.swift` (one shared web view for the 3D demos) |
 | `App/Web/` | `demo.html` + `rigs.js` (the design's three.js engine) + three.js r149 (MIT) |
 | `Live/` | The Lock Screen activity and its buttons, built into the app and the widget |
@@ -62,3 +70,5 @@ The first time, trust the developer in Settings › General › VPN & Device Man
 Debug builds launched with `-SpotterStubHevy YES` (or `defaults write dev.lex.spotter
 SpotterStubHevy -bool YES` in the simulator) talk to a pretend Hevy account with eight weeks of
 sample workouts. Nothing reaches api.hevyapp.com. Settings shows what was posted.
+`-SpotterStubHealth YES` stands in for Apple Health with a short night and a low HRV, since the
+simulator has no Watch.

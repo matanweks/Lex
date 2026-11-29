@@ -120,13 +120,14 @@ struct TodayView: View {
                     .pickerStyle(.segmented)
                 }
                 section("How do you feel?") {
-                    Picker("Feel", selection: $trainer.options.feel) {
+                    Picker("Feel", selection: Binding(get: { trainer.options.feel }, set: { trainer.pickFeel($0) })) {
                         Text("Great").tag(DayOptions.Feel.great)
                         Text("OK").tag(DayOptions.Feel.ok)
                         Text("Sore").tag(DayOptions.Feel.sore)
                         Text("Tired").tag(DayOptions.Feel.tired)
                     }
                     .pickerStyle(.segmented)
+                    if let r = trainer.options.readiness { healthLine(r) }
                 }
                 section("Time") {
                     Picker("Time", selection: $trainer.options.minutes) {
@@ -164,6 +165,21 @@ struct TodayView: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 30)
         }
+        .task { await trainer.refreshHealth() }
+    }
+
+    /// What Apple Health saw last night, and whether it picked how you feel.
+    private func healthLine(_ r: Readiness) -> some View {
+        let picked = trainer.feelFromHealth && trainer.options.feel != .ok
+        let feel = trainer.options.feel == .great ? "Great" : "Tired"
+        return Label {
+            Text(r.summary + "." + (picked ? " Spotter picked \(feel) from it; change it if you feel different." : ""))
+        } icon: {
+            Image(systemName: "heart.fill").foregroundStyle(.pink)
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .accessibilityLabel("Apple Health: \(r.summary)")
     }
 
     private var weekStats: some View {
@@ -173,6 +189,9 @@ struct TodayView: View {
         return HStack(spacing: 18) {
             stat("\(week.count) of \(perWeek)", "Workouts this week", fraction: Double(week.count) / Double(perWeek))
             stat("\(sets)", "Sets this week", fraction: nil)
+            if let sleep = trainer.options.readiness?.sleepMinutes {
+                stat(Readiness.duration(sleep), "Sleep last night", fraction: Double(sleep) / 480)
+            }
         }
     }
 

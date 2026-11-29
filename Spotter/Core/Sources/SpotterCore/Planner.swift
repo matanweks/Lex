@@ -9,11 +9,14 @@ public struct DayOptions: Codable, Hashable, Sendable {
     public var feel: Feel
     /// The time there is, in minutes; nil for the whole routine.
     public var minutes: Int?
+    /// What Apple Health says about last night, when Spotter may read it.
+    public var readiness: Readiness?
 
-    public init(equipment: Equipment = .gym, feel: Feel = .ok, minutes: Int? = nil) {
+    public init(equipment: Equipment = .gym, feel: Feel = .ok, minutes: Int? = nil, readiness: Readiness? = nil) {
         self.equipment = equipment
         self.feel = feel
         self.minutes = minutes
+        self.readiness = readiness
     }
 }
 
@@ -161,24 +164,28 @@ public enum Planner {
             if !left.isEmpty { notes.append("\(names(left)) \(left.count == 1 ? "has" : "have") no bodyweight version, so \(left.count == 1 ? "it's" : "they're") left out today.") }
         }
 
+        // When the feel is the one Apple Health suggested, say what Health saw instead of "you're tired".
+        let health = options.readiness.flatMap { $0.feel == options.feel && !$0.why.isEmpty ? $0.because : nil }
         switch options.feel {
         case .sore, .tired:
+            let why = options.feel == .sore ? "You said you’re sore" : health ?? "You’re tired"
             for i in exercises.indices {
                 var e = exercises[i]
                 if e.sets > 2 { e.sets -= 1 }
                 let held = e.kind.usesWeight && e.kind != .assisted && e.last.map { e.weight > $0.weight } == true
                 if held, let last = e.last { e.weight = last.weight }
-                let why = options.feel == .sore ? "You said you’re sore" : "You’re tired"
                 e.reason = e.kind.usesWeight ? "\(why), so no weight increase and one set less." : "\(why), so one set less."
                 exercises[i] = e
             }
             if options.feel == .sore {
                 notes.append(noWeights ? "You’re sore, so one set less on each." : "You’re sore, so weights stay at last time with one set less on each.")
             } else {
-                notes.append(noWeights ? "You’re tired, so one set less on each." : "You’re tired, so weights stay put with one set less on each.")
+                let lead = health ?? "You’re tired"
+                notes.append(noWeights ? "\(lead), so one set less on each." : "\(lead), so weights stay put with one set less on each.")
             }
         case .great:
-            if !noWeights { notes.append("Feeling great. If every set feels easy, it goes up next time.") }
+            let opener = health.map { $0 + "." } ?? "Feeling great."
+            if !noWeights { notes.append(opener + " If every set feels easy, it goes up next time.") }
         case .ok:
             break
         }

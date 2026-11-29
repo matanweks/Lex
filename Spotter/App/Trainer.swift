@@ -52,6 +52,29 @@ final class Trainer {
         didSet { UserDefaults.standard.set(saveToHealth, forKey: "saveToHealth") }
     }
 
+    // MARK: Apple Health
+
+    /// Plan with last night's sleep and heart rate from Apple Health.
+    var readFromHealth: Bool {
+        didSet {
+            guard oldValue != readFromHealth else { return }
+            UserDefaults.standard.set(readFromHealth, forKey: "readFromHealth")
+            healthReadAt = nil
+            if readFromHealth {
+                Task { await refreshHealth() }
+            } else {
+                readiness = nil
+                applyReadiness()
+            }
+        }
+    }
+
+    /// What Health had the last time Spotter looked (empty when it had nothing).
+    private(set) var readiness: Readiness?
+    private var healthReadAt: Date?
+    /// When you last picked how you feel yourself. Health leaves that alone for the rest of the day.
+    private var feelPickedAt: Date?
+
     private var ticker: Task<Void, Never>?
     private let live = RestLive()
 
@@ -59,6 +82,7 @@ final class Trainer {
         let d = UserDefaults.standard
         saveToHevy = d.object(forKey: "saveToHevy") as? Bool ?? true
         saveToHealth = d.object(forKey: "saveToHealth") as? Bool ?? true
+        readFromHealth = d.object(forKey: "readFromHealth") as? Bool ?? true
         cache = Files.read(HevyCache.self, "hevy.json") ?? HevyCache()
         outbox = Files.read([OutboxItem].self, "outbox.json") ?? []
         session = Files.read(WorkoutSession.self, "session.json")
@@ -312,6 +336,55 @@ final class Trainer {
                 }
             }
         }
+    }
+
+    // MARK: How you feel
+
+    /// True when Today's feel came from Apple Health, not from you.
+    var feelFromHealth: Bool {
+        !pickedFeelToday && options.readiness?.feel == options.feel
+    }
+
+    private var pickedFeelToday: Bool {
+        feelPickedAt.map { Calendar.current.isDateInToday($0) } ?? false
+    }
+
+    /// How you feel, picked on Today.
+    func pickFeel(_ feel: DayOptions.Feel) {
+        feelPickedAt = Date()
+        options.feel = feel
+    }
+
+    /// Reads Apple Health (iOS asks the first time) and lets it set how you feel today, unless you
+    /// picked that yourself. At most every 5 minutes.
+    func refreshHealth() async {
+        guard readFromHealth else { return }
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "SpotterStubHealth") {
+            // The simulator has no Watch: a short night with a low HRV.
+            readiness = Readiness(sleepMinutes: 344, restingHeartRate: 61, usualRestingHeartRate: 55, hrv: 38, usualHRV: 51)
+            applyReadiness()
+            return
+        }
+        #endif
+        guard Health.isAvailable else { return }
+        if let last = healthReadAt, Date().timeIntervalSince(last) < 5 * 60 { return }
+        healthReadAt = Date()
+        do {
+            try await Health.authorizeReading()
+        } catch {
+            healthReadAt = nil
+            return
+        }
+        readiness = await Health.readiness()
+        applyReadiness()
+    }
+
+    private func applyReadiness() {
+        var o = options
+        o.readiness = readFromHealth ? readiness.flatMap { $0.isEmpty ? nil : $0 } : nil
+        if !pickedFeelToday { o.feel = o.readiness?.feel ?? .ok }
+        options = o
     }
 
     /// When the app comes back: catch up on a rest that ended meanwhile.

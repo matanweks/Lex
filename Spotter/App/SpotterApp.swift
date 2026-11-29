@@ -28,7 +28,10 @@ struct SpotterApp: App {
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             trainer.resume()
-            Task { await trainer.syncIfStale() }
+            Task {
+                await trainer.refreshHealth()
+                await trainer.syncIfStale()
+            }
         }
     }
 }

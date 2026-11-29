@@ -217,6 +217,23 @@ struct SettingsView: View {
                     }
                 }
                 Section {
+                    Toggle("Plan with sleep and heart rate", isOn: $trainer.readFromHealth)
+                    if trainer.readFromHealth, let r = trainer.readiness {
+                        if r.isEmpty {
+                            Text("Nothing from Apple Health yet. It needs an Apple Watch or a sleep app, and permission for Spotter to read sleep and heart rate.")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        } else {
+                            LabeledContent("Sleep last night", value: r.sleepMinutes.map { Readiness.duration($0) } ?? "–")
+                            LabeledContent("Resting heart rate", value: withUsual(r.restingHeartRate, r.usualRestingHeartRate, "bpm"))
+                            LabeledContent("Heart rate variability", value: withUsual(r.hrv, r.usualHRV, "ms"))
+                        }
+                    }
+                } header: {
+                    Text("Apple Health")
+                } footer: {
+                    Text("After a short night, or when your heart rate variability is low or your resting heart rate is high, Today starts on Tired: same weights, one set less. You can still pick how you feel. To change what Spotter may read, go to Settings › Privacy & Security › Health › Spotter.")
+                }
+                Section {
                     Toggle("Save workouts to Hevy", isOn: $trainer.saveToHevy)
                     Toggle("Save to Apple Health", isOn: $trainer.saveToHealth)
                 } header: {
@@ -246,5 +263,12 @@ struct SettingsView: View {
             }
             .navigationTitle("Settings")
         }
+    }
+
+    /// "61 bpm · usually 55".
+    private func withUsual(_ value: Double?, _ usual: Double?, _ unit: String) -> String {
+        guard let value else { return "–" }
+        let now = "\(Int(value.rounded())) \(unit)"
+        return usual.map { "\(now) · usually \(Int($0.rounded()))" } ?? now
     }
 }
