@@ -1660,7 +1660,7 @@ function weekStats(){if(!HV||!HV.workouts)return null;const now=new Date(),d=(no
 function hevyRecent(){if(!HV||!HV.workouts||!HV.workouts.length)return '';
   const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   return '<div class="sec-cap">Recent workouts in Hevy</div><ul class="list">'+HV.workouts.slice(0,7).map(w=>{const s=new Date(w.start_time),m=Math.max(1,Math.round((new Date(w.end_time)-s)/60000)),n=(w.exercises||[]).reduce((b,x)=>b+(x.sets||[]).filter(t=>t.type!=='warmup').length,0);
-    return '<li><span class="two"><span>'+days[s.getDay()]+' '+s.getDate()+' · '+esc(w.title||'Workout')+'</span><small>'+m+' min · '+(w.exercises||[]).length+' exercises · '+n+' sets</small></span><span class="r st-ok">Done</span></li>';}).join('')+'</ul>';}
+    return '<li><span class="two"><span>'+days[s.getDay()]+' '+s.getDate()+' · '+esc(w.title||'Workout')+'</span><small>'+m+' min · '+(w.exercises||[]).length+((w.exercises||[]).length===1?' exercise · ':' exercises · ')+n+(n===1?' set':' sets')+'</small></span><span class="r st-ok">Done</span></li>';}).join('')+'</ul>';}
 function ago(ms){const m=Math.round((Date.now()-ms)/60000);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago';}
 function sheetSettings(){
   const h=S.hevy;let body;

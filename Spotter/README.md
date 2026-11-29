@@ -1,7 +1,7 @@
 # Spotter
 
 A personal trainer for the gym, on iPhone: it plans the session, shows every movement in 3D,
-coaches each set and (later) logs to Hevy. This first version runs the clickable design
+coaches each set and logs to Hevy. This first version runs the clickable design
 full-screen in a native app, with the 3D engine bundled so it works offline.
 
 ## Install on your iPhone
@@ -27,6 +27,17 @@ the main checkout can stay on `main`). `--auto-renew off` removes it.
 
 The first time, trust the developer in Settings › General › VPN & Device Management.
 
+## Connect Hevy
+
+In the app, tap the gear on Today, paste your Hevy API key (Hevy Pro: hevy.com › Settings ›
+Developer) and tap Connect Hevy. The key is checked with Hevy and kept in the iPhone's Keychain;
+the page never sees it. Spotter then loads your exercises, routines and recent workouts:
+
+- your routines become the plans, with weights from your last workouts
+- the Library lists every exercise in your Hevy and which ones have a 3D demo
+- Week shows your recent workouts, and Today this week's workouts and sets
+- after a workout, Save to Hevy adds it to your Hevy history, bike warm-up included
+
 ## Layout
 
 | Path | What it is |
@@ -34,4 +45,4 @@ The first time, trust the developer in Settings › General › VPN & Device Man
 | `web-source/spotter.html` | The design: the page with the clickable iPhone in it |
 | `App/Web/index.html` | What the app shows, made from the design by `scripts/spotter-web.py` (the install script runs it) |
 | `App/Web/three.min.js` | three.js r149 (MIT), the 3D engine |
-| `App/SpotterApp.swift` | The app: a full-screen web view that keeps the screen awake |
+| `App/SpotterApp.swift` | The app: a full-screen web view that keeps the screen awake, and the bridge that keeps the Hevy key in the Keychain and calls Hevy |
