@@ -702,7 +702,8 @@ const G3=(function(){
   for(const k of ['lateral','fly','cablefly','abduct','adduct','shrug','dbshrug','uprow','reardelt','pullup','chinup','pulldown','ohp','russtwist','legraise'])EX[k].view='f';
   // The demo starts with the second half of the rep (it starts at the bottom, or in the hinge).
   for(const k of ['ohp','press','backext','kbswing'])EX[k].swap=true;
-  for(const k of ['bench','dbbench','incline','incdb','skull','fly'])EX[k].lying=true;
+  // Lying on a bench: from the foot end at an angle, the bar straight across above the chest.
+  for(const k of ['bench','dbbench','incline','incdb','skull'])EX[k].view='q';
   // Hands that don't follow from the equipment: x/z grip a bar along that axis, flat = palm on the
   // floor with the fingers ahead (flatz: toward the feet), open = relaxed.
   for(const [k,h] of Object.entries({pullup:'x',chinup:'x',legraise:'x',invrow:'x',dip:'z',pushup:'flat',plank:'flat',diapush:'flat',pike:'flat',bridge:'flatz',superman:'open',crunch:'open'}))EX[k].hand=h;
@@ -715,10 +716,13 @@ const G3=(function(){
   let distK=1,tyOff=0,host=null,cur=null,showPath=false,weight=80,view={az:.9,el:.3,taz:.9,tel:.3},drag=null,interactive=false;
   // A named camera: q (front quarter), s (side), f (front), b (back quarter), or auto: the view a
   // coach would draw it from, the side unless the movement opens out to the sides.
-  function viewFor(ex,name){const q=ex.cam.q;if(name==='b')return [-q[0],q[1]];
-    if(name==='auto'){const v=(ex.cam[ex.view||'s']||q).slice();if(ex.lying)v[1]=.62;return v;}   // lying down: from higher up, so the chest shows
-    return ex.cam[name]||q;}
-  function setView(name){const ex=EX[cur];if(!ex)return;const v=viewFor(ex,name);view.taz=v[0];view.tel=v[1];seeThrough((name==='auto'?ex.view||'s':name)==='s');}
+  const viewName=(ex,name)=>name==='auto'?ex.view||'s':name;
+  function viewFor(ex,name){const q=ex.cam.q,n=viewName(ex,name);if(n==='b')return [-q[0],q[1]];
+    const v=(ex.cam[n]||q).slice();
+    // A bar seen from the side is seen level and end on: from higher up it would seem to cut across the body.
+    if(n==='s'&&['bar','ez','cbar','lat'].includes(ex.eq)){v[0]=Math.min(v[0],.06);v[1]=Math.min(v[1],.1);}
+    return v;}
+  function setView(name){const ex=EX[cur];if(!ex)return;const v=viewFor(ex,name);view.taz=v[0];view.tel=v[1];seeThrough(viewName(ex,name)==='s');}
   // Seen from the side, the near plates would cover the lifter: they turn see-through.
   const plateMats=Object.values(PM);plateMats.forEach(m=>{m.transparent=true;});
   function seeThrough(on){for(const m of plateMats){m.opacity=on?.28:1;m.depthWrite=!on;}}
@@ -738,7 +742,7 @@ const G3=(function(){
     const ex=EX[k];ALL.forEach(o=>{o.visible=ex.show.indexOf(o)>=0;});Object.keys(paths).forEach(p=>{paths[p].visible=false;});
     if(path)pathFor(k).visible=true;marker.visible=!!path;
     if(changed&&SK){SK.resetGrip();curEx=ex;setBody(ex.pose(0));}   // grips start from the start position
-    seeThrough((vname==='auto'?ex.view||'s':vname)==='s');
+    seeThrough(viewName(ex,vname)==='s');
     const v=viewFor(ex,vname);if(changed){view.az=view.taz=v[0];view.el=view.tel=v[1];}else{view.taz=v[0];view.tel=v[1];}
     const t=ex.cam.t;key.position.set(t[0]+2.2,t[1]+4.2,t[2]+2.6);key.target.position.set(t[0],t[1],t[2]);
   }
