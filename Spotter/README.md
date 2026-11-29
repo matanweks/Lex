@@ -20,15 +20,15 @@ private workout) and Apple Health.
   you can adjust, rest timers, Swap (alternatives from your own history, or the no-weights
   version), cool-down stretches and a summary with personal records and what changes next time.
   The screen stays on, and a workout survives the app being closed.
-- **The demos**: drawn to teach, like a coaching book: a plain clay figure with an outline
-  (Quaternius' human body, CC0) doing each movement on real-size equipment, 67 movements in all,
-  seen from the side (the front for movements that open out to the sides), with see-through
-  plates, a pause at each end of the rep and the two halves captioned as they play ("Lower 2 s",
-  "Press 1 s"). The muscles the exercise works light up (main ones red, the rest amber); the set
-  screen names them and gives the one cue that matters most. Weights sit in the hands and are kept
-  out of the body. The technique sheet adds views (auto, ¾, front, side, back), slow motion, the
-  bar path, how to set up, the two halves of the rep with tempo and breathing, common mistakes
-  with the fix, and easier and harder versions.
+- **The demos**: in the style of a gym poster: a smooth grey figure in dark shorts (Quaternius'
+  human body, CC0) on a white studio background, seen from three-quarters, doing each movement on
+  real-size equipment, 67 movements in all. The muscles the exercise works are red (the ones that
+  help, a lighter red); the shoulder blades move with the arms; weights sit in the hands and are
+  kept out of the body. Each rep pauses briefly at each end, and its two halves are captioned as
+  they play ("Lower 2 s", "Press 1 s"). The set screen names the muscles and gives the one cue that
+  matters most. The technique sheet adds views (auto, ¾, front, side, back), slow motion, the bar
+  path, how to set up, the two halves of the rep with tempo and breathing, common mistakes with
+  the fix, and easier and harder versions.
 - **Programs** (Settings): Push Pull Legs, built from Hevy's own exercises. Add to Hevy makes a
   folder with the three routines (after a confirm); Today then goes through them in order, with
   weights from your history.

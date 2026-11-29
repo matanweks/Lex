@@ -15,7 +15,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:transparent;-webkit-us
   background:linear-gradient(90deg,rgba(10,132,255,.95) var(--p),rgba(255,255,255,.14) var(--p));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 #cap .step span{font-weight:500;font-size:13px;opacity:.85}
 #cap .step.on{color:#fff}
-#cap.light .step{color:rgba(0,0,0,.45);background:linear-gradient(90deg,rgba(0,113,227,.92) var(--p),rgba(255,255,255,.72) var(--p))}
+#cap.light .step{color:rgba(0,0,0,.45);background:linear-gradient(90deg,rgba(0,113,227,.92) var(--p),rgba(0,0,0,.06) var(--p))}
 #cap.light .step.on{color:#fff}
 #cap.light .step.on:not(.full){color:#000}
 </style>
@@ -68,7 +68,7 @@ function caption(info) {
   if (key !== capKey) {
     capKey = key;
     steps.forEach((el, i) => { el.querySelector('b').textContent = state.phases[i]; el.querySelector('span').textContent = Math.round(info.secs[i] * 10) / 10 + ' s'; });
-    cap.className = state.theme === 'light' ? 'light' : '';
+    cap.className = 'light';   // the demo is always on a white studio background
     cap.style.left = state.capRight ? '' : '16px';
     cap.style.right = state.capRight ? '16px' : '';
     cap.style.top = state.capY * 100 + '%';

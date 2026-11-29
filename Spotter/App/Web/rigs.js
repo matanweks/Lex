@@ -73,7 +73,7 @@ const G3=(function(){
   R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
   const CV=R.domElement;CV.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';
   const scene=new T.Scene(),BG=0x161618;scene.background=new T.Color(BG);scene.fog=new T.Fog(BG,4.6,10);
-  const cam=new T.PerspectiveCamera(24,1.6,0.1,40),LENS=Math.tan(15*Math.PI/180)/Math.tan(12*Math.PI/180);   // 24°: less perspective, joints read like a drawing
+  const cam=new T.PerspectiveCamera(24,1.6,0.1,40),LENS=Math.tan(15*Math.PI/180)/Math.tan(12*Math.PI/180)*1.08;   // 24°: less perspective, joints read like a drawing
   const V=(x,y,z)=>new T.Vector3(x,y,z),Y=V(0,1,0),lerp=(a,b,k)=>a+(b-a)*k;
   const LV=(a,b,k)=>V(lerp(a[0],b[0],k),lerp(a[1],b[1],k),lerp(a[2],b[2],k));
 
@@ -269,9 +269,15 @@ const G3=(function(){
       if(P.shrug){for(const m of ['_l','_r']){const sgn=(m==='_l')===plusL?1:-1,b=bones['clavicle'+m];b.getWorldQuaternion(tq);
         setWorld('clavicle'+m,new T.Quaternion().setFromAxisAngle(z,sgn*P.shrug/seg('clavicle'+m,'upperarm'+m)).multiply(tq.clone()));}}
       // Hands and feet go to the model's arm and leg on their side of the body.
+      // (The shoulder blades, below, need to know which arm reaches for which hand.)
       const lat=v=>v?new T.Vector3().subVectors(v,P.neck).dot(x):0;
       const rPlus=lat(P.handR)>=lat(P.handL),fPlus=lat(P.footR)>=lat(P.footL);
       const mArm=s=>((s==='R')===rPlus)===plusL?'_l':'_r',mLeg=s=>((s==='R')===fPlus)===plusL?'_l':'_r';
+      // Shoulder blades: up as the arm goes overhead, forward as it reaches, back as it pulls.
+      for(const s of ['R','L']){const m=mArm(s),G=P['hand'+s];if(!G)continue;const sgn=(m==='_l')===plusL?1:-1;
+        bones['upperarm'+m].updateMatrixWorld(true);const d=new T.Vector3().subVectors(G,W('upperarm'+m)).normalize();
+        const elev=Math.max(0,d.dot(y)-.15)*.32,prot=Math.max(-.12,Math.min(.12,d.dot(z)*.12));bones['clavicle'+m].getWorldQuaternion(tq);
+        setWorld('clavicle'+m,new T.Quaternion().setFromAxisAngle(z,sgn*elev).multiply(new T.Quaternion().setFromAxisAngle(y,-sgn*prot)).multiply(tq.clone()));}
       let hold=handHold(curEx,P.hand);if(hold&&hold.flat&&P.flatW!=null)hold={flat:hold.flat,w:P.flatW};
       const B={x,y,z,neck:P.neck};
       const grips={};
@@ -323,26 +329,20 @@ const G3=(function(){
     const nbl=nb.map(s=>Int32Array.from(s));
     const mw=new Float32Array(region.length*2),tmp=new Float32Array(region.length*2);
     body.geometry.setAttribute('aMus',new T.BufferAttribute(mw,2));
-    const U={uMain:{value:new T.Color(0xff3b30)},uSoft:{value:new T.Color(0xff9f0a)},uPulse:{value:0},uRim:{value:new T.Color(0x3a3d44)}};
+    /* The look of a gym poster: smooth grey skin and dark shorts (told apart by the body's own
+       texture), the muscles at work in red and the ones that help in a lighter red. The shape of the
+       muscles comes from the normal map. */
+    const U={uMain:{value:new T.Color(0xd6352b)},uSoft:{value:new T.Color(0xf0a08c)},uPulse:{value:0},uSkin:{value:new T.Color(0xbdbdc0)},uShorts:{value:new T.Color(0x2c2e33)}};
     body.material.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
       s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aMus;\nvarying vec2 vMus;').replace('#include <begin_vertex>','#include <begin_vertex>\nvMus=aMus;');
-      s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vMus;\nuniform vec3 uMain;\nuniform vec3 uSoft;\nuniform float uPulse;\nuniform vec3 uRim;')
-        .replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,uSoft,clamp(vMus.y*.55,0.,1.));\ndiffuseColor.rgb=mix(diffuseColor.rgb,uMain,clamp(vMus.x*uPulse,0.,1.));')
-        .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=uMain*vMus.x*uPulse*.25+uSoft*vMus.y*.1+uRim*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.5);');};
+      s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vMus;\nuniform vec3 uMain;\nuniform vec3 uSoft;\nuniform float uPulse;\nuniform vec3 uSkin;\nuniform vec3 uShorts;')
+        .replace('#include <map_fragment>','#include <map_fragment>\nfloat lum=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));\ndiffuseColor.rgb=mix(uShorts,uSkin,smoothstep(.035,.11,lum));\ndiffuseColor.rgb=mix(diffuseColor.rgb,uSoft,clamp(vMus.y*.85,0.,1.));\ndiffuseColor.rgb=mix(diffuseColor.rgb,uMain,clamp(vMus.x*uPulse,0.,1.));')
+        .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=uMain*vMus.x*uPulse*.08;\ndiffuseColor.rgb*=mix(.7,1.,smoothstep(0.,.55,abs(dot(normal,normalize(vViewPosition)))));');};   // edges a little darker, so the figure stands off the white
     body.material.customProgramCacheKey=()=>'spotter-muscles';
-    /* The teaching look: a plain clay figure with a drawn outline, like the drawings in a coaching
-       book. The real skin and eyes made it hard to read; the shape of the muscles (the normal map)
-       stays so the lit ones show. */
-    for(const o of meshes)if(o!==body)o.visible=false;
-    Object.assign(body.material,{map:null,vertexColors:false,roughnessMap:null,metalnessMap:null,roughness:.72,metalness:0,envMapIntensity:.3});
+    for(const o of meshes)if(o!==body)o.visible=false;   // eyes and eyebrows: a plain head reads better at this size
+    Object.assign(body.material,{vertexColors:false,roughnessMap:null,metalnessMap:null,roughness:.62,metalness:0,envMapIntensity:.45});
+    body.material.color.set(0xffffff);body.material.emissive.set(0x000000);
     body.material.needsUpdate=true;
-    const ow=.006/new T.Vector3().setFromMatrixScale(body.matrixWorld).x;
-    const line=new T.SkinnedMesh(body.geometry,new T.MeshBasicMaterial({color:0x0b0b0d,side:T.BackSide}));
-    line.material.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <skinning_vertex>','#include <skinning_vertex>\ntransformed+=normalize(objectNormal)*'+ow.toFixed(6)+';');};
-    line.frustumCulled=false;line.castShadow=false;body.parent.add(line);line.position.copy(body.position);line.quaternion.copy(body.quaternion);line.scale.copy(body.scale);
-    line.bind(body.skeleton,body.bindMatrix);
-    function setClay(light){body.material.color.set(light?0xcbc5bc:0xd2cdc5);body.material.emissive.set(light?0x000000:0x22201d);U.uRim.value.set(light?0x202226:0x3a3d44);line.material.color.set(light?0x2a2c31:0x0b0b0d);}
-    setClay(false);
     // Hevy's muscle groups and the catalog's names both work: "upper_back", "Upper back", "Front shoulders".
     const ALIAS={chest:['chest','upper_chest'],shoulders:['front_delts','side_delts','rear_delts'],front_shoulders:['front_delts'],side_shoulders:['side_delts'],
       rear_shoulders:['rear_delts'],abdominals:['abs','obliques'],core:['abs','obliques'],quadriceps:['quads'],abductors:['side_glutes']};
@@ -355,7 +355,7 @@ const G3=(function(){
         tmp[i*2]=l.length?.5*mw[i*2]+.5*a/l.length:mw[i*2];tmp[i*2+1]=l.length?.5*mw[i*2+1]+.5*b/l.length:mw[i*2+1];}mw.set(tmp);}
       body.geometry.attributes.aMus.needsUpdate=true;
     }
-    function pulse(t){U.uPulse.value=lit?.62+.12*Math.sin(t*2.4):0;}
+    function pulse(){U.uPulse.value=lit?.9:0;}
     /* ---------- keeping the weights out of the body: the skin's points (all but hands and
        forearms, which hold the weight) in a grid, and how far a point sits inside it ---------- */
     const solidIdx=[];for(let i=0;i<region.length;i++)if(!/hand|index|middle|ring|pinky|thumb|lowerarm/.test(body.skeleton.bones[domB[i]].name))solidIdx.push(i);
@@ -386,7 +386,7 @@ const G3=(function(){
       if(!worst)return null;
       return (push.length()<worst*.5?deep:push.normalize()).multiplyScalar(worst+.006);   // squeezed between two parts: out the way the deepest point faces
     }
-    return {pose,bones,meshes,model,muscles,pulse,setClay,skin,clearOf,regions:{MUS,region},resetGrip(){for(const k in lastA)delete lastA[k];for(const k in lastD)delete lastD[k];},setFingerSign(s){fingerSign=s;}};
+    return {pose,bones,meshes,model,muscles,pulse,skin,clearOf,regions:{MUS,region},resetGrip(){for(const k in lastA)delete lastA[k];for(const k in lastD)delete lastD[k];},setFingerSign(s){fingerSign=s;}};
   })();
   if(SK)for(const k in B)B[k].visible=false;
   function setBody(P){
@@ -699,15 +699,13 @@ const G3=(function(){
       if(hop){const l=Math.sin(Math.PI*t);P.footR.y+=.2*l;P.footL.y+=.2*l;P.pelvis.y+=.24*l;P.neck.y+=.12*l;}P.track=P.pelvis;return P;}}
   };
   Object.assign(EX,MORE,MORE2,MORE3);
-  for(const k of ['lateral','fly','cablefly','abduct','adduct','shrug','dbshrug','uprow','reardelt','pullup','chinup','pulldown','ohp','russtwist','legraise'])EX[k].view='f';
   // The demo starts with the second half of the rep (it starts at the bottom, or in the hinge).
   for(const k of ['ohp','press','backext','kbswing'])EX[k].swap=true;
-  // Lying on a bench: from the foot end at an angle, the bar straight across above the chest.
-  for(const k of ['bench','dbbench','incline','incdb','skull'])EX[k].view='q';
   // Hands that don't follow from the equipment: x/z grip a bar along that axis, flat = palm on the
   // floor with the fingers ahead (flatz: toward the feet), open = relaxed.
   for(const [k,h] of Object.entries({pullup:'x',chinup:'x',legraise:'x',invrow:'x',dip:'z',pushup:'flat',plank:'flat',diapush:'flat',pike:'flat',bridge:'flatz',superman:'open',crunch:'open'}))EX[k].hand=h;
   const ALL=[flyR,flyL,cable2,hdlR,hdlL,prch,ez,hyper,lyb,bikeG,crankR,crankL,pedR,pedL,table,incl,sideb,pbar,dipst,lpm,sled,legm,roller,lever,tpad,step,tCurl,tRow,crowSt,mat,kb,plat,srack,flat,rack,seat,pd,tPush,tFace,bar,dbR,dbL,lat,cbar,cable,ropeR,ropeL,knobR,knobL,clip];
+  const CLUTTER=new Set([rack,srack,plat,mat]);   // only what the body touches is drawn
   const paths={},marker=new T.Mesh(new T.SphereGeometry(.022,16,12),M.path);scene.add(marker);
   const pathPt=(ex,P)=>P.track||P.bar||P.kb||P.sled||P.roller||P.handR;
   function pathFor(k){if(paths[k])return paths[k];const ex=EX[k],pts=[];for(let i=0;i<=30;i++)pts.push(pathPt(ex,ex.pose(i/30)));
@@ -716,7 +714,7 @@ const G3=(function(){
   let distK=1,tyOff=0,host=null,cur=null,showPath=false,weight=80,view={az:.9,el:.3,taz:.9,tel:.3},drag=null,interactive=false;
   // A named camera: q (front quarter), s (side), f (front), b (back quarter), or auto: the view a
   // coach would draw it from, the side unless the movement opens out to the sides.
-  const viewName=(ex,name)=>name==='auto'?ex.view||'s':name;
+  const viewName=(ex,name)=>name==='auto'?'q':name;   // auto: the three-quarter view, as exercise posters use
   function viewFor(ex,name){const q=ex.cam.q,n=viewName(ex,name);if(n==='b')return [-q[0],q[1]];
     const v=(ex.cam[n]||q).slice();
     // A bar seen from the side is seen level and end on: from higher up it would seem to cut across the body.
@@ -730,16 +728,16 @@ const G3=(function(){
   CV.addEventListener('pointermove',e=>{if(!drag)return;view.taz-=(e.clientX-drag.x)*.009;view.tel=Math.max(.02,Math.min(.95,view.tel+(e.clientY-drag.y)*.005));drag={x:e.clientX,y:e.clientY};});
   const endDrag=()=>{drag=null;};CV.addEventListener('pointerup',endDrag);CV.addEventListener('pointercancel',endDrag);
   let themeKey='';
-  function applyTheme(el){const cs=getComputedStyle(el),g=n=>(cs.getPropertyValue(n)||'').trim(),bg=g('--ph-3d-bg')||'#15161a';if(bg===themeKey)return;themeKey=bg;const light=g('--ph-3d-mode')==='light';
-    scene.background.set(bg);scene.fog.color.set(bg);floor.material.color.set(g('--ph-3d-floor')||'#26272c');floor.material.envMapIntensity=light?.35:.15;
-    scene.remove(grid);const gc=new T.Color(g('--ph-3d-grid')||'#34353b');grid=new T.GridHelper(9,9,gc,gc);grid.position.y=.001;grid.material.transparent=true;grid.material.opacity=.3;grid.visible=!light;scene.add(grid);M.path.color.set(g('--ph-blue')||'#0071e3');
-    hemi.intensity=light?.55:.38;hemi.groundColor.set(light?0x8c9099:0x101012);key.intensity=light?1.45:1.9;R.toneMappingExposure=light?.92:1;M.skin.color.set(light?'#b9bcc4':'#c9cad0');if(SK)SK.setClay(light);}
+  // One look everywhere, like a gym poster: a white studio where only the figure's shadow marks the floor.
+  function applyTheme(){if(themeKey)return;themeKey='studio';
+    scene.background.set(0xf4f4f6);scene.fog=null;floor.material=new T.ShadowMaterial({opacity:.14});grid.visible=false;
+    hemi.color.set(0xffffff);hemi.groundColor.set(0xa9adb6);hemi.intensity=.7;key.intensity=1.6;fill.intensity=.45;rim.intensity=.25;R.toneMappingExposure=1;}
   function attach(el,k,path,w,vname,inter){
     applyTheme(el);
     if(!EX[k])k='bench';const changed=k!==cur;cur=k;host=el;showPath=path;weight=w||weight;interactive=!!inter;CV.style.cursor=inter?'grab':'';
     if(CV.parentNode!==el)el.appendChild(CV);
     const W=el.clientWidth||300,H=el.clientHeight||Math.round(W*.625);R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();distK=Math.pow(Math.max(1,1.5/(W/H)),.85)*(Number(el.dataset.zoom)||1);tyOff=Number(el.dataset.ty)||0;
-    const ex=EX[k];ALL.forEach(o=>{o.visible=ex.show.indexOf(o)>=0;});Object.keys(paths).forEach(p=>{paths[p].visible=false;});
+    const ex=EX[k];ALL.forEach(o=>{o.visible=ex.show.indexOf(o)>=0&&!CLUTTER.has(o);});Object.keys(paths).forEach(p=>{paths[p].visible=false;});
     if(path)pathFor(k).visible=true;marker.visible=!!path;
     if(changed&&SK){SK.resetGrip();curEx=ex;setBody(ex.pose(0));}   // grips start from the start position
     seeThrough(viewName(ex,vname)==='s');
@@ -791,7 +789,7 @@ const G3=(function(){
   function frame(t){
     if(!host||!host.isConnected||!cur)return;const ex=EX[cur];
     // Every rep stops for a moment at each end, so the start and finish positions can be seen.
-    if(!ex.loop&&!ex._tempo)ex._tempo=(ex.tempo||(RIG[cur]&&RIG[cur].tempo)||DT).map(([a,b,d])=>[a,b,a===b?Math.max(d,.6):d]);
+    if(!ex.loop&&!ex._tempo)ex._tempo=(ex.tempo||(RIG[cur]&&RIG[cur].tempo)||DT).map(([a,b,d])=>[a,b,a===b?Math.max(d,.35):d]);
     const k=ex.loop?(((t/ex.loop)%1)+1)%1:kAt({tempo:ex._tempo},t);curEx=ex;
     let P=ex.pose(k),ax=setBody(P);
     if(SK&&CARRY.has(ex.eq)){budget=1;const f=k*NB,b0=Math.min(NB-1,Math.floor(f)),u=f-b0,s0=shiftAt(ex,b0),s1=shiftAt(ex,b0+1),s=s0&&s1?{R:s0.R.clone().lerp(s1.R,u),L:s0.L.clone().lerp(s1.L,u)}:s0||s1;
