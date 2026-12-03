@@ -289,6 +289,7 @@
 				ENABLE_DEBUG_DYLIB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Spotter;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Spotter reads last night's sleep, your resting heart rate and heart rate variability, so each workout fits how rested you are.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Spotter saves each finished workout to Apple Health, so it counts toward your rings.";
@@ -320,6 +321,7 @@
 				ENABLE_DEBUG_DYLIB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Spotter;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Spotter reads last night's sleep, your resting heart rate and heart rate variability, so each workout fits how rested you are.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Spotter saves each finished workout to Apple Health, so it counts toward your rings.";

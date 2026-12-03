@@ -3,6 +3,7 @@
 #
 #   scripts/install-spotter.sh                    build and install it now
 #   scripts/install-spotter.sh --auto-renew on    keep it renewed by itself (off to stop)
+#   scripts/install-spotter.sh --testflight       upload a build to TestFlight (a paid team)
 #
 # Works like scripts/install-iphone.sh (Lex). Apps signed with a free Apple developer account stop
 # opening 7 days after Apple issued their signing profiles. When the profiles Xcode has for
@@ -22,6 +23,10 @@
 # have 3 apps from Xcode on a phone at once.
 # Spotter's bundle ID is com.matanweks.spotter (its widgets add .widgets); if Apple says it isn't
 # available to your team, run it with SPOTTER_BUNDLE=<your own, like com.yourname.spotter>.
+#
+# --testflight archives Spotter and uploads it to App Store Connect, for a team in the Apple
+# Developer Program whose App Store Connect already has an app with this bundle ID. TestFlight
+# then installs it, without the Mac, and it opens for 90 days.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -68,6 +73,7 @@ mkdir -p "$root/build"
 case "${1:-}" in
   "") ;;
   --if-due) mode=due ;;
+  --testflight) mode=testflight ;;
   --auto-renew)
     case "${2:-}" in
       on)
@@ -114,7 +120,7 @@ PLIST
         exit 0 ;;
       *) fail "Use --auto-renew on, or --auto-renew off." ;;
     esac ;;
-  *) fail "Unknown option $1. Run it with no options to install, or with --auto-renew on|off." ;;
+  *) fail "Unknown option $1. Run it with no options to install, or with --testflight, or --auto-renew on|off." ;;
 esac
 
 if [ "$mode" = due ]; then
@@ -146,6 +152,52 @@ if [ -z "$team" ]; then
   [ -n "$teams" ] || fail "No Apple Development certificate. In Xcode › Settings › Accounts, add your Apple Account, then run this again."
   [ "$(printf "%s\n" "$teams" | wc -l | tr -d ' ')" = 1 ] || fail "You have more than one team ($(echo $teams)). Run it with SPOTTER_TEAM=<the one to use>."
   team="$teams"
+fi
+
+if [ "$mode" = testflight ]; then
+  # Each upload needs a higher build number: the time, which only goes up.
+  number=$(date +%Y%m%d%H%M)
+  out="$build-testflight"
+  rm -rf "$out"
+  mkdir -p "$out"
+  bold "Archiving Spotter, build $number (team $team)…"
+  xcodebuild -project "$root/Spotter/Spotter.xcodeproj" -scheme Spotter -configuration Release -destination 'generic/platform=iOS' \
+    -derivedDataPath "$build" -archivePath "$out/Spotter.xcarchive" DEVELOPMENT_TEAM="$team" SPOTTER_BUNDLE="$bundle" \
+    CURRENT_PROJECT_VERSION="$number" -allowProvisioningUpdates archive >"$build.log" 2>&1 || {
+    if grep -q "has no devices" "$build.log"; then
+      fail "Apple wants an iPhone registered with team $team first. Connect and unlock it, run scripts/install-spotter.sh once (SPOTTER_TEAM=$team), then --testflight again."
+    fi
+    grep -E "error:" "$build.log" | head -5 >&2 || true
+    fail "The archive failed; the full log is in $build.log. TestFlight needs a team in the Apple Developer Program: pick it with SPOTTER_TEAM=<team ID>."
+  }
+  cat >"$out/options.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>method</key>
+	<string>app-store-connect</string>
+	<key>destination</key>
+	<string>upload</string>
+	<key>teamID</key>
+	<string>$team</string>
+	<key>signingStyle</key>
+	<string>automatic</string>
+	<key>manageAppVersionAndBuildNumber</key>
+	<false/>
+</dict>
+</plist>
+PLIST
+  bold "Uploading to App Store Connect…"
+  xcodebuild -exportArchive -archivePath "$out/Spotter.xcarchive" -exportOptionsPlist "$out/options.plist" -exportPath "$out" \
+    -allowProvisioningUpdates >"$build.log" 2>&1 || {
+    grep -iE "error" "$build.log" | grep -v "^\s*$" | head -8 >&2 || true
+    fail "The upload failed; the full log is in $build.log."
+  }
+  echo "$team" >"$build.team"
+  bold "Spotter build $number is uploaded."
+  echo "Once Apple has processed it (5 to 30 minutes), it's in the TestFlight app on your iPhone. It opens for 90 days."
+  exit 0
 fi
 
 device="${SPOTTER_DEVICE:-${LEX_DEVICE:-}}"
