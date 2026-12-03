@@ -19,9 +19,20 @@ final class StubClaude: URLProtocol {
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
     override func stopLoading() {}
 
+    /// `-LexStubDrops N`: the next N requests lose their connection after a word, as when the
+    /// phone changes networks or Lex is in the background a while.
+    nonisolated(unsafe) static var drops = UserDefaults.standard.integer(forKey: "LexStubDrops")
+
     override func startLoading() {
         let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: ["content-type": "text/event-stream"])!
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        if Self.drops > 0 {
+            Self.drops -= 1
+            let delta = ["type": "content_block_delta", "index": 0, "delta": ["type": "text_delta", "text": "Half a "]] as [String: Any]
+            client?.urlProtocol(self, didLoad: Data(("data: " + String(decoding: try! JSONSerialization.data(withJSONObject: delta), as: UTF8.self) + "\n\n").utf8))
+            client?.urlProtocol(self, didFailWithError: URLError(.networkConnectionLost))
+            return
+        }
         var sse = ""
         for word in Self.answer(to: body()).split(separator: " ", omittingEmptySubsequences: false) {
             let delta = ["type": "content_block_delta", "index": 0, "delta": ["type": "text_delta", "text": word + " "]] as [String: Any]
