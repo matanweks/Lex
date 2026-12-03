@@ -73,6 +73,11 @@ can't. It logs to `~/Library/Logs/Spotter-iPhone.log`. The job runs the script i
 turned it on from and builds whatever that checkout has, so keep that folder where it is; the main
 checkout on `main` works. `--auto-renew off` removes it.
 
+**TestFlight** (a paid team): create an app in App Store Connect with Spotter's bundle ID, then run
+`scripts/install-spotter.sh --testflight` (with `SPOTTER_TEAM=<team ID>` the first time). It
+archives Spotter with a new build number and uploads it; once Apple has processed it, the
+TestFlight app installs it on your iPhone, with no Mac or cable, and it opens for 90 days.
+
 The first time, trust the developer in Settings › General › VPN & Device Management. When Today
 first shows your plan, iOS asks to let Spotter read sleep and heart and save workouts; to change
 that later, go to Settings › Privacy & Security › Health › Spotter.
