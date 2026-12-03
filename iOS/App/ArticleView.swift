@@ -292,14 +292,23 @@ struct ArticleView: View {
                 Button { model.closeResult() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
                     .accessibilityLabel("Close")
             }
-            if let problem = result.problem { Text(problem).font(.callout).foregroundStyle(.red) }
-            Text(result.text.isEmpty ? "Writing…" : result.text)
-                .font(.callout)
-                .foregroundStyle(result.text.isEmpty ? .secondary : .primary)
-                .textSelection(.enabled)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .direction(hebrew)
-                .accessibilityIdentifier("article-result")
+            if let problem = result.problem {
+                Text(problem).font(.callout).foregroundStyle(.red)
+                    .accessibilityIdentifier("article-problem")
+                if model.canResume {
+                    pill("Try Again", "arrow.clockwise") { model.tryAgain() }
+                        .accessibilityIdentifier("result-try-again")
+                }
+            }
+            if !result.text.isEmpty || !result.done {
+                Text(result.text.isEmpty ? "Writing…" : result.text)
+                    .font(.callout)
+                    .foregroundStyle(result.text.isEmpty ? .secondary : .primary)
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .direction(hebrew)
+                    .accessibilityIdentifier("article-result")
+            }
             if result.done, !result.text.isEmpty {
                 HStack(spacing: 8) {
                     pill(model.reading == label && reader.phase == .playing ? "Pause" : "Read aloud",

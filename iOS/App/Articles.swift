@@ -126,6 +126,12 @@ final class ArticleModel: ObservableObject {
     private var workTask: Task<Void, Never>?
     /// The summary or translation being written; an older one's late words are dropped.
     private var runID = UUID()
+    /// The try at the part being written; a dropped try's late words are dropped too.
+    private var tryID = UUID()
+    /// After a part failed: goes on from that part, keeping the parts before.
+    private var resume: (() -> Void)?
+    /// Lets a summary or translation finish while you're briefly in another app.
+    private var background = UIBackgroundTaskIdentifier.invalid
     private var watching: Set<AnyCancellable> = []
     private static var recentFile: URL { LocalStore.folder.appendingPathComponent("Articles.json") }
     private static let readKey = "articlesRead"
@@ -307,39 +313,73 @@ final class ArticleModel: ObservableObject {
     func closeResult() {
         workTask?.cancel()
         runID = UUID()
+        resume = nil
+        holdInBackground(false)
         if reading != nil, reading != "Article" { stopReading() }
         result = nil
     }
 
+    /// After a part failed: whether Try Again can go on from it.
+    var canResume: Bool { resume != nil }
+
+    func tryAgain() { resume?() }
+
     /// Writes the result part by part with `write` (the part, its index, what's written so far,
-    /// and a callback for the text as it streams in), showing it as it comes.
-    private func run(_ start: Result, parts: [String],
+    /// and a callback for the text as it streams in), showing it as it comes. A part whose
+    /// connection drops is written again, up to twice; if it still fails, Try Again goes on from
+    /// that part (`first`, after the text written before it, `written`).
+    private func run(_ start: Result, parts: [String], first: Int = 0, written: String = "",
                      write: @escaping (String, Int, String, @escaping (String) -> Void) async throws -> String) {
         workTask?.cancel()
         if reading != nil, reading != "Article" { stopReading() }
         result = start
+        resume = nil
         let id = UUID()
         runID = id
+        holdInBackground(true)
         workTask = Task {
-            var done = ""
-            for (i, part) in parts.enumerated() {
-                if parts.count > 1 { result?.progress = "\(i + 1) of \(parts.count)" }
+            defer { if runID == id { holdInBackground(false) } }
+            var done = written
+            for i in first..<parts.count {
+                let part = parts[i]
+                let progress = parts.count > 1 ? "\(i + 1) of \(parts.count)" : nil
+                result?.progress = progress
                 let before = done.isEmpty ? "" : done + "\n\n"
-                do {
-                    let text = try await write(part, i, done) { partial in
-                        Task { @MainActor [weak self] in
-                            guard let self, self.runID == id, self.result?.done == false else { return }
-                            self.result?.text = before + partial
+                var tries = 0
+                while true {
+                    let attempt = UUID()
+                    tryID = attempt
+                    do {
+                        let text = try await write(part, i, done) { partial in
+                            Task { @MainActor [weak self] in
+                                guard let self, self.runID == id, self.tryID == attempt, self.result?.done == false else { return }
+                                self.result?.text = before + partial
+                            }
                         }
+                        guard !Task.isCancelled else { return }
+                        done = before + text.trimmingCharacters(in: .whitespacesAndNewlines)
+                        result?.text = done
+                        break
+                    } catch {
+                        guard !Task.isCancelled else { return }
+                        tries += 1
+                        if tries <= 2, Self.passes(error) {
+                            // Start the part over: drop what came of it, wait a moment, ask again.
+                            tryID = UUID()
+                            result?.text = done
+                            result?.progress = "Reconnecting…"
+                            try? await Task.sleep(for: .seconds(tries == 1 ? 2 : 5))
+                            guard !Task.isCancelled else { return }
+                            result?.progress = progress
+                            continue
+                        }
+                        let partial = Result(kind: start.kind, title: start.title, text: done)
+                        resume = { [weak self] in self?.run(partial, parts: parts, first: i, written: done, write: write) }
+                        result?.text = done
+                        result?.problem = error.localizedDescription
+                        result?.done = true
+                        return
                     }
-                    guard !Task.isCancelled else { return }
-                    done = before + text.trimmingCharacters(in: .whitespacesAndNewlines)
-                    result?.text = done
-                } catch {
-                    guard !Task.isCancelled else { return }
-                    result?.problem = error.localizedDescription
-                    result?.done = true
-                    return
                 }
             }
             result?.progress = nil
@@ -347,9 +387,35 @@ final class ArticleModel: ObservableObject {
         }
     }
 
+    /// A connection that dropped or timed out (the phone changed networks, or Lex spent a while
+    /// in the background), or Anthropic busy for a moment: worth asking again.
+    private static func passes(_ error: Error) -> Bool {
+        if let error = error as? URLError {
+            return [.networkConnectionLost, .timedOut, .notConnectedToInternet, .cannotConnectToHost, .cannotFindHost, .dnsLookupFailed]
+                .contains(error.code)
+        }
+        if case ClaudeError.http(let code, _) = error { return [500, 502, 503, 504, 529].contains(code) }
+        return false
+    }
+
+    /// While a summary or translation is written, iOS lets Lex go on for a while in the
+    /// background, so a quick look at another app doesn't drop the connection.
+    private func holdInBackground(_ hold: Bool) {
+        if hold, background == .invalid {
+            background = UIApplication.shared.beginBackgroundTask(withName: "Lex article") { [weak self] in
+                MainActor.assumeIsolated { self?.holdInBackground(false) }
+            }
+        } else if !hold, background != .invalid {
+            UIApplication.shared.endBackgroundTask(background)
+            background = .invalid
+        }
+    }
+
     private func stopWork() {
         workTask?.cancel()
         runID = UUID()
+        resume = nil
+        holdInBackground(false)
         result = nil
         stopReading()
     }
