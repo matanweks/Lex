@@ -69,9 +69,9 @@ scripts/install-spotter.sh --auto-renew on
 
 That adds a launchd job (`dev.lex.spotter-renew`) that checks every two hours, renews Spotter
 once it has less than four days left and the iPhone is unlocked nearby, and notifies you if it
-can't. It logs to `~/Library/Logs/Spotter-iPhone.log`. The job builds the checkout the script is
-in, so keep that folder on a branch that has Spotter (a git worktree of its own works well, so
-the main checkout can stay on `main`). `--auto-renew off` removes it.
+can't. It logs to `~/Library/Logs/Spotter-iPhone.log`. The job runs the script in the checkout you
+turned it on from and builds whatever that checkout has, so keep that folder where it is; the main
+checkout on `main` works. `--auto-renew off` removes it.
 
 The first time, trust the developer in Settings › General › VPN & Device Management. When Today
 first shows your plan, iOS asks to let Spotter read sleep and heart and save workouts; to change

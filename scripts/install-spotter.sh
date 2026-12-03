@@ -14,7 +14,7 @@
 # nothing until Spotter has less than four days left, then installs as soon as it finds the phone
 # unlocked, and shows a notification when Spotter is about to stop working. It logs to
 # ~/Library/Logs/Spotter-iPhone.log. The job runs this file and builds the code next to it, so
-# keep this folder where it is and on a branch that has Spotter.
+# keep this folder where it is (the main checkout on main works).
 #
 # It signs with the team Spotter or Lex used before, or your only "Apple Development"
 # certificate. To pick a team, run it with SPOTTER_TEAM=<team ID>; to pick a phone,
