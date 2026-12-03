@@ -4,10 +4,17 @@ import SwiftUI
 struct SettingsView: View {
     @ObservedObject var settings: LexSettings
     let onClearClipboard: () -> Void
+    /// After an import: the clipboard history to read again.
+    let onImport: () -> Void
     @State private var keyDraft = ""
     @State private var keyStatus: String?
     @State private var testing = false
     @State private var speechKeyDraft = ""
+    @State private var exportFile: TransferFile?
+    @State private var exportSummary = Transfer.Summary()
+    @State private var exporting = false
+    @State private var importing = false
+    @State private var transferStatus: String?
 
     var body: some View {
         NavigationStack {
@@ -28,12 +35,40 @@ struct SettingsView: View {
                 readAloudSection
                 dictationSection
                 clipboardSection
+                moveSection
                 Section("Also") {
                     tip("square.and.arrow.up", "In any app, select text, tap Share, then Lex. If Lex isn't in the row, tap More and add it.")
                     tip("bolt.fill", "In Shortcuts, Lex can fix, translate or summarize your clipboard. Put Fix My Clipboard on the Action button in Settings › Action Button › Shortcut.")
                 }
             }
             .navigationTitle("Settings")
+            .fileExporter(isPresented: $exporting, document: exportFile, contentType: .json, defaultFilename: "Lex settings") { result in
+                switch result {
+                case .success:
+                    transferStatus = "Saved \(exportSummary.text)."
+                        + (exportSummary.words == 0 ? " The keyboard's words aren't in it yet: type a few words with the Lex keyboard, then export again." : "")
+                case .failure(let error):
+                    transferStatus = error.localizedDescription
+                }
+                exportFile = nil
+            }
+            .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
+                switch result {
+                case .success(let url):
+                    let access = url.startAccessingSecurityScopedResource()
+                    defer { if access { url.stopAccessingSecurityScopedResource() } }
+                    do {
+                        let summary = try Transfer.load(Data(contentsOf: url))
+                        settings.reload()
+                        onImport()
+                        transferStatus = "Imported \(summary.text)." + (summary.words > 0 ? " The keyboard takes its words the next time it opens." : "")
+                    } catch {
+                        transferStatus = error.localizedDescription
+                    }
+                case .failure(let error):
+                    transferStatus = error.localizedDescription
+                }
+            }
         }
     }
 
@@ -199,6 +234,29 @@ struct SettingsView: View {
             Text("Clipboard")
         } footer: {
             Text("Saved only on this iPhone. Pinned entries are kept until you unpin them.")
+        }
+    }
+
+    private var moveSection: some View {
+        Section {
+            Button("Export Settings", systemImage: "square.and.arrow.up", action: export)
+            Button("Import Settings", systemImage: "square.and.arrow.down") { importing = true }
+            if let transferStatus { Text(transferStatus).font(.footnote).foregroundStyle(.secondary) }
+        } header: {
+            Text("Move Lex")
+        } footer: {
+            Text("For a new install of Lex: one file with your settings, snippets, clipboard history and the words the keyboard learned. Your API keys aren't in it; paste them again. Keep the file to yourself, since it has your clipboard history. Importing replaces this install's settings and history.")
+        }
+    }
+
+    private func export() {
+        do {
+            let (data, summary) = try Transfer.export()
+            exportFile = TransferFile(data: data)
+            exportSummary = summary
+            exporting = true
+        } catch {
+            transferStatus = error.localizedDescription
         }
     }
 

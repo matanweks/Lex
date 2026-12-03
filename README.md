@@ -156,6 +156,7 @@ Also in the app:
 - **Clipboard history:** iPhone apps can't watch the clipboard, so Lex saves what's on it each time you open Lex, plus everything Lex copies (from the share sheet and Shortcuts too). iOS asks before Lex reads the clipboard; to stop the question, set Settings › Apps › Lex › Paste from Other Apps to Allow. Search it, pin, swipe to delete, tap to copy.
 - **Read aloud:** the iPhone voice, or Google Chirp 3 HD or ElevenLabs with an API key (there's no gcloud sign-in on iPhone).
 - **Settings:** your Anthropic key, models, your style for chat, email or documents, your voice, dictation options, snippets, and the keyboard's settings. They're kept in a Keychain group the keyboard and the share sheet read too, so all of Lex sees the same key, style, snippets and clipboard history.
+- **Move Lex** (Settings): **Export Settings** saves one file with your settings, snippets, clipboard history and the words the keyboard learned (not your API keys); **Import Settings** in a new install of Lex puts them back. For when Lex is reinstalled from another developer team, whose install can't read the old one's Keychain group. Keep the file to yourself: it has your clipboard history.
 
 ### The Lex keyboard
 
@@ -256,7 +257,7 @@ The setup guide opens on first launch. In detail:
 - **Costs:** Claude usage is billed to your API key. Google voices are free for the first 1M characters a month, then $0.03 per 1,000; Google dictation is about $0.016 per minute; Apple dictation and the macOS voice are free. Settings shows this month's voice characters and dictation minutes.
 - **Debug log** (off by default; timings and counts only, never your text): `defaults write dev.lex.app debugLog -bool true`, then see `~/Library/Logs/Lex.log`.
 - **Articles on iPhone:** the article's text goes to Claude only when you ask for a summary or translation, and to your voice service when it's read aloud. Links to posts on X go to FxTwitter (api.fxtwitter.com) to get the post; other links are opened by Lex in a private web view that keeps no cookies. The articles you open are kept on the phone under Lately (swipe one away to remove it).
-- **On iPhone:** the Lex keyboard sends Claude each sentence you finish (with the text before it) and, when you pause after a word, the text before the cursor (up to 600 characters) to guess the sentence's end; both can be turned off in its settings, and nothing goes out in private mode or in fields that ask for no autocorrection. Your key, settings, snippets and clipboard history are in a Keychain group only Lex's app, keyboard and share sheet can read; the words Lex learns stay in the keyboard.
+- **On iPhone:** the Lex keyboard sends Claude each sentence you finish (with the text before it) and, when you pause after a word, the text before the cursor (up to 600 characters) to guess the sentence's end; both can be turned off in its settings, and nothing goes out in private mode or in fields that ask for no autocorrection. Your key, settings, snippets and clipboard history are in a Keychain group only Lex's app, keyboard and share sheet can read; the words Lex learns stay on the phone (the keyboard keeps them, and a copy in that Keychain group so Settings › Move Lex can export them).
 
 ## How edits get into other apps
 
