@@ -20,6 +20,11 @@ enum Keychain {
     static let anthropic = "anthropic-api-key"
     static let google = "google-tts-api-key"
     static let elevenLabs = "elevenlabs-api-key"
+    /// A copy of the words the keyboard learned, for Settings › Move Lex (the keyboard's own
+    /// file is out of the app's reach).
+    static let words = "words"
+    /// Words from an imported file, waiting for the keyboard to take them.
+    static let importedWords = "words.import"
 
     /// Raw data in the shared Keychain group (the keyboard's voice link uses it).
     static func readData(_ account: String) -> Data? {
@@ -36,23 +41,24 @@ enum Keychain {
     }
 
     /// Updates the item in place (it changes several times a second while dictating), or
-    /// removes it for nil.
-    static func writeData(_ data: Data?, _ account: String) {
+    /// removes it for nil. False if the Keychain refused.
+    @discardableResult
+    static func writeData(_ data: Data?, _ account: String) -> Bool {
         let match: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
             kSecAttrAccount as String: account,
         ]
         guard let data else {
-            SecItemDelete(match as CFDictionary)
-            return
+            let status = SecItemDelete(match as CFDictionary)
+            return status == errSecSuccess || status == errSecItemNotFound
         }
-        if SecItemUpdate(match as CFDictionary, [kSecValueData as String: data] as CFDictionary) == errSecItemNotFound {
-            var add = match
-            add[kSecValueData as String] = data
-            add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
-            SecItemAdd(add as CFDictionary, nil)
-        }
+        let status = SecItemUpdate(match as CFDictionary, [kSecValueData as String: data] as CFDictionary)
+        guard status == errSecItemNotFound else { return status == errSecSuccess }
+        var add = match
+        add[kSecValueData as String] = data
+        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
+        return SecItemAdd(add as CFDictionary, nil) == errSecSuccess
     }
 
     /// The accounts saved that start with `prefix`.
@@ -113,7 +119,10 @@ struct SharedDefaults: Sendable {
 
     /// Nil removes the setting.
     func set(_ value: Any?, forKey key: String) {
-        guard let value else { return Keychain.writeData(nil, account(key)) }
+        guard let value else {
+            Keychain.writeData(nil, account(key))
+            return
+        }
         Keychain.writeData(try? PropertyListSerialization.data(fromPropertyList: [value], format: .binary, options: 0), account(key))
     }
 
@@ -192,29 +201,35 @@ struct Prefs {
 /// `Prefs` and the other Lex targets read it.
 final class LexSettings: ObservableObject {
     private let d = SharedDefaults.standard
+    private var loading = false
 
-    @Published var rewriteModelID: String { didSet { d.set(rewriteModelID, forKey: "refineModel") } }
-    @Published var quickModelID: String { didSet { d.set(quickModelID, forKey: "liveModel") } }
-    @Published var articleModelID: String { didSet { d.set(articleModelID, forKey: "articleModel") } }
-    @Published var contextID: String { didSet { d.set(contextID, forKey: "context") } }
-    @Published var styles: [String: String] { didSet { d.set(styles, forKey: "styles") } }
-    @Published var voiceProfile: String { didSet { d.set(voiceProfile, forKey: "voiceProfile") } }
-    @Published var speechProviderID: String { didSet { d.set(speechProviderID, forKey: "speechProvider") } }
-    @Published var googleVoice: String { didSet { d.set(googleVoice, forKey: "googleVoice") } }
-    @Published var speechSpeed: Double { didSet { d.set(speechSpeed, forKey: "speechSpeed") } }
-    @Published var dictationLanguage: String { didSet { d.set(dictationLanguage, forKey: "dictationLanguage") } }
-    @Published var dictationPolish: Bool { didSet { d.set(dictationPolish, forKey: "dictationPolish") } }
-    @Published var dictationTranslateHebrew: Bool { didSet { d.set(dictationTranslateHebrew, forKey: "dictationTranslateHebrew") } }
-    @Published var dictationWords: String { didSet { d.set(dictationWords, forKey: "dictationWords") } }
-    @Published var micReadyMinutes: Int { didSet { d.set(micReadyMinutes, forKey: "micReadyMinutes") } }
-    @Published var dictationHistory: Bool { didSet { d.set(dictationHistory, forKey: "dictationHistory") } }
-    @Published var clipboardOnOpen: Bool { didSet { d.set(clipboardOnOpen, forKey: "clipboardOnOpen") } }
-    @Published var clipboardDays: Int { didSet { d.set(clipboardDays, forKey: "clipboardDays") } }
-    @Published var snippets: [Snippet] { didSet { d.set(try? JSONEncoder().encode(snippets), forKey: "snippets") } }
+    @Published var rewriteModelID: String = "" { didSet { save(rewriteModelID, "refineModel") } }
+    @Published var quickModelID: String = "" { didSet { save(quickModelID, "liveModel") } }
+    @Published var articleModelID: String = "" { didSet { save(articleModelID, "articleModel") } }
+    @Published var contextID: String = "" { didSet { save(contextID, "context") } }
+    @Published var styles: [String: String] = [:] { didSet { save(styles, "styles") } }
+    @Published var voiceProfile: String = "" { didSet { save(voiceProfile, "voiceProfile") } }
+    @Published var speechProviderID: String = "" { didSet { save(speechProviderID, "speechProvider") } }
+    @Published var googleVoice: String = "" { didSet { save(googleVoice, "googleVoice") } }
+    @Published var speechSpeed: Double = 1 { didSet { save(speechSpeed, "speechSpeed") } }
+    @Published var dictationLanguage: String = "" { didSet { save(dictationLanguage, "dictationLanguage") } }
+    @Published var dictationPolish: Bool = false { didSet { save(dictationPolish, "dictationPolish") } }
+    @Published var dictationTranslateHebrew: Bool = false { didSet { save(dictationTranslateHebrew, "dictationTranslateHebrew") } }
+    @Published var dictationWords: String = "" { didSet { save(dictationWords, "dictationWords") } }
+    @Published var micReadyMinutes: Int = 0 { didSet { save(micReadyMinutes, "micReadyMinutes") } }
+    @Published var dictationHistory: Bool = false { didSet { save(dictationHistory, "dictationHistory") } }
+    @Published var clipboardOnOpen: Bool = false { didSet { save(clipboardOnOpen, "clipboardOnOpen") } }
+    @Published var clipboardDays: Int = 0 { didSet { save(clipboardDays, "clipboardDays") } }
+    @Published var snippets: [Snippet] = [] { didSet { save(try? JSONEncoder().encode(snippets), "snippets") } }
     @Published private(set) var hasAPIKey = false
     @Published private(set) var hasSpeechKey = false
 
-    init() {
+    init() { reload() }
+
+    /// Reads every setting again (after an import), without saving them back.
+    func reload() {
+        loading = true
+        defer { loading = false }
         rewriteModelID = d.string(forKey: "refineModel") ?? ClaudeModel.sonnet.rawValue
         quickModelID = d.string(forKey: "liveModel") ?? ClaudeModel.haiku.rawValue
         articleModelID = d.string(forKey: "articleModel") ?? ClaudeModel.opus.rawValue
@@ -234,6 +249,11 @@ final class LexSettings: ObservableObject {
         clipboardDays = d.object(forKey: "clipboardDays") as? Int ?? 30
         snippets = Prefs.snippets(d)
         refreshKeys()
+    }
+
+    private func save(_ value: Any?, _ key: String) {
+        guard !loading else { return }
+        d.set(value, forKey: key)
     }
 
     var context: WritingContext { WritingContext(rawValue: contextID) ?? .chat }

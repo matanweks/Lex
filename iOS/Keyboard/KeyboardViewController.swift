@@ -93,6 +93,7 @@ final class KeyboardViewController: UIInputViewController {
         super.viewDidDisappear(animated)
         model.disappeared()
         typist.saveWords()
+        typist.backUpWords()
     }
 
     override func textDidChange(_ textInput: UITextInput?) {

@@ -43,7 +43,7 @@ struct LexApp: App {
                     }
                 }
                 SwiftUI.Tab("Settings", systemImage: "gearshape", value: Tab.settings) {
-                    SettingsView(settings: settings, onClearClipboard: clipboard.clear)
+                    SettingsView(settings: settings, onClearClipboard: clipboard.clear, onImport: clipboard.reload)
                 }
             }
             .tint(Brand.indigo)

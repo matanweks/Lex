@@ -83,6 +83,8 @@ final class Typist: ObservableObject {
     /// What you type, learned on this phone for suggestions (never sent anywhere).
     private var words = WordModel()
     private var unsaved = 0
+    /// The copy in the shared Keychain group (for the app's Export) is behind the file.
+    private var backupDue = false
     private static var wordsFile: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("words.json")
     }
@@ -91,6 +93,7 @@ final class Typist: ObservableObject {
         self.settings = settings
         language = KeyboardLanguage(rawValue: UserDefaults.standard.string(forKey: "layoutLanguage") ?? "") ?? .english
         if let data = try? Data(contentsOf: Self.wordsFile), let saved = try? JSONDecoder().decode(WordModel.self, from: data) { words = saved }
+        takeImportedWords()
         // The bar shows the word lists' words as soon as they're read.
         lexiconsLoaded = NotificationCenter.default.publisher(for: Self.lexiconsLoadedNote).receive(on: DispatchQueue.main).sink { [weak self] _ in
             self?.afterChange()
@@ -150,11 +153,34 @@ final class Typist: ObservableObject {
         try? FileManager.default.createDirectory(at: Self.wordsFile.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: Self.wordsFile, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         unsaved = 0
+        backupDue = true
+    }
+
+    /// Copies the words to the shared Keychain group, where the app's Export (Settings › Move
+    /// Lex) finds them: when the keyboard closes after learning something, and once at first.
+    func backUpWords() {
+        let backedUp = "wordsBackedUp"
+        guard backupDue || !UserDefaults.standard.bool(forKey: backedUp), !words.isEmpty,
+              let data = try? JSONEncoder().encode(words), Keychain.writeData(data, Keychain.words) else { return }
+        backupDue = false
+        UserDefaults.standard.set(true, forKey: backedUp)
+    }
+
+    /// Words imported in the app (from another install of Lex) replace these.
+    private func takeImportedWords() {
+        guard let data = Keychain.readData(Keychain.importedWords) else { return }
+        Keychain.writeData(nil, Keychain.importedWords)
+        guard let imported = try? JSONDecoder().decode(WordModel.self, from: data) else { return }
+        words = imported
+        unsaved += 1
+        saveWords()
     }
 
     func forgetWords() {
         words = WordModel()
         try? FileManager.default.removeItem(at: Self.wordsFile)
+        Keychain.writeData(nil, Keychain.words)
+        backupDue = false
         afterChange()
     }
 
