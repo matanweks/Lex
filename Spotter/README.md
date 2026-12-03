@@ -59,7 +59,8 @@ scripts/install-spotter.sh
 ```
 
 Then paste your Hevy API key in Spotter (Hevy Pro: sign in at developers.hevy.com/api-key). It signs
-with the same team as Lex. With a free Apple account the install lasts 7 days; run it again to
+with the same team as Lex, as `com.matanweks.spotter` (`SPOTTER_BUNDLE=<your own>` if Apple says that
+isn't available to your team). With a free Apple account the install lasts 7 days; run it again to
 renew, or let the Mac do it:
 
 ```bash
@@ -89,7 +90,7 @@ that later, go to Settings › Privacy & Security › Health › Spotter.
 
 ## Testing without your Hevy account
 
-Debug builds launched with `-SpotterStubHevy YES` (or `defaults write dev.lex.spotter
+Debug builds launched with `-SpotterStubHevy YES` (or `defaults write com.matanweks.spotter
 SpotterStubHevy -bool YES` in the simulator) talk to a pretend Hevy account with eight weeks of
 sample workouts. Nothing reaches api.hevyapp.com. Settings shows what was posted.
 `-SpotterStubHealth YES` stands in for Apple Health with a short night and a low HRV, since the

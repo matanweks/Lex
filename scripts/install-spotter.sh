@@ -20,12 +20,14 @@
 # certificate. To pick a team, run it with SPOTTER_TEAM=<team ID>; to pick a phone,
 # SPOTTER_DEVICE=<its identifier from `xcrun devicectl list devices`>. Free accounts can only
 # have 3 apps from Xcode on a phone at once.
+# Spotter's bundle ID is com.matanweks.spotter (its widgets add .widgets); if Apple says it isn't
+# available to your team, run it with SPOTTER_BUNDLE=<your own, like com.yourname.spotter>.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 build="$root/build/spotter"
 profiles="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
-bundle="${SPOTTER_BUNDLE:-dev.lex.spotter}"
+bundle="${SPOTTER_BUNDLE:-com.matanweks.spotter}"
 label="dev.lex.spotter-renew"
 agent="$HOME/Library/LaunchAgents/$label.plist"
 log="$HOME/Library/Logs/Spotter-iPhone.log"
@@ -135,7 +137,7 @@ if [ -z "$team" ]; then
   for profile in "$profiles/"*; do
     [ -f "$profile" ] || continue
     id=$(security cms -D -i "$profile" 2>/dev/null | plutil -extract Entitlements.application-identifier raw -o - - 2>/dev/null || true)
-    case "${id#*.}" in dev.lex.ios | "$bundle") team="${id%%.*}"; break ;; esac
+    case "${id#*.}" in com.matanweks.lex | "$bundle") team="${id%%.*}"; break ;; esac
   done
 fi
 if [ -z "$team" ]; then
