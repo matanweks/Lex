@@ -3,6 +3,7 @@
 #
 #   scripts/install-iphone.sh                    build and install it now
 #   scripts/install-iphone.sh --auto-renew on    keep it renewed by itself (off to stop)
+#   scripts/install-iphone.sh --testflight       upload a build to TestFlight (a paid team)
 #
 # Apps signed with a free Apple developer account stop opening 7 days after Apple issued their
 # signing profiles. When the profiles Xcode has are more than a day old, this asks Apple for
@@ -18,12 +19,18 @@
 # It signs with the team that signed Lex before (from Xcode's profiles), or your only "Apple
 # Development" certificate (Xcode makes it when you add your Apple Account in Xcode › Settings ›
 # Accounts). To pick a team, run it with LEX_TEAM=<team ID>; to pick a phone, LEX_DEVICE=<its
-# identifier from `xcrun devicectl list devices`>.
+# identifier from `xcrun devicectl list devices`>. If Apple says the bundle ID isn't available
+# to your team, pick your own with LEX_BUNDLE=<like com.yourname.lex>.
+#
+# --testflight archives Lex and uploads it to App Store Connect, for a team in the Apple
+# Developer Program whose App Store Connect already has an app with this bundle ID. TestFlight
+# then installs it, without the Mac, and it opens for 90 days.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 build="$root/build/iphone"
 profiles="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+bundle="${LEX_BUNDLE:-com.matanweks.lex}"
 label="dev.lex.iphone-renew"
 agent="$HOME/Library/LaunchAgents/$label.plist"
 log="$HOME/Library/Logs/Lex-iPhone.log"
@@ -63,6 +70,7 @@ mkdir -p "$root/build"
 case "${1:-}" in
   "") ;;
   --if-due) mode=due ;;
+  --testflight) mode=testflight ;;
   --auto-renew)
     case "${2:-}" in
       on)
@@ -108,7 +116,7 @@ PLIST
         exit 0 ;;
       *) fail "Use --auto-renew on, or --auto-renew off." ;;
     esac ;;
-  *) fail "Unknown option $1. Run it with no options to install, or with --auto-renew on|off." ;;
+  *) fail "Unknown option $1. Run it with no options to install, or with --testflight, or --auto-renew on|off." ;;
 esac
 
 if [ "$mode" = due ]; then
@@ -131,7 +139,7 @@ if [ -z "$team" ]; then
   for profile in "$profiles/"*; do
     [ -f "$profile" ] || continue
     id=$(security cms -D -i "$profile" 2>/dev/null | plutil -extract Entitlements.application-identifier raw -o - - 2>/dev/null || true)
-    if [ "${id#*.}" = "dev.lex.ios" ]; then team="${id%%.*}"; break; fi
+    if [ "${id#*.}" = "$bundle" ]; then team="${id%%.*}"; break; fi
   done
 fi
 if [ -z "$team" ]; then
@@ -140,6 +148,52 @@ if [ -z "$team" ]; then
   [ -n "$teams" ] || fail "No Apple Development certificate. In Xcode › Settings › Accounts, add your Apple Account, then run this again."
   [ "$(printf "%s\n" "$teams" | wc -l | tr -d ' ')" = 1 ] || fail "You have more than one team ($(echo $teams)). Run it with LEX_TEAM=<the one to use>."
   team="$teams"
+fi
+
+if [ "$mode" = testflight ]; then
+  # Each upload needs a higher build number: the time, which only goes up.
+  number=$(date +%Y%m%d%H%M)
+  out="$build-testflight"
+  rm -rf "$out"
+  mkdir -p "$out"
+  bold "Archiving Lex, build $number (team $team)…"
+  xcodebuild -project "$root/iOS/Lex.xcodeproj" -scheme Lex -configuration Release -destination 'generic/platform=iOS' \
+    -derivedDataPath "$build" -archivePath "$out/Lex.xcarchive" DEVELOPMENT_TEAM="$team" LEX_BUNDLE="$bundle" \
+    CURRENT_PROJECT_VERSION="$number" -allowProvisioningUpdates archive >"$build.log" 2>&1 || {
+    if grep -q "has no devices" "$build.log"; then
+      fail "Apple wants an iPhone registered with team $team first. Connect and unlock it, run scripts/install-iphone.sh once (LEX_TEAM=$team), then --testflight again."
+    fi
+    grep -E "error:" "$build.log" | head -5 >&2 || true
+    fail "The archive failed; the full log is in $build.log."
+  }
+  cat >"$out/options.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>method</key>
+	<string>app-store-connect</string>
+	<key>destination</key>
+	<string>upload</string>
+	<key>teamID</key>
+	<string>$team</string>
+	<key>signingStyle</key>
+	<string>automatic</string>
+	<key>manageAppVersionAndBuildNumber</key>
+	<false/>
+</dict>
+</plist>
+PLIST
+  bold "Uploading to App Store Connect…"
+  xcodebuild -exportArchive -archivePath "$out/Lex.xcarchive" -exportOptionsPlist "$out/options.plist" -exportPath "$out" \
+    -allowProvisioningUpdates >"$build.log" 2>&1 || {
+    grep -iE "error" "$build.log" | grep -v "^\s*$" | head -8 >&2 || true
+    fail "The upload failed; the full log is in $build.log."
+  }
+  echo "$team" >"$build.team"
+  bold "Lex build $number is uploaded."
+  echo "Once Apple has processed it (5 to 30 minutes), it's in the TestFlight app on your iPhone. It opens for 90 days."
+  exit 0
 fi
 
 device="${LEX_DEVICE:-}"
@@ -165,7 +219,7 @@ else
     [ -f "$profile" ] || continue
     data=$(security cms -D -i "$profile" 2>/dev/null || true)
     id=$(printf "%s" "$data" | plutil -extract Entitlements.application-identifier raw -o - - 2>/dev/null || true)
-    case "$id" in "$team.dev.lex.ios" | "$team.dev.lex.ios."*) ;; *) continue ;; esac
+    case "$id" in "$team.$bundle" | "$team.$bundle."*) ;; *) continue ;; esac
     expires=$(epoch "$(printf "%s" "$data" | plutil -extract ExpirationDate raw -o - - 2>/dev/null || true)")
     if [ -z "$expires" ] || [ $(( expires - $(date +%s) )) -lt $(( 6 * day )) ]; then mv "$profile" "$aside/"; fi
   done
@@ -173,7 +227,7 @@ else
   bold "Building Lex (team $team)…"
   build_lex() {
     xcodebuild -project "$root/iOS/Lex.xcodeproj" -scheme Lex -configuration Release -derivedDataPath "$build" \
-      DEVELOPMENT_TEAM="$team" -allowProvisioningUpdates "$@" build >"$build.log" 2>&1
+      DEVELOPMENT_TEAM="$team" LEX_BUNDLE="$bundle" -allowProvisioningUpdates "$@" build >"$build.log" 2>&1
   }
   # For any iPhone, so the build doesn't need the phone connected. Only when the team has no
   # registered device (after re-adding the Apple Account in Xcode) is it built for this very
@@ -186,7 +240,7 @@ else
       # Xcode has still sign Lex until they run out; build with those.
       signedOut=1
       xcodebuild -project "$root/iOS/Lex.xcodeproj" -scheme Lex -configuration Release -destination 'generic/platform=iOS' \
-        -derivedDataPath "$build" DEVELOPMENT_TEAM="$team" build >"$build.log" 2>&1 \
+        -derivedDataPath "$build" DEVELOPMENT_TEAM="$team" LEX_BUNDLE="$bundle" build >"$build.log" 2>&1 \
         || fail "Xcode is signed out of your Apple Account and Lex's profiles have run out. Sign in at Xcode › Settings › Accounts, then run this again."
     else
       grep -E "error:" "$build.log" | head -5 >&2 || true
