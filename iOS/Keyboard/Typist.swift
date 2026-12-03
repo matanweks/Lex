@@ -180,6 +180,7 @@ final class Typist: ObservableObject {
         words = WordModel()
         try? FileManager.default.removeItem(at: Self.wordsFile)
         Keychain.writeData(nil, Keychain.words)
+        Keychain.writeData(nil, Keychain.importedWords)  // an import still waiting would bring them back
         backupDue = false
         afterChange()
     }
